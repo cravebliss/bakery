@@ -124,6 +124,8 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-weight:800}td{paddin
 #toast{position:absolute;left:0;right:0;top:calc(56px + env(safe-area-inset-top));height:42px;display:grid;place-items:center;background:var(--pink-d);color:#fff;font-size:17px;font-weight:800;opacity:0;transition:opacity .18s;z-index:20;pointer-events:none;text-align:center}#toast.on{opacity:1}
 .fly{position:absolute;left:0;top:0;z-index:25;pointer-events:none;font-size:28px}.fly svg{width:64px}
 .paused *{animation-play-state:paused!important}
+/* menus and the tower must keep moving while the bakery is paused, or they stay invisible */
+.paused #ov,.paused #ov *,.paused #tower,.paused #tower *{animation-play-state:running!important}
 .tiny #queue,.tiny #toast{height:34px}.tiny .q{width:28px;height:28px}.tiny #pat{height:26px}.tiny #steps{margin-bottom:4px}.tiny #steps span{line-height:19px}.tiny #panel h2{font-size:16px;margin-bottom:3px}.tiny .card{font-size:14px}.tiny .deco .card{font-size:12.5px}.tiny .card em{font-size:25px}.tiny .dot{width:22px;height:22px}
 @media (max-width:350px){#hud .pill{font-size:14px;padding:4px 8px}#hud{gap:5px;padding-left:6px;padding-right:6px}#steps{gap:3px}#steps span{font-size:11.5px}.card{font-size:13px}}
 @media (max-width:380px),(max-height:400px){.deco{gap:6px}.deco #big{flex-basis:24%}.deco .grid{gap:5px}.deco .card,.tiny .deco .card{font-size:12.5px}}
@@ -247,6 +249,9 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-weight:800}td{paddin
 .land:not(.wide) #hud button{width:40px;height:42px;border-radius:12px}.land:not(.wide) #hud{gap:5px;padding-left:7px;padding-right:7px}.land:not(.wide) #hud #bShop{width:auto;height:42px;padding:0 8px}
 @media (max-width:380px){#hud button{width:40px!important;border-radius:12px}#hud{gap:5px;padding-left:7px;padding-right:7px}#hud #bShop{width:auto!important;padding:0 8px;column-gap:5px}}
 #queue *,.ord .face *,.ord .dz *,.flow{animation:none!important}.lite #bg *,.lite #kbg *{animation:none!important}
+/* top buttons: icon with its name; hidden while a screen is open, so no button is ever dead */
+#hud .tb{flex-direction:column;gap:2px;font-size:19px}#hud .tb small{font-size:10px;font-weight:800;line-height:1;color:#5b2a14}#hud .tb svg{width:21px;height:22px}#hud .tb b{display:flex;gap:4px;height:20px;align-items:center;font-weight:400;line-height:1}#hud #bPause b i{height:16px}
+.sheeted #hud button{visibility:hidden}.home .btn.big2{font-size:21px;min-height:58px}.home .two{margin-top:2px}
 </style>
 </head>
 <body>
@@ -275,7 +280,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-weight:800}td{paddin
   <div id="hud">
     <button id="bShop" aria-label="Open the boutique"><i>🛍️</i><span id="hCoin">🪙 0</span><small id="hEarn">Today ₹0</small></button>
     <span class="sp"></span>
-    <button id="bTower" aria-label="Play Chocolate Tower"><svg viewBox="0 0 30 32"><path d="M15 1v7" stroke="#6b3a24" stroke-width="2"/><path d="M15 1l9 3-9 3z" fill="#e3364f"/><rect x="10" y="8" width="10" height="7" rx="2" fill="#a5694a"/><rect x="6" y="15.500" width="18" height="7" rx="2" fill="#7c452a"/><rect x="2" y="23" width="26" height="8" rx="2" fill="#52260f"/><path d="M11 23v8M20 23v8M15 15.500v7" stroke="#3a190c"/></svg></button><button id="bSound" aria-label="Sound on/off">🔊</button><button id="bRestart" aria-label="Restart">↻</button><button id="bPause" aria-label="Pause"><i></i><i></i></button>
+    <button id="bMenu" class="tb" aria-label="Menu"><b>🏠</b><small>Menu</small></button><button id="bTower" class="tb" aria-label="Play the Chocolate Tower obby"><b><svg viewBox="0 0 30 32"><path d="M15 1v7" stroke="#6b3a24" stroke-width="2"/><path d="M15 1l9 3-9 3z" fill="#e3364f"/><rect x="10" y="8" width="10" height="7" rx="2" fill="#a5694a"/><rect x="6" y="15.500" width="18" height="7" rx="2" fill="#7c452a"/><rect x="2" y="23" width="26" height="8" rx="2" fill="#52260f"/><path d="M11 23v8M20 23v8M15 15.500v7" stroke="#3a190c"/></svg></b><small>Obby</small></button><button id="bSound" class="tb" aria-label="Sound on/off"><b>🔊</b><small>Sound</small></button><button id="bPause" class="tb" aria-label="Pause"><b><i></i><i></i></b><small>Pause</small></button>
   </div>
   <div id="queue"></div>
   <div id="shop">
@@ -998,9 +1003,10 @@ $("panel").addEventListener("click",e=>{
   else if(d.act==="oven"&&c.phase==="batter"&&ovenFree()){c.ov={hold:1};phase(c,"queue");task(done=>{if(gone(c)){c.ov=null;return done()}walkTo(.35,()=>{if(gone(c)){c.ov=null;return done()}toOven(c,done)})})}
   else if(d.act==="serve"&&c.phase==="serve")serve(c);
 });
-$("bSound").onclick=()=>{muted=!muted;$("bSound").textContent=muted?"🔇":"🔊";beep(600)};
+const setSound=()=>{muted=!muted;$("bSound").querySelector("b").textContent=muted?"🔇":"🔊";beep(600)};$("bSound").onclick=setSound;
+new MutationObserver(()=>$("app").classList.toggle("sheeted",!$("ov").hidden)).observe($("ov"),{attributes:true,attributeFilter:["hidden"]});
 $("bPause").onclick=()=>pause();
-$("bRestart").onclick=()=>pause(true);
+$("bMenu").onclick=()=>home();
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!window.ChocoTower?.open)pause()});
 
 /* ---------- Loop ---------- */
@@ -1058,7 +1064,7 @@ function place(){
 
 /* ---------- Screens ---------- */
 function sheet(h){$("ov").innerHTML=`<div class="sheet">${h}</div>`;$("ov").hidden=false;$("ov").scrollTop=0}
-const extras=f=>`<div class="two"><button class="btn alt" data-go="shop" data-from="${f}">🛍️ Boutique</button><button class="btn alt" data-go="tower" data-from="${f}">🍫 Tower</button></div>`;
+const extras=f=>`<div class="two"><button class="btn alt" data-go="shop" data-from="${f}">👗 Dress up</button><button class="btn alt" data-go="tower" data-from="${f}">🍫 Play obby</button></div>`;
 function who(){
   mode="menu";
   sheet(`<h1>Who is playing?</h1><p>Tap your baker to begin</p><div class="pickb">${Object.keys(CHEFS).map((k,i)=>`<button data-chef="${k}" style="--d:${i*-.4}s">${animeBaker(k)}<b>${CHEFS[k].name}</b></button>`).join("")}</div>`);
@@ -1072,6 +1078,14 @@ function menu(){
   <p>${LEVELS} levels, ${WEEK} days each, 6 beautiful bakeries!</p>
   ${s?`<button class="btn" data-go="cont">${s.max>=DAYS?"All levels done! Play again":`Continue Level ${L} · Day ${dyOf(s.max)}`}</button><button class="btn alt" data-go="map" data-from="menu">🗺️ Level map · 🪙 ${s.coins}</button>`:`<button class="btn" data-go="new">Open the bakery</button>`}${extras("menu")}<button class="linkb" data-go="who">Change baker</button>${s?`<button class="linkb" data-go="new">Start over</button>`:""}`);
 }
+/* Bakery menu: opens in the middle of baking and brings you back to the same moment */
+function home(){
+  if(mode!=="play")return;mode="pause";$("app").classList.add("paused");
+  sheet(`<small class="kick">LEVEL ${G.L} – DAY ${G.d}/${WEEK}</small><h1>Bakery menu</h1><p>Your baking is paused. Everything waits for you.</p><button class="btn big2" data-go="resume">▶ Back to baking</button>${extras("home")}
+  <div class="two"><button class="btn alt" data-go="sound">${muted?"🔇 Sound off":"🔊 Sound on"}</button><button class="btn alt" data-go="askredo">↻ Restart day</button></div><button class="linkb" data-go="menu">Leave this day and go to the start screen</button>`);
+  $("ov").firstElementChild.classList.add("home");
+}
+const toHome=()=>{mode="play";home()};
 function pause(restart){
   if(mode!=="play")return;mode="pause";$("app").classList.add("paused");
   const again=`<button class="btn alt" data-go="redo">↻ Restart Day ${G.d}</button>`,at=`<small class="kick">LEVEL ${G.L} – DAY ${G.d}/${WEEK}</small>`;
@@ -1131,7 +1145,7 @@ function levelScreen(L){
   sheet(`<small class="kick">${w.i} ${w.n}</small><h1>Level ${L}</h1><p><b>${t}</b><br>${VISITS} customers every day</p><div class="days">${[...Array(WEEK).keys()].map(i=>{const k=a+i,d=s.days[k],open=k<=s.max;return `<button class="${k===s.max?"here":d?"done":""}" data-day="${k}" ${open?"":"disabled"}><b>Day ${i+1}</b><span>${d?"★".repeat(d.s)+`<s>${"★".repeat(3-d.s)}</s>`:open?"Play":"🔒"}</span></button>`}).join("")}</div><button class="btn alt" data-go="map">‹ Level map</button>`);
 }
 $("ov").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b||b.disabled)return;const g=b.dataset.go,k=b.dataset.buy,from=r=>r==="day"?dayScreen:r==="prize"?prizeScreen:r==="pause"?()=>{mode="play";pause()}:menu;
+  const b=e.target.closest("button");if(!b||b.disabled)return;const g=b.dataset.go,k=b.dataset.buy,from=r=>r==="day"?dayScreen:r==="prize"?prizeScreen:r==="pause"?()=>{mode="play";pause()}:r==="home"?toHome:menu;
   if(b.dataset.chef){chef=b.dataset.chef;try{localStorage.setItem("craveblisss-baker",chef)}catch(e){}snd.happy();menu();return}
   if(k){const c=+b.dataset.cost;if(S.coins<c)return;S.coins-=c;S.up[k]=(S.up[k]||0)+1;save();hud();beep(700,900,1100);const y=$("ov").scrollTop;dayScreen();$("ov").scrollTop=y;return}
   if(b.dataset.lv){snd.pop();return levelScreen(+b.dataset.lv)}
@@ -1152,6 +1166,7 @@ $("ov").addEventListener("click",e=>{
   else if(g==="result")dayScreen();
   else if(g==="redo"){S=JSON.parse(dayStart);startDay(S.at)}
   else if(g==="resume"){mode="play";$("app").classList.remove("paused");$("ov").hidden=true}
+  else if(g==="sound"){setSound();toHome()}else if(g==="askredo"){mode="play";pause(true)}
   else if(g==="menu"){$("app").classList.remove("paused");menu()}
 });
 /* ---------- Boutique: clothes, hair, decor and baking pets (kept between games) ---------- */
@@ -1297,7 +1312,7 @@ function shopDo(){
 }
 $("ov").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.tab){shopTab=d.tab;pick="";snd.pop();drawShop()}else if(d.pickItem){pick=d.pickItem;snd.pop(1);drawShop()}else if(d.shop==="do")shopDo();else if(d.shop==="back"){snd.pop();shopBack()}});
-$("bShop").onclick=()=>{if(mode!=="play")return;pause();boutique(()=>{mode="play";pause()})};
+$("bShop").onclick=()=>{if(mode!=="play")return;pause();boutique(toHome)};
 /* The tower lives in its own files and loads only when opened */
 const script=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
 async function openTower(back){
@@ -1310,9 +1325,9 @@ async function openTower(back){
       onCoin:n=>pay(n),onCheckpoint:n=>{prof.cp=n;saveProf()},onTop:()=>{prof.tops++;prof.cp=0;saveProf()},onExit:()=>back()});
   }catch(e){sheet('<h1>Oh crumbs!</h1><p>The tower could not open on this device. Your bakery is safe.</p><button class="btn" data-shop="back">Back</button>');shopBack=back}
 }
-$("bTower").onclick=()=>{if(mode!=="play")return;pause();openTower(()=>{mode="play";pause()})};
+$("bTower").onclick=()=>{if(mode!=="play")return;pause();openTower(toHome)};
 
-$("app").dataset.time="m";setWorld(worldOf(lvOf(Math.min((load()||{max:0}).max,DAYS-1)))+1);fit();dress();who();requestAnimationFrame(tick);
+$("app").dataset.time="m";setWorld(worldOf(lvOf(Math.min((load()||{max:0}).max,DAYS-1)))+1);fit();dress();who();$("app").classList.add("sheeted");requestAnimationFrame(tick);
 </script>
 </body>
 </html>
