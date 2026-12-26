@@ -279,13 +279,14 @@ function start(o){
     if(climb){if(buf>0){buf=0;vel.copy(climb.n).multiplyScalar(6);knock.copy(vel);vel.y=8.500;climb=null;fx.jump();air=1}else{const u=-inp.dot(climb.n),side=inp.x*climb.r.x+inp.z*climb.r.z;vel.set(climb.r.x*side*3-climb.n.x*2,il>.1?u*4.4:-1,climb.r.z*side*3-climb.n.z*2);phase+=dt*Math.abs(vel.y)*2.2;if(il>.1&&(slideT<=0)){fx.step("wafer");slideT=.24}}}
     const sl=ground&&ground.slide;
     // at an edge: hop to the next treat by itself, or simply stop
+    if(!E&&ground&&!sl&&!climb&&il>.15&&buf<=0&&stun<=0&&!over){const n=Math.hypot(inp.x,inp.z),q=under(pos.x+inp.x/n*.6,pos.y,pos.z+inp.z/n*.6,.3,1.3);if(q&&q.lip&&q!==ground&&q.c.y+q.hy>pos.y+.12){vel.y=7.6;ground=null;coy=0;air=1;sq=-.2;fx.jump()}}
     if(E&&ground&&!sl&&!climb&&!zone&&il>.15&&buf<=0){const n=Math.hypot(inp.x,inp.z),x=inp.x/n,z=inp.z/n,q=under(pos.x+x*.6,pos.y,pos.z+z*.6,.3,1.3);if(q&&q.lip&&q!==ground&&q.c.y+q.hy>pos.y+.12){aim=q;vel.y=7.6;ground=null;coy=0;air=1;sq=-.2;fx.jump()}else if(!under(pos.x+x*.45,pos.y,pos.z+z*.45)){const s=pickAim(JUMP,x,z);if(s){aim=s;vel.y=JUMP;ground=null;coy=0;air=1;sq=-.25;fx.jump();puff(pos,"#fff0df",5,2.5,1,.16,.4,4)}else{let ok=0;for(const a of[.7,-.7,1.2,-1.2]){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);if(under(pos.x+X*.5,pos.y,pos.z+Z*.5)){inp.set(X*n*.6,0,Z*n*.6);ok=1;break}}if(!ok)inp.set(0,0,0);vel.x*=.8;vel.z*=.8}}}
     if(E&&!ground&&!aim&&!climb&&vel.y<0&&!over&&!under(pos.x+vel.x*(E.t=fallT(vel.y,Math.min(-.3,lastG-pos.y))),pos.y,pos.z+vel.z*E.t,9,.5,.2)){const n=Math.hypot(inp.x,inp.z);aim=(n>.15?pickAim(vel.y,inp.x/n,inp.z/n):null)||pickAim(vel.y,0,0)}
     if(!climb){
       if(sl){const d=sl;c0.set(d.x,0,d.z).multiplyScalar(over?0:15);const rx=-d.z,rz=d.x,s=inp.x*rx+inp.z*rz;c0.x+=rx*s*6.5;c0.z+=rz*s*6.5;const k=1-Math.exp(-dt*2.6);vel.x+=(c0.x-vel.x)*k;vel.z+=(c0.z-vel.z)*k;if(slideT<=0){slideT=.2;fx.slide();puff(pos,"#a9653a",3,2,2,.14,.4)}}
       else{if(E&&!ground&&aim){top(aim,pos.x,pos.y,pos.z,tp);const t=Math.max(.07,fallT(vel.y,Math.min(tp.y-pos.y,vel.y*vel.y/2/GRAV))),dx=tp.x-pos.x,dz=tp.z-pos.z,d=Math.hypot(dx,dz)||1;if(!aim.on||il>.5&&(dx*inp.x+dz*inp.z)/d<-.3)aim=null;else{const v=Math.min(9,d/t);inp.set(dx/d*v/sp,0,dz/d*v/sp)}}const k=1-Math.exp(-dt*(ground?16:E&&aim?14:il>.1?7:2.4)),q=ground&&ground.sticky?.5:1;vel.x+=(inp.x*sp*q-vel.x)*k;vel.z+=(inp.z*sp*q-vel.z)*k}
-      vel.y-=(E?GRAV:vel.y>0&&!held.size&&!bot?34:26)*dt;if(vel.y<-30)vel.y=-30;
-      coy=ground?.12:coy-dt;if(ground)air=0;
+      vel.y-=(E?GRAV:vel.y>0&&!held.size&&!bot&&!coarse?34:26)*dt;if(vel.y<-30)vel.y=-30;
+      coy=ground?.17:coy-dt;if(ground)air=0;
       if(buf>0&&!over&&stun<=0){if(coy>0){vel.y=E?JUMP:10.6;if(E&&il>.2){const t=2*JUMP/GRAV,n=Math.hypot(inp.x,inp.z)||1;aim=under(pos.x+inp.x*sp*t,pos.y,pos.z+inp.z*sp*t,3,1.7,.7)?null:pickAim(JUMP,inp.x/n,inp.z/n)}if(ground&&ground.moving){vel.x+=ground.vx||0;vel.z+=ground.vz||0}ground=null;coy=0;buf=0;air=1;sq=-.25;fx.jump();puff(pos,"#fff0df",5,2.5,1,.16,.4,4)}else if(air<2){vel.y=9.600;air=2;buf=0;flipT=.42;fx.flip();puff(pos,"#ffb8c8",14,4,-1,.2,.5,2);puff(pos,"#ffe08a",6,3,1,.12,.6,3)}}}
     if(knock.lengthSq()>.01)knock.multiplyScalar(Math.exp(-dt*3.2));
     pos.x+=(vel.x+knock.x)*dt;pos.y+=vel.y*dt;pos.z+=(vel.z+knock.z)*dt;
