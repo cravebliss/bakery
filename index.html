@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="Craveblisss is a cosy 2D storybook bakery simulation game. Players choose a baker, read each customer's dessert order, mix ingredients, bake, decorate and serve before patience runs out, then earn coins to spend on upgrades, outfits, hairstyles, bakery decor and helper pets. Fifty levels of seven days each take players through six illustrated bakeries on a dessert level map, with one, two or three customers waiting at the same time, star ratings, a chef cat, weather and customer reviews, plus Chocolate Tower, a 3D obby mini-game. Similar to cooking and time-management games.">
+<meta name="claude:search" content="Craveblisss is a cosy 2D storybook bakery simulation game. Players choose a baker, read each customer's dessert order, mix ingredients, bake, decorate and serve before patience runs out, then earn coins to spend on upgrades, outfits, hairstyles, bakery decor and helper pets. One hundred days take players through six illustrated bakeries on a dessert day map, with four new desserts opening every day from Day 4, one, two or three customers waiting at the same time, star ratings, a chef cat, weather and customer reviews, plus Chocolate Tower, a 3D obby mini-game. Similar to cooking and time-management games.">
 <style>
 :root{--choco:#43210f;--choco2:#643620;--choco3:#8d5a3d;--pink:#c9a07c;--pink-d:#875437;--pink-l:#f1e6da;--blush:#fbf7f1;--cream:#fffdf9;--line:#e2d0bd;--green:#3f9a5b;--amber:#ef9f2f;--red:#cf4141}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -310,6 +310,12 @@ button{transition:transform .13s,filter .13s}button:active{filter:brightness(.95
 #photo{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));background:rgba(52,20,10,.82)}#photo img{min-height:0;flex:0 1 auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.5);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:auto}#photo .pb{flex:none;display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:460px}#photo .btn{flex:1 1 40%;min-height:50px;padding:8px 6px;font-size:17px;margin:0;white-space:nowrap}#photo small{flex:none;color:#ffeedd;font-size:13px;text-align:center}#photo small:empty{display:none}
 #photo .flash{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0;animation:pflash .45s ease-out}@keyframes pflash{from{opacity:.95}}@media (max-height:480px) and (orientation:landscape){#photo{flex-direction:row}#photo img{max-width:62%}#photo .pb{width:auto;flex:1 1 0;flex-direction:column}#photo .btn{flex:none}#photo small{display:none}}
 .paused #photo *{animation-play-state:running!important}
+.new4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.new4.n1{grid-template-columns:minmax(0,190px);justify-content:center}.new4 div{background:radial-gradient(circle at 50% 38%,#fff,#ffe3ea);border:2px solid #f0c9ae;border-radius:18px;padding:6px 4px;text-align:center}.new4 svg{height:clamp(58px,13vh,112px);width:100%;display:block}.new4 b{display:block;font-size:14px;line-height:1.12;min-height:2.3em;display:grid;place-items:center}
+.gift{background:#fff1c9;border:2px dashed #e0a63a;border-radius:14px;padding:6px 8px;font-size:15px}
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.goods svg{overflow:visible}.shop.mapsheet .node small{letter-spacing:0}
+@media (max-width:460px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}.tabs button{min-height:44px;padding:2px;font-size:13px}.tabs button br{display:none}}
+@media (max-height:480px) and (orientation:landscape){.new4{grid-template-columns:repeat(4,minmax(0,1fr))}.new4 b{font-size:12px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button br{display:none}}
+.goods{grid-auto-rows:max-content}.goods button{height:auto}.goods button>b{flex:1 0 auto}.goods button>span,.goods svg{flex:none}
 </style>
 </head>
 <body>
@@ -1397,15 +1403,159 @@ Object.assign(ITEMS,{
   golden:V("truffle","Golden Truffle",300,13,["chocolate","honey","cream","peanut"],46,"#f3c45c",{glaze:"choco",side:"#cf9427"})
 });
 Object.assign(ING,{coffee:["☕","Coffee"],berry:["🍓","Strawberry"],peanut:["🥜","Peanut"],honey:["🍯","Honey"],lemon:["🍋","Lemon"],matcha:["🍵","Matcha"],banana:["🍌","Banana"],coconut:["🥥","Coconut"]});
-/* ---------- 50 levels x 7 days ---------- */
-const LEVELS=50,WEEK=7,DAYS=LEVELS*WEEK,VISITS=4,GAP=20;
+/* ---------- The big dessert list: every one has its own drawing ---------- */
+const ART=(()=>{
+  const O='stroke="#3a1608" stroke-opacity=".45" stroke-width="1.1" stroke-linejoin="round"',WH="#fff8ea",DK="#3d1a0e",MK="#7b4326";
+  const p=(d,f,o=O)=>`<path d="${d}" fill="${f}" ${o}/>`,l=(d,c,w=2,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`,e=(x,y,a,b,f,o=O)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`,g=(x,y,s,r,h)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`,shine=(x,y,a=2.4,b=1.6)=>e(x,y,a,b,"#fff",'opacity=".75"');
+  // small things that sit on top
+  const T={
+    ros:(x,y,r,c)=>e(x,y,r,r*.62,c)+e(x,y-r*.42,r*.72,r*.45,c)+p(`M${x-r*.42} ${y-r*.7}q${r*.35} ${-r*.35} ${r*.4} ${-r*.95}q${r*.3} ${r*.5} ${r*.45} ${r*.95}z`,c)+l(`M${x-r*.6} ${y-r*.1}q${r*.5} ${r*.3} ${r*1.1} 0`,"#3a1608",.9,.22)+shine(x-r*.35,y-r*.5,r*.2,r*.13),
+    straw:(x,y,s=1)=>g(x,y,s,0,p("M-7-6q7-4 14 0q1 9-7 15q-8-6-7-15z","#e5334d")+p("M-6-6l3-4 3 3 3-4 3 5q-6 3-12 0z","#5c9a3a")+[[-3,-1],[2,0],[0,4],[4,-3]].map(q=>e(q[0],q[1],.7,1,"#ffe39a","")).join("")),
+    blue:(x,y,r=5)=>e(x,y,r,r,"#4a5fb4")+l(`M${x-r*.35} ${y-r*.35}l${r*.35} ${r*.3} ${r*.4}-${r*.3}`,"#28356f",1.2)+shine(x-r*.4,y-r*.45,r*.25,r*.18),
+    rasp:(x,y,r=5,c="#d92c55")=>e(x,y,r,r*1.05,c)+[[-.4,-.4],[.35,-.45],[0,.05],[-.5,.3],[.5,.25],[0,.6]].map(q=>e(x+q[0]*r,y+q[1]*r,r*.3,r*.3,"#fff",'opacity=".28"')).join(""),
+    gold:(x,y,r=8)=>p(`M${x-r} ${y+r*.5}l${r*.35} ${r*.55} ${r*1.3} 0 ${r*.35}-${r*.55}z`,"#8a5330")+e(x,y,r,r*.92,"#e2a93a")+l(`M${x-r*.7} ${y}l${r*.4}-${r*.5} ${r*.3} ${r*.5} ${r*.4}-${r*.6} ${r*.3} ${r*.6}`,"#a87016",1.2)+shine(x-r*.35,y-r*.45),
+    ball:(x,y,r=8,c=DK)=>e(x,y,r,r*.95,c)+shine(x-r*.35,y-r*.4,r*.28,r*.18),
+    oreo:(x,y,r=8,a=0)=>g(x,y,1,a,e(0,r*.32,r,r*.62,"#24160f")+e(0,r*.12,r*.94,r*.56,WH,"")+e(0,-r*.1,r,r*.62,"#36221a")+e(0,-r*.1,r*.62,r*.36,"none",'stroke="#6b4a3a" stroke-width="1.1"')),
+    lotus:(x,y,a=0,s=1)=>g(x,y,s,a,`<rect x="-9" y="-5.500" width="18" height="11" rx="3.500" fill="#b8692c" ${O}/>`+l("M-5-2h10M-5 1.500h10","#8a4717",1.2)),
+    stick:(x,y,a=0,c=MK,h=20,w=6)=>g(x,y,1,a,`<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="1.600" fill="${c}" ${O}/>`+l(`M${-w/2+1.5} ${-h+3}v${h-6}`,"#fff",1.2,.4)),
+    curl:(x,y,a=0,c=DK)=>g(x,y,1,a,p("M-8 0q8-6 16 0q-8 5-16 0z",c)+l("M-5-.5q5-3 10 0","#fff",1,.35)),
+    nut:(x,y,c="#8fb55a",a=0)=>e(x,y,2.6,1.7,c,`stroke="#3a1608" stroke-opacity=".35" stroke-width=".7" transform="rotate(${a} ${x} ${y})"`),
+    petal:(x,y,a=0,c="#ef7f9f")=>g(x,y,1,a,p("M0-5q6 3 0 9q-6-6 0-9z",c)),
+    leaf:(x,y,a=0)=>g(x,y,1,a,p("M0 0q3-8 9-9q0 8-9 9z","#6aa544")),
+    cube:(x,y,c="#ffb52e")=>p(`M${x-4} ${y-2}l4-2.500 4 2.500v4.500l-4 2.500-4-2.500z`,c)+l(`M${x-4} ${y-2}l4 2.500 4-2.500`,"#fff",1,.6),
+    cherry:(x,y,r=5)=>l(`M${x} ${y-r}q1-7 7-8`,"#4d6b2a",1.6)+e(x,y,r,r,"#c9142e")+shine(x-r*.35,y-r*.4,r*.28,r*.2),
+    cit:(x,y,r=7,c="#ffdf3d")=>e(x,y,r,r*.62,c)+e(x,y,r*.78,r*.46,"#fff6c4","")+l(`M${x-r*.7} ${y}h${r*1.4}M${x-r*.4} ${y-r*.35}l${r*.8} ${r*.7}M${x+r*.4} ${y-r*.35}l${-r*.8} ${r*.7}`,c,1.3),
+    mac:(x,y,c="#ff9fb8",s=1)=>g(x,y,s,0,p("M-9 4q0 6 9 6t9-6z",c)+`<rect x="-8.500" y="1" width="17" height="4" rx="2" fill="${WH}"/>`+p("M-9 1q0-9 9-9t9 9z",c)+shine(-3,-4,2.4,1.4)),
+    crumb:(c,n=22,rx=34,ry=11,cy=37)=>[...Array(n)].map((_,i)=>{const a=i*2.4,r=Math.sqrt((i+.5)/n);return `<rect x="${(50+rx*r*Math.cos(a)-1.6).toFixed(1)}" y="${(cy+ry*r*Math.sin(a)-1.2).toFixed(1)}" width="3.400" height="2.600" rx=".8" fill="${c[i%c.length]}" transform="rotate(${i*40} ${(50+rx*r*Math.cos(a)).toFixed(1)} ${(cy+ry*r*Math.sin(a)).toFixed(1)})"/>`}).join("")
+  };
+  const ring=(n,f,rx=34,ry=11.5,cy=37,o=0)=>[...Array(n)].map((_,i)=>{const a=i/n*6.283+o;return[50+rx*Math.cos(a),cy+ry*Math.sin(a),i]}).sort((a,b)=>a[1]-b[1]).map(q=>f(+q[0].toFixed(1),+q[1].toFixed(1),q[2])).join("");
+  const PT=[[24,41],[38,34],[52,42],[64,34],[76,41],[38,45],[63,46]];
+  const sq=(c,x,y,w)=>p(`M${x-w} ${y}q${w*.2}-6 ${w*.6}-5 .4-6 ${w*.4}-9 5 3 ${w*.45} 8 ${w*.5} 0 ${w*.55} 6-${w} 6-${w*2} 0z`,c)+l(`M${x-w*.5} ${y-3}q${w*.4} 2 ${w*.9} 0`,"#fff",1.6,.6);
+  // whole round cake. lay: bands on the side, dr: drip colour
+  const cake=(side,top,lay=[],deco="",dr="",t=38)=>{const b=(y,c,w)=>{const a=y-w/2,z=Math.min(76,y+w/2);return `<path d="M8.500 ${a}c0 9 19 15 41.500 15s41.500-6 41.500-15V${z}c0 9-19 15-41.500 15s-41.500-6-41.500-15z" fill="${c}"/>`},drip=c=>`<g transform="translate(0 ${t-38})">`+p("M8 38c0-10 19-16 42-16s42 6 42 16v11c-4 7-8 4-10-1-3-4-6 0-7 6-3 8-8 6-9 0-4-5-8-3-9 4-3 7-8 5-9-1-3-5-7-4-8 1-4 7-8 4-9-2-3-6-6-5-8-1-6 5-15 3-15-6z",c)+l("M18 36c5-6 16-9 29-10","#fff",3.5,.55)+"</g>";
+    return{b:p(`M8 ${t}v${76-t}c0 9 19 15 42 15s42-6 42-15V${t}z`,side)+lay.map(q=>b(...q)).join("")+e(50,t,42,16,top),d:(dr?drip(dr):"")+(t===38?deco:`<g transform="translate(0 ${t-38})">${deco}</g>`),under:1,g:drip,pts:PT.map(q=>[q[0],q[1]+t-38]),ch:[50,t-7]}};
+  // a cut slice that shows its layers, from top to bottom
+  const wedge=(top,lay,deco="",rim="")=>{const A=(u,t)=>[8+82*u,48+8*u+(30+2*u)*t],sum=lay.reduce((a,q)=>a+q[1],0);let k=0,s="";for(const[c,h]of lay){const a=k/sum;k+=h;const z=k/sum,q=[A(0,a),A(1,a),A(1,z),A(0,z)].map(v=>v.map(n=>n.toFixed(1)).join(" "));s+=`<path d="M${q[0]}L${q[1]}L${q[2]}L${q[3]}z" fill="${c}"/>`}
+    return{b:s+p("M8 48L90 56V88L8 78z","none")+p("M8 48L70 20Q94 32 90 56z",top)+(rim?p("M70 20Q94 32 90 56l0 8Q97 34 72 17z",rim):""),d:deco,g:c=>p("M8 48L70 20Q94 32 90 56l-1 9q-5 5-8-3-5-6-9 3-5 7-9-3-6-7-10 1-4 6-8-2-6-6-10 0-4 4-8-3-6-4-10 1-7 2-10-5z",c)+l("M26 41l34-15","#fff",3,.5),pts:[[30,45],[44,37],[58,31],[70,29],[72,42],[56,47],[80,48]],ch:[66,33]}};
+  // a square cut from a tray
+  const block=(top,lay,deco="",h=25)=>{const sum=lay.reduce((a,q)=>a+q[1],0);let k=0,L="",R="";for(const[c,w]of lay){const a=42+h*k/sum;k+=w;const z=42+h*k/sum;L+=`<path d="M6 ${a}L50 ${a+24}V${z+24}L6 ${z}z" fill="${c}"/>`;R+=`<path d="M94 ${a}L50 ${a+24}V${z+24}L94 ${z}z" fill="${c}"/>`}
+    return{b:L+R+`<path d="M94 42L50 66V${66+h}L94 ${42+h}z" fill="#3a1608" opacity=".16"/>`+p(`M6 42v${h}l44 24 44-24V42`,"none")+p("M50 18l44 24-44 24L6 42z",top)+l(`M50 66v${h}`,"#3a1608",1,.35),d:deco,g:c=>p("M50 20l40 21v11q-5 6-10 0-5 4-9 9-5 5-9-1l-10 6q-6 4-10-1-4 1-7-4-4-7-10-5-5 2-8-3-6 3-9-3l2-9z",c)+l("M22 40l24-13","#fff",3.5,.55),pts:[[28,42],[41,34],[54,30],[70,41],[53,45],[40,51],[62,52]],ch:[50,36]}};
+  // fluted pastry shell with a filling
+  const tart=(fill,deco="",crust="#d99a52")=>({b:p("M6 52l7 26q8 12 37 12t37-12l7-26z",crust)+[...Array(11)].map((_,i)=>l(`M${12+i*7.6} ${58+Math.sin(i/10*3.14)*9}l${(5-i)*.5} ${19}`,"#8f5522",1.6,.55)).join("")+e(50,52,45,17,crust)+e(50,51,39,13.5,fill),d:deco,g:c=>e(50,50,31,10,c)+l("M30 47q8-5 18-5","#fff",3,.55),pts:[[28,51],[40,45],[52,54],[62,45],[73,52],[40,57],[62,57]],ch:[50,43]});
+  // glass or little dish
+  const cup=(lay,top,deco="")=>{let k=0,s="";const sum=lay.reduce((a,q)=>a+q[1],0),W=y=>30-(y-30)/55*9;for(const[c,h]of lay){const a=30+55*k/sum;k+=h;const z=30+55*k/sum;s+=`<path d="M${50-W(a)} ${a}Q50 ${a+9} ${50+W(a)} ${a}L${50+W(z)} ${z}Q50 ${z+9} ${50-W(z)} ${z}z" fill="${c}"/>`}
+    return{b:s+p("M18 24L28 86Q50 96 72 86L82 24","rgba(255,255,255,.12)",'stroke="#a9b9c4" stroke-width="2"')+e(50,30,30.5,9,top),d:l("M26 38l5 38","#fff",3,.6)+deco,g:c=>sq(c,50,33,24),pts:[[34,28],[44,23],[56,24],[66,29],[50,31],[40,33],[60,33]],ch:[50,14]}};
+  const pot=(c,top,deco="",y=50)=>({b:p(`M10 ${y}l5 32q8 9 35 9t35-9l5-32z`,c)+[...Array(12)].map((_,i)=>l(`M${15+i*6.4} ${y+11+Math.sin(i/11*3.14)*6}v18`,"#7f99a8",1.2,.35)).join("")+e(50,y,40,14,c)+e(50,y,35.5,11,top),d:deco,g:c=>e(50,y-1,27,8,c)+l(`M34 ${y-4}q6-3 14-3`,"#fff",2.6,.6),pts:[[30,y],[40,y-5],[52,y+3],[62,y-5],[71,y],[40,y+5],[62,y+5]],ch:[50,y-8]});
+  // long pastry, lying from lower left to upper right
+  const low=h=>`<g transform="translate(0 7)">${h}</g>`,tube=(n,f,c="",pts)=>({b:low(n),d:low(f),g:c||(c=>low(p("M17 60q4-9 18-16l34-15q12-4 15 2 3 7-8 13L40 60q-14 7-19 5t-4-5z",c)+l("M30 51l34-16","#fff",3,.6))),pts:pts||[[28,63],[38,57],[48,53],[58,47],[68,43],[76,41],[34,66]],ch:[52,45]});
+  const pile=(at,f,d="",pts,ch=[50,26])=>({b:at.map((q,i)=>f(q[0],q[1],i)).join(""),d,g:c=>p("M27 46q2-20 23-24 21 4 23 24-3 8-7 1-4-5-7 2-4 8-8-1-3-6-7 1-4 7-8-1-3-6-9-2z",c)+l("M36 38q5-9 13-11","#fff",3,.6),pts:pts||[[36,40],[46,32],[56,33],[64,41],[50,42],[42,46],[59,47]],ch});
+  const cookie=(x,y,r,c,chips)=>p(`M${x-r} ${y}v6q0 ${r*.5} ${r} ${r*.5}t${r}-${r*.5}v-6z`,c)+e(x,y,r,r*.48,c)+l(`M${x-r*.7} ${y-r*.18}q${r*.5}-${r*.2} ${r}-${r*.14}`,"#fff",2,.35)+[[-.6,.05],[-.25,-.25],[.15,.2],[.5,-.12],[.1,-.05],[-.3,.24],[.62,.12]].map((q,i)=>e(x+q[0]*r,y+q[1]*r,r*.11,r*.08,chips[i%chips.length])).join("");
+  const mix=(h,k=.58)=>{const n=parseInt(h.slice(1),16),t=[0xf4,0xdf,0xb4],c=[n>>16,n>>8&255,n&255].map((v,i)=>Math.round(v+(t[i]-v)*k));return"#"+c.map(v=>v.toString(16).padStart(2,"0")).join("")};
+  const draw=(k,G1,raw)=>{const a=A[k],s=raw?a.b.replace(/#[0-9a-f]{6}\b/gi,h=>mix(h)):a.b+(a.under&&G1?a.g(G1):"")+a.d+(!a.under&&G1?a.g(G1):"");return[s,a.pts,a.ch]};
+  const cream=(n,c,r=6.5,o=0)=>ring(n,(x,y)=>T.ros(x,y,r,c),33,11,36,o);
+  const sponge=c=>[[52,WH,5],[64,WH,5]],R3=(f,y=34)=>f(34,y)+f(66,y)+f(50,y-6);
+  const A={
+    ferrero:cake("#6b3a20","#7d4627",[[58,"#d9a760",4]],T.crumb(["#d9a760","#f1cf94"],16)+T.gold(27,33)+T.gold(50,27)+T.gold(73,33)+T.gold(50,42),"#4a220f"),
+    biscoff:cake("#e6b77a","#f0cb95",[[60,"#b8692c",7]],ring(7,(x,y,i)=>T.lotus(x,y-4,i*50,.8),31,9,37),"#c87f3a"),
+    bluecheese:wedge("#5b6fc0",[["#7f90da",2],["#fdf0cd",14],["#c98f4e",5]],T.blue(38,41)+T.blue(52,35,5.5)+T.blue(66,30)+T.blue(74,40,5.5)+T.blue(58,45)),
+    rasmalai:cake("#fff3cf","#fffbe9",[[68,"#f5cf62",6]],ring(6,(x,y)=>e(x,y-2,7.5,4.6,"#ffe58f")+T.nut(x-1,y-4,"#7da84a",20)+T.nut(x+2,y-3,"#c65a28",70),30,8.5,37)+T.petal(50,33,20)+l("M30 47l3-4M52 49l3-4M68 46l3-3","#d95f20",1.3)),
+    gulab:cake("#f7e2bd","#fff1d3",[[60,"#c98a43",6]],ring(6,(x,y)=>T.ball(x,y-4,7.5,"#8a3b12"),29,9,37)+T.petal(50,34,10)+T.nut(44,38)+T.nut(57,38,"#8fb55a",60),"#e39a35"),
+    oreocrunch:cake("#4b3a35","#f7f2ea",[[52,"#fffaf0",6],[65,"#fffaf0",6]],T.crumb(["#2a1a14","#4a352b","#fffaf0"],30)+T.oreo(30,30)+T.oreo(70,30)+T.oreo(50,24)),
+    dutch:cake("#3a180c","#4c2212",[[58,"#6b3520",4],[69,"#6b3520",4]],ring(9,(x,y,i)=>T.curl(x,y-3,i*37,i%2?"#6b3520":"#2a0f06"),29,9,36)+T.curl(50,30,20,"#8a4a2c")+T.curl(47,36,-30,"#5a2a16"),"#2a0f06"),
+    praline:cake("#b77b45","#c98d55",[[58,"#7b4326",5]],T.crumb(["#f0cf92","#a5652c","#e0a95c"],28)+cream(6,"#8a4f2b")+T.ball(50,29,7,"#a5652c")),
+    tiramisu:cake("#ead2a8","#7a4a2b",[[50,"#8a5530",5],[62,WH,6],[72,"#8a5530",4]],cream(9,WH,6)+l("M40 34q10-7 20 0M42 39q8-4 16 0","#4b2614",2,.7)+T.ball(50,30,3.5,"#3a180c")),
+    blackforest:cake("#4a2113","#fffaf0",[[53,"#fffaf0",7],[67,"#fffaf0",6],[60,"#b5152d",2]],T.crumb([DK,"#5b2f19"],24,20,7,36)+ring(7,(x,y)=>T.ros(x,y,7,"#fffaf0")+T.cherry(x,y-8,4),33,11,37)),
+    whiteforest:cake("#fff3dc","#fffdf6",[[54,"#f6c8cf",5],[67,"#f6c8cf",5]],ring(8,(x,y,i)=>T.curl(x,y-2,i*41,"#fff6e0"),20,6,35)+ring(6,(x,y)=>T.ros(x,y,7,"#fffdf6")+T.cherry(x,y-8,4),33,11,37,.5)),
+    mango:cake("#ffd061","#ffb52e",[[57,"#fff3cf",8],[70,"#e9a63a",5]],R3((x,y)=>T.cube(x-5,y+4)+T.cube(x+4,y+5,"#ff9d1f")+T.cube(x,y-1,"#ffc64d"))+T.leaf(52,24,10)+T.leaf(49,24,-90)),
+    shortcake:cake("#ffe9b8","#fffaf0",[[52,"#fffaf0",6],[58,"#ea4560",5],[65,"#fffaf0",5]],cream(8,"#fffaf0",6)+T.straw(36,33,.95)+T.straw(64,33,.95)+T.straw(50,29,1.2)),
+    pistarose:cake("#bfd48c","#d5e5a8",[[55,"#f7b7c8",6],[67,"#8fb55a",4]],T.crumb(["#7da84a","#a9c96b"],20)+T.petal(32,36,30)+T.petal(44,30,-20)+T.petal(58,32,60)+T.petal(69,38,10)+T.petal(52,41,-50)+T.ros(50,34,6,"#f7a3b8")),
+    caramel:cake("#dc9a45","#f0bb66",[[62,"#fff1cf",6]],T.crumb(["#f7d07c","#b8692c","#e8a03e"],30)+p("M36 34l6-15 7 14zM52 33l8-18 6 19z","#f2a93a")+shine(43,27,1.4,3)+shine(60,25,1.4,3),"#b5651d"),
+    nutella:cake("#5a2c17","#6b371d",[[60,"#c98f55",5]],p("M22 37q12-12 28-10t28 8q-9 9-25 9T22 37z","#3d1a0e")+l("M30 37q10-6 21-3t19 1M36 41q12-4 27 0","#8a5030",2,.9)+[[30,30],[69,30],[50,45]].map(q=>T.ball(q[0],q[1],5,"#b8743a")).join(""),"#3d1a0e"),
+    kitkat:{...cake("#7a3f22","#4a220f",[],T.crumb(["#e23a4e","#ffd23f","#58b4e8","#6cc56a","#ff9b3d"],30,31,10,36)),b:p("M8 38v38c0 9 19 15 42 15s42-6 42-15V38z","#4a220f")+[...Array(11)].map((_,i)=>{const x=8+i*7.64,f=u=>Math.sqrt(Math.max(0,1-((u-50)/42)**2))*15;return p(`M${x} ${33+f(x)}h7.200V${77+f(x+3.6)}h-7.200z`,i%2?"#8a4b2a":"#7a3f22")+l(`M${x+2} ${40+f(x)}v28`,"#fff",1.2,.3)}).join("")+p("M8 58q0 11 42 15t42-15v6q0 11-42 15T8 64z","#d8283f")+e(50,38,40,14,"#4a220f")},
+    browniecheese:wedge("#f7e4b4",[["#fbeec8",10],["#5a2c17",9]],[[34,43],[48,37],[62,31],[74,36],[62,46],[78,48]].map(q=>T.cube(q[0],q[1],"#5a2c17")).join("")),
+    lava:{b:p("M22 48q2 0 4 30 2 8 24 8t24-8q2-30 4-30z","#5a2c17")+e(50,48,28,10,"#6b371d"),d:e(50,86,40,7,"#3a1206",'opacity=".9"')+p("M36 47q14-8 28 0 5 10 2 24-3 9-8 3-3-6-7 4-5 12-11 2-4-10-4-33z","#3a1206")+l("M42 52q-1 12 1 22","#a86340",2.4,.8)+T.crumb(["#ffffff"],12,22,5,44)+T.rasp(77,79,6)+T.leaf(82,76,20),g:c=>sq(c,50,48,20),pts:[[34,47],[42,43],[52,46],[62,43],[67,48],[46,50],[57,50]],ch:[50,33]},
+    basque:cake("#e8b562","#4a2512",[],e(50,36,33,11,"#6e3a1a",'opacity=".8"')+e(44,33,14,4,"#a5652c",'opacity=".7"')+p("M8 38q-3-8 4-13l5 5q8-9 18-8l3 3q12-4 22-1l4-3q14 3 17 8l6-2q7 5 5 11v7q-5 6-10 2-8 5-16 3-9 4-18 1-10 3-19-1-9 2-13-3-6 1-8-9z","none",'stroke="#d8c2a0" stroke-width="2.600" stroke-linejoin="round"'),"",34),
+    cotton:cake("#ffe9a8","#d98f3f",[[72,"#ffd980",8]],T.crumb(["#ffffff"],20,30,9,36)+l("M22 34q10-8 26-9","#fff",4,.5)+l("M20 58q-2 8 0 14M80 58q2 8 0 14","#e0b45a",2,.6),"",28),
+    opera:block("#33140a",[["#33140a",3],["#e3b877",5],["#8a5530",3],["#e3b877",5],["#4a2113",3],["#e3b877",5],["#8a5530",3]],l("M34 43q6-9 13-5t-3 8M52 38q8-4 12 1","#f3c766",2.4)+e(66,44,3,2,"#f3c766","")),
+    rainbow:wedge("#fffaf0",[["#ff6b6b",4],["#fffaf0",1.3],["#ffb04a",4],["#fffaf0",1.3],["#ffe45c",4],["#fffaf0",1.3],["#7ed07a",4],["#fffaf0",1.3],["#63b5f2",4],["#fffaf0",1.3],["#b085ea",4]],[[34,43],[46,36],[60,30],[72,30],[60,42],[76,44]].map((q,i)=>e(q[0],q[1],2.4,1.8,["#ff6b6b","#63b5f2","#ffd23f","#7ed07a","#b085ea","#ff8fb8"][i])).join("")),
+    coconut:cake("#fffdf6","#ffffff",[[60,"#f1e4cd",4]],ring(18,(x,y,i)=>l(`M${x-4} ${y}q4-${3+i%3} 8 0`,i%3?"#efe0c4":"#d9bf94",1.8),30,10,36)+ring(5,(x,y)=>T.ball(x,y-3,6,"#fff6e4"),24,7,36)+p("M44 32q6-9 13 0z","#8a5530")+p("M46 32q5-6 9 0z","#ffffff")),
+    mochacake:cake("#a87650","#c69a72",[[56,"#5a2c17",5],[68,"#f2dfc2",4]],cream(8,"#8a5a3c",6)+[[43,36,-20],[52,31,25],[58,38,60]].map(q=>g(q[0],q[1],1,q[2],e(0,0,5,3.4,"#3a180c")+l("M-4 0q4-2 8 0","#8a5a3c",1.1))).join("")),
+    saltcaramel:cake("#c9853e","#e0a254",[[56,"#fff1cf",5],[68,"#fff1cf",5]],cream(6,"#fff1cf",7)+T.crumb(["#ffffff","#e9f4fb"],16,20,6,36),"#a85a18"),
+    redberry:cake("#b81f33","#fffaf0",[[53,"#fffaf0",5],[66,"#fffaf0",5]],T.crumb(["#b81f33","#d9405a"],16,34,11,37)+T.straw(35,35,.9)+T.rasp(50,29,6)+T.blue(62,34,5)+T.rasp(68,39,5)+T.blue(43,40,4.500)+T.straw(56,40,.8)),
+    saffron:cake("#ffd36e","#ffe7a4",[[58,"#fff8e2",6],[70,"#fff8e2",4]],[[30,36,20],[42,31,-30],[55,36,10],[66,32,60],[70,40,-10],[45,42,40]].map(q=>g(q[0],q[1],1,q[2],l("M-5 0q5-4 10 0","#d9461a",1.8))).join("")+T.nut(36,40)+T.nut(60,41,"#7da84a",40)+T.nut(50,30,"#f6ead0",80)+p("M46 36q4-6 8 0-4 5-8 0z","#f0a51f")),
+    pineapple:cake("#f3cf78","#e08f27",[[72,"#c97a2b",6]],[[30,36],[50,30],[70,36],[50,42]].map(q=>`<path fill-rule="evenodd" d="M${q[0]-11} ${q[1]}a11 6 0 1 0 22 0a11 6 0 1 0-22 0zM${q[0]-4} ${q[1]}a4 2.200 0 1 0 8 0a4 2.200 0 1 0-8 0z" fill="#ffd84a" ${O}/>`+e(q[0],q[1]-.5,3,2,"#c9142e")).join("")),
+    cookiecake:cake("#d59a55","#e2ab66",[[72,"#c28440",6]],[[25,38],[36,31],[46,41],[57,30],[66,40],[77,36],[36,44],[55,37]].map(q=>e(q[0],q[1],3.4,2.4,DK)).join("")+ring(10,(x,y,i)=>T.ros(x,y,4.6,i%2?"#ff8fb0":"#fffaf0"),37,13,37),"",46),
+    pralinecr:cake("#e9c795","#a5652c",[[55,"#7b4326",4],[66,"#f6e4c4",6]],T.crumb(["#f3d08b","#8a4b22","#d9964a"],36,36,12,37)+ring(5,(x,y,i)=>p(`M${x-6} ${y}l5-9 7 7z`,i%2?"#f0b850":"#d98c2c"),25,8,36)),
+    icecake:cake("#fbf6ee","#fffdf8",[[72,"#33211a",9],[52,"#d9d0c6",2]],T.crumb(["#33211a","#5a463c"],22)+T.oreo(28,33,7)+T.oreo(72,33,7)+T.ros(50,38,10,"#fffdf8")+T.oreo(50,24,7.5,12)+T.stick(63,31,18,"#e2b072",14,4),"#33211a"),
+    blackcurrant:cake("#8a5aa8","#5c2f7d",[[52,"#c9a4dc",5],[70,"#efdcf4",7]],[[30,37],[38,31],[46,38],[54,30],[62,37],[70,32],[50,43]].map((q,i)=>T.ball(q[0],q[1],5,i%2?"#2f1546":"#43206a")).join("")+T.leaf(56,27,0)),
+    bento:{b:p("M6 50l8 32q36 12 72 0l8-32z","#f3d9b2")+p("M6 50l12-14h64l12 14q-44 12-88 0z","#fff4de")+p("M24 44v22q0 8 26 8t26-8V44z","#ffc3d3")+e(50,44,26,9,"#ffd9e3"),d:ring(9,(x,y)=>T.ros(x,y,4,"#fffaf0"),24,7.500,43)+p("M50 48c-9-5-6-11-3-11 2 0 3 2 3 2s1-2 3-2c3 0 6 6-3 11z","#e5334d")+l("M33 62q8 4 17 4t17-4","#fffaf0",2.500),g:c=>p("M25 44q2-9 25-9t25 9v7q-4 5-7 0-4 6-8 1-4 7-9 0-4 5-8 0-4 5-8-1-6 4-10-1z",c)+l("M34 41q6-3 13-3","#fff",2.4,.6),pts:[[34,44],[43,40],[54,39],[64,43],[50,46],[40,48],[60,48]],ch:[50,32]},
+    heart:{b:p("M50 84C16 66 4 52 8 38 13 24 38 26 50 40 62 26 87 24 92 38c4 14-8 28-42 46z","#ff9db6")+p("M50 73C20 56 6 46 9 34c5-13 30-11 41 3 11-14 36-16 41-3 3 12-11 22-41 39z","#ffd3de"),d:[[50,38],[41,30],[31,26],[20,27],[12,34],[13,43],[21,51],[31,58],[41,65],[50,70],[59,65],[69,58],[79,51],[87,43],[88,34],[80,27],[69,26],[59,30]].map(q=>T.ros(q[0],q[1],4.8,"#fffaf0")).join("")+T.cherry(31,40,4)+T.cherry(69,40,4)+T.cherry(50,54,4)+l("M36 47q7 5 14 0t14 0","#d9486c",2),g:c=>p("M50 65C28 52 17 44 19 36c4-8 22-6 31 6 9-12 27-14 31-6 2 8-9 16-31 29z",c)+l("M25 37q5-4 11-1","#fff",3,.6),pts:[[29,38],[39,42],[50,48],[61,42],[71,38],[42,52],[58,52]],ch:[50,38]},
+    crepe:wedge("#f3cd84",[...Array(9)].flatMap((_,i)=>[[i%2?"#e6b765":"#f0c987",3],["#fffaf0",2]]),l("M30 42l34-14M40 45l34-14M54 47l26-10","#c98a3c",1.4,.5)+T.ros(66,34,7,"#fffaf0")+T.straw(66,24,.8)),
+    dulce:cake("#f2ddb6","#c98540",[[52,"#b9702c",5],[62,"#b9702c",5],[72,"#b9702c",4]],l("M22 36q8-8 14 0t14 0 14 0 14 0M28 42q8-6 14 0t14 0 14 0","#f5d9a4",2.4)+T.ros(50,35,8,"#f0c17c"),"#b56a25"),
+    tiracup:cup([["#fff3d8",10],["#8a5530",8],["#fff3d8",10],["#8a5530",8],["#fff3d8",8]],"#6b3a20",T.crumb(["#8a5530","#4b2614"],18,24,6,30)+g(66,20,1,25,`<rect x="-4" y="-18" width="8" height="30" rx="4" fill="#e9bd78" ${O}/>`)),
+    eclair:tube(p("M10 68q-2-14 14-20l44-20q18-6 23 5t-10 20L38 74Q14 82 10 68z","#d99a4e")+p("M12 72q10 8 26 1l44-21q9-5 9-11 6 10-9 18L40 80q-20 8-28-8z","#fff3d8"),p("M15 60q4-9 18-16l36-16q13-4 16 3 3 7-9 13L40 62q-14 7-20 5t-5-7z",DK)+l("M28 52l36-17","#fff",3.4,.45)+l("M34 60l4-9M46 54l4-9M58 48l4-9","#c98f55",1.8)),
+    macarons:pile([[28,72],[72,72],[50,44]],(x,y,i)=>T.mac(x,y,["#ff9fb8","#a9d88a","#c3a3ee"][i],2.05),T.mac(50,71,"#ffd76a",1.6),[[40,38],[48,31],[56,31],[62,39],[50,39]],[50,20]),
+    creampuffs:pile([[27,70],[73,70],[50,42]],(x,y)=>p(`M${x-21} ${y+4}q2 14 21 14t21-14z`,"#c98a43")+p(`M${x-21} ${y+4}q-2-8 6-7 4-6 9-2 6-5 11 0 9-3 10 3 7 0 5 6-26 8-41 0z`,"#fffaf0")+p(`M${x-19} ${y-2}q1-18 19-18t19 18q-19 7-38 0z`,"#e0a55a")+shine(x-7,y-13,4,2),T.crumb(["#ffffff"],16,14,7,30)),
+    churros:tube([[0,0],[9,12],[-6,14]].map(q=>`<g transform="translate(${q[0]} ${q[1]-6})">`+p("M14 66q-6-8 3-13l52-26q8-3 12 4t-4 12L26 69q-8 4-12-3z","#c8762c")+l("M19 60l54-27M23 65l54-27","#8a4717",1.6,.6)+l("M17 57l54-27","#ffe3b0",1.2,.6)+"</g>").join(""),[...Array(26)].map((_,i)=>{const t=i/26;return e(20+t*56+i%3*2,62-t*28+i%5*4,.9,.9,"#fff",'opacity=".9"')}).join("")+p("M66 70h28l-4 18q-10 4-20 0z","#fffaf0")+e(80,70,14,5,DK),undefined),
+    profiteroles:pile([[24,76],[50,79],[76,76],[36,57],[64,57],[50,38]],(x,y)=>e(x,y,15,13,"#dea457")+l(`M${x-8} ${y-5}q4-5 9-5`,"#fff",2.2,.5),[[50,34],[36,54],[64,54]].map(q=>p(`M${q[0]-13} ${q[1]}q3-12 13-12t13 12q-1 7-5 3-3-3-5 4-3 6-6-1-4-5-6 0-4 2-4-6z`,DK)+shine(q[0]-5,q[1]-6)).join("")),
+    banoffee:tart("#c9853e",ring(9,(x,y)=>e(x,y,6.5,4.2,"#fff0b8")+l(`M${x-1.500} ${y}h3`,"#c9a24a",1.4),29,9,50)+T.ros(50,48,12,"#fffaf0")+T.curl(50,38,15)+T.curl(46,44,-30)),
+    choctart:tart("#33140a",l("M26 50q10-9 26-8","#fff",3,.3)+ring(8,(x,y)=>T.ball(x,y-1,3.4,"#f0d6a8"),31,10,50)+T.curl(46,49,-20,"#7b4326")+T.curl(56,47,30,"#f0d6a8")),
+    fruittart:tart("#ffe39a",T.straw(34,48,1.05)+T.straw(66,48,1.05)+T.blue(50,43,5.4)+T.blue(43,56,4.6)+T.rasp(57,56,5)+e(24,52,5,3.4,"#a9d05a")+e(76,52,5,3.4,"#a9d05a")+T.cube(50,51)+T.leaf(56,39,0)),
+    brulee:pot("#f3f7f9","#d98324",e(43,47,12,4,"#a5520f",'opacity=".55"')+e(60,53,10,3.4,"#8a3d0c",'opacity=".5"')+l("M34 51l10-5 5 5 9-6 8 4M49 51l3 7","#6e2f08",1.4,.8)+T.rasp(70,44,5)+T.leaf(74,41,10)),
+    panna:{b:p("M26 34q-3 40-8 48 32 12 64 0-5-8-8-48z","#fff8ec")+e(50,34,24,8,"#fffdf7"),d:e(50,85,42,7,"#d92c55",'opacity=".85"')+p("M26 34q2-8 24-8t24 8q1 14-3 15-4 0-5-7-3-4-5 4-2 14-7 13-4-1-4-12-3-6-6 1-3 9-7 6-4-3-4-11-7 4-7-9z","#d92c55")+shine(40,31,6,2)+T.rasp(50,28,5)+T.leaf(55,25,0),g:c=>p("M27 33q2-7 23-7t23 7v6q-6 6-10 0-6 7-13 0-6 6-11 0-7 5-12-1z",c)+l("M36 30q6-2 12-2","#fff",2.4,.6),pts:[[34,33],[42,29],[53,30],[62,29],[67,34],[45,36],[57,36]],ch:[50,20]},
+    tresleches:block("#fffdf4",[["#fffdf4",5],["#f3d391",11],["#e9c27a",5]],p("M6 67l44 24 44-24q2 9-8 12l-36 17-36-17Q4 76 6 67z","#fff6e4",'opacity=".9"')+T.crumb(["#c98a43","#a5652c"],20,26,11,42)+T.straw(50,34,1.1)),
+    kunafa:{b:p("M6 52v16q0 20 44 20t44-20V52z","#e58a1f")+e(50,52,44,18,"#f5a62f"),d:[...Array(26)].map((_,i)=>{const a=i*2.4,r=Math.sqrt((i+.5)/26);return l(`M${(44+38*r*Math.cos(a)).toFixed(1)} ${(52+14*r*Math.sin(a)).toFixed(1)}q6-4 12 1`,i%2?"#ffd07a":"#c76a10",1.4,.85)}).join("")+[...Array(22)].map((_,i)=>{const a=i*2.4,r=Math.sqrt((i+.5)/22);return T.nut(+(50+17*r*Math.cos(a)).toFixed(1),+(51+7*r*Math.sin(a)).toFixed(1),i%3?"#7da84a":"#a9c96b",i*30)}).join("")+l("M14 64q10 12 36 12t36-12","#fff3cf",3,.6),g:c=>e(50,49,30,11,c)+l("M30 46q8-5 18-5","#fff",3,.6),pts:PT.map(q=>[q[0],q[1]+12]),ch:[50,42]},
+    baklava:pile([[27,72],[73,72],[50,50]],(x,y)=>[4,3,2,1,0].map(i=>p(`M${x-23} ${y+i*3.4-6}l23 11 23-11v3l-23 11-23-11z`,i%2?"#f3cf86":"#c98330")).join("")+p(`M${x} ${y-17}l23 11-23 11-23-11z`,"#e8a848")+l(`M${x-15} ${y-6}l15 7 15-7`,"#fff",1.4,.4),[[27,66],[73,66],[50,44]].map(q=>[[-5,0],[0,-2],[5,0],[0,3],[-2,1]].map((o,i)=>T.nut(q[0]+o[0],q[1]+o[1],i%2?"#7da84a":"#a9c96b",i*40)).join("")).join(""),[[38,42],[46,38],[55,38],[62,43],[50,46]],[50,32]),
+    mochi:pile([[28,68],[72,68],[50,44]],(x,y,i)=>p(`M${x-22} ${y+8}q-2-26 22-26t22 26q-1 10-22 10t-22-10z`,["#ffc3d6","#cfe6b0","#fffaf2"][i])+shine(x-9,y-8,5,3),T.crumb(["#ffffff"],10,14,6,34)+[[28,82],[72,82],[50,58]].map(q=>l(`M${q[0]-15} ${q[1]-3}q15 6 30 0`,"#fff",2.4,.7)).join("")),
+    fudgycookies:pile([[50,76],[50,64],[50,52]],(x,y,i)=>cookie(x+[0,4,-3][i],y-4,37,["#4a2113","#5a2c17","#6b371d"][i],["#2a0f06","#a8683c","#fff3d8"]),"",[[30,46],[42,41],[54,45],[64,42],[70,49],[42,52],[58,53]],[48,36]),
+    brookies:pile([[50,64]],(x,y)=>p("M8 52v20l42 18 42-18V52z","#4a2113")+p("M8 52v9l42 18 42-18v-9z","#d59a55")+p("M50 28l42 22-42 20L8 50z","#e2ab66"),[[28,49],[42,42],[54,36],[62,48],[48,56],[72,50],[38,53]].map(q=>e(q[0],q[1],3.6,2.4,DK)).join(""),[[30,48],[44,40],[56,38],[68,48],[50,54],[40,54],[60,56]],[50,38]),
+    madeleines:pile([[30,72],[70,72],[50,44]],(x,y)=>p(`M${x-7} ${y+16}q-18-6-15-24 4-13 22-13t22 13q3 18-15 24-7 3-14 0z`,"#e6ab55")+[-14,-7,0,7,14].map(o=>l(`M${x+o*.25} ${y+13}L${x+o} ${y-14+Math.abs(o)*.45}`,"#a8661f",1.6,.7)).join("")+shine(x-8,y-8,4,2),T.crumb(["#ffffff"],14,15,8,38)),
+    cannoli:tube(p("M12 66q-5-10 6-16l48-24q14-5 19 5t-6 19L32 76q-14 6-20-10z","#d08a3e")+l("M26 50q8 8 8 24M44 40q9 9 9 24M62 31q9 9 9 24","#8f5522",2,.6)+[[24,56],[40,54],[58,44],[72,38]].map(q=>e(q[0],q[1],2,1.4,"#f3cf95")).join(""),T.ros(15,61,10,"#fffaf0")+T.ros(84,36,10,"#fffaf0")+[[12,58],[18,63],[86,32],[81,37]].map((q,i)=>T.nut(q[0],q[1],i%2?"#7da84a":"#5a2c17",i*50)).join("")),
+    pavlova:{b:p("M8 66q-4-10 8-12 2-10 14-7 8-9 20-4 12-6 20 4 13-2 13 8 12 2 8 12-2 18-41 20T8 66z","#fffaf2")+l("M14 72q6 6 14 7M44 84q10 1 18-1M78 78q6-3 9-8M20 60q4-3 9-2","#e0cdb4",2,.8),d:p("M22 50q4-12 14-9 6-9 15-4 9-5 14 4 11-2 13 9-28 12-56 0z","#ffffff")+T.straw(36,42,1)+T.blue(48,38,5)+T.straw(60,41,1)+T.rasp(48,48,5)+T.blue(69,47,4.4)+T.blue(29,49,4.2)+T.leaf(54,34,0),g:c=>sq(c,50,48,26),pts:[[30,46],[40,40],[52,42],[62,40],[70,46],[44,50],[58,50]],ch:[50,30]},
+    souffle:{...pot("#f3f7f9","#e6ab55",""),d:p("M14 50q-4-20 6-26 30-14 60 0 10 6 6 26-36 14-72 0z","#e9b25e")+e(50,26,32,9,"#c9822f")+l("M20 34q-2 8 0 15M50 42v14M80 34q2 8 0 15","#b8752a",1.8,.5)+T.crumb(["#ffffff"],22,26,7,26),g:c=>e(50,25,24,6,c)+l("M36 23q6-2 12-2","#fff",2.4,.6),pts:[[32,26],[42,22],[52,28],[62,22],[70,26]],ch:[50,15]},
+    waffles:{b:p("M4 58v10l46 22 46-22V58z","#b8702a")+p("M50 26l46 32-46 24L4 58z","#e0a04a")+[1,2,3,4].map(i=>l(`M${50-46*i/5} ${26+32*i/5}l46 24M${50+46*i/5} ${26+32*i/5}l-46 24`,"#a8621f",3,.75)).join(""),d:p("M36 52q2-10 14-10t16 9q8 8-2 11-6 0-7 8-3 5-7-1-2-6-9-5-13-4-5-12z","#e08a1f",'opacity=".85"')+`<rect x="42" y="44" width="16" height="9" rx="2.500" fill="#ffe58a" ${O}/>`+T.straw(68,55,.9)+T.blue(33,56,4.400),g:c=>sq(c,50,52,22),pts:[[34,50],[44,43],[56,42],[66,50],[50,54],[42,60],[60,61]],ch:[50,33]},
+    pancakes:pile([[50,80],[50,71],[50,62],[50,53]],(x,y,i)=>p(`M${x-38} ${y}v5q0 13 38 13t38-13v-5z`,"#f3cf8a")+e(x,y,38,13,i%2?"#d9964a":"#cf8638"),p("M20 52q8-9 30-9t30 8q2 12-3 20-4 4-5-4-2-10-8-7-3 14-7 17-5 0-4-10-4-6-10-3-8 5-9 12-4 3-5-5 0-8-9-19z","#d9801c",'opacity=".85"')+`<rect x="42" y="40" width="17" height="10" rx="2.500" fill="#ffe58a" ${O}/>`+T.blue(30,49,4)+T.blue(70,49,4),[[30,50],[40,46],[52,55],[62,46],[72,51],[40,56],[62,57]],[50,36]),
+    choux:pile([[50,62]],(x,y)=>p("M10 66q2 22 40 22t40-22z","#c98a43")+p("M8 66q-4-8 8-8 4-7 12-3 10-6 20 0 11-5 20 1 10-4 15 3 11 0 9 7-40 14-84 0z","#fff3d8"),p("M14 56q0-13 11-15 3-14 18-12 14-9 24 3 14 1 14 13 7 3 5 11-36 12-72 0z","#dda052")+l("M28 45q5-7 13-5M46 36q8-6 17 0M62 49q8-5 14 0M38 53q7-4 14 0","#fff0c0",3,.75)+[[34,50],[56,45],[70,54],[46,42]].map(q=>e(q[0],q[1],1.500,1.100,"#fff","")).join("")),
+    truffles:pile([[24,76],[50,80],[76,76],[37,57],[63,57],[50,38]],(x,y,i)=>T.ball(x,y,14,["#4a2113","#7b4326","#fff3d8","#7da84a","#3a180c","#5a2c17"][i])+l(`M${x-9} ${y+1}q9-7 18 0M${x-7} ${y+6}q7-5 14 0`,["#c98f55","#33140a","#d98aa0","#5b7f33","#e0a95c","#c98f55"][i],1.8,.85),"")
+  };
+  return{draw,has:k=>k in A}})();
+/* name, seconds in the oven, ingredients. Four of them open every day from Day 4, in this order. A plain word is a recipe the game already had. */
+const SWEETS=[["truffle","Chocolate Truffle Cake"],["ferrero","Ferrero Rocher Cake",13,"maida chocolate hazelnut cream"],["biscoff","Lotus Biscoff Cake",12,"maida biscuit caramel cream"],["velvet","Red Velvet Cake"],
+  ["bluecheese","Blueberry Cheesecake",12,"cheese biscuit blueberry"],["rasmalai","Rasmalai Cake",12,"maida doodh saffron pistachio"],["gulab","Gulab Jamun Cake",12,"maida doodh cheeni rose"],["oreocrunch","Oreo Crunch Cake",12,"maida biscuit chocolate cream"],
+  ["dutch","Dutch Chocolate Cake",13,"maida chocolate makhan cream"],["praline","Hazelnut Praline Cake",13,"maida hazelnut caramel makhan"],["tiramisu","Tiramisu Cake",11,"biscuit coffee cheese cheeni"],["blackforest","Black Forest Cake",13,"maida chocolate cream cherries"],
+  ["whiteforest","White Forest Cake",13,"maida vanilla cream cherries"],["mango","Mango Mousse Cake",10,"mango cream cheeni biscuit"],["shortcake","Strawberry Shortcake",11,"maida berry cream"],["pistarose","Pistachio Rose Cake",12,"maida pistachio rose cream"],
+  ["caramel","Caramel Crunch Cake",12,"maida caramel makhan"],["nutella","Nutella Fudge Cake",12,"maida chocolate hazelnut doodh"],["kitkat","KitKat Overload Cake",12,"maida chocolate biscuit makhan"],["browniecheese","Brownie Cheesecake",12,"cheese chocolate makhan egg"],
+  ["lava","Chocolate Lava Cake",9,"chocolate makhan egg cheeni"],["matcha","Matcha Cake"],["basque","Burnt Basque Cheesecake",13,"cheese egg cream cheeni"],["cotton","Japanese Cotton Cheesecake",13,"cheese egg doodh maida"],
+  ["opera","Opera Cake",12,"maida coffee chocolate makhan"],["rainbow","Rainbow Cake",13,"maida egg vanilla cream"],["coconut","Coconut Cream Cake",12,"maida coconut cream cheeni"],["lemon","Lemon Drizzle Cake"],
+  ["saltcaramel","Salted Caramel Cake",12,"maida caramel cream makhan"],["mochacake","Mocha Coffee Cake",12,"maida coffee chocolate doodh"],["redberry","Red Berry Velvet Cake",13,"maida berry vanilla cheese"],["saffron","Saffron Milk Cake",11,"maida doodh saffron cheeni"],
+  ["pineapple","Pineapple Upside-Down Cake",12,"maida pineapple caramel egg"],["cookiecake","Choco Chip Cookie Cake",11,"maida chocolate makhan vanilla"],["pralinecr","Praline Crunch Cake",12,"maida hazelnut caramel cream"],["icecake","Oreo Ice Cream Cake",8,"biscuit cream doodh"],
+  ["blackcurrant","Blackcurrant Cake",12,"maida currant cream"],["bento","Bento Cake",9,"maida vanilla makhan cream"],["heart","Vintage Heart Cake",12,"maida berry makhan cream"],["crepe","Mille Crepe Cake",10,"maida egg doodh cream"],
+  ["dulce","Dulce de Leche Cake",12,"maida caramel doodh"],["tiracup","Tiramisu Cups",8,"biscuit coffee cheese"],["eclair","Chocolate Éclairs",9,"maida egg chocolate cream"],["macarons","French Macarons",9,"almond egg cheeni"],
+  ["creampuffs","Cream Puffs",8,"maida egg cream"],["bomboloni","Bomboloni"],["cinnamon","Cinnamon Rolls"],["churros","Churros",7,"maida cinnamon cheeni"],["profiteroles","Profiteroles",9,"maida egg chocolate"],["banoffee","Banoffee Pie",10,"biscuit banana caramel cream"],
+  ["choctart","Chocolate Tart",11,"maida chocolate cream makhan"],["fruittart","Fruit Tartlets",9,"maida berry blueberry cream"],["brulee","Crème Brûlée",10,"cream egg vanilla cheeni"],["panna","Panna Cotta",8,"cream vanilla berry"],
+  ["tresleches","Tres Leches",11,"maida doodh cream egg"],["kunafa","Kunafa",11,"cheese makhan pistachio cheeni"],["baklava","Baklava",11,"maida pistachio honey makhan"],["mochi","Mochi",7,"riceflour cheeni berry"],["donut","Doughnuts"],["brownie","Brownies"],["blondie","Blondies"],
+  ["fudgycookies","Fudgy Cookies",8,"maida chocolate makhan cheeni"],["brookies","Brookies",10,"maida chocolate vanilla makhan"],["madeleines","Madeleines",8,"maida egg lemon"],["cannoli","Cannoli",9,"maida cheese pistachio"],
+  ["pavlova","Pavlova",11,"egg cheeni berry cream"],["souffle","Soufflé",9,"egg doodh vanilla"],["waffles","Waffles",7,"maida egg honey"],["pancakes","Mini Pancakes",7,"maida egg doodh honey"],["choux","Choux Pastry",9,"maida egg makhan"],["truffles","Chocolate Truffles",7,"chocolate cream hazelnut"]];
+Object.assign(ING,{hazelnut:["🌰","Hazelnut"],caramel:["🍮","Caramel"],mango:["🥭","Mango"],pineapple:["🍍","Pineapple"],egg:["🥚","Egg"],rose:["🌹","Rose"],cherries:["🍒","Cherries"],currant:["🍇","Blackcurrant"],
+  blueberry:['<svg viewBox="0 0 40 40"><g stroke="#28356f" stroke-width="1.500"><circle cx="13" cy="24" r="9" fill="#4a5fb4"/><circle cx="27" cy="25" r="9" fill="#5b6fc8"/><circle cx="20" cy="13" r="9" fill="#5167c0"/></g><path d="M16 12l4 3 4-3M9 23l4 3 4-3M23 24l4 3 4-3" fill="none" stroke="#1d2857" stroke-width="2"/></svg>',"Blueberry"],
+  pistachio:['<svg viewBox="0 0 40 40"><g stroke="#6e5327" stroke-width="1.500"><path d="M6 24q3-15 16-15 2 14-12 21-4-1-4-6z" fill="#e8cf9b"/><path d="M12 24q2-9 9-12 0 9-7 14z" fill="#8fb55a"/><path d="M18 32q3-15 17-14 0 14-13 19-4-1-4-5z" fill="#e8cf9b"/><path d="M23 32q3-8 10-10-1 9-8 13z" fill="#a4c86c"/></g></svg>',"Pistachio"],
+  saffron:['<svg viewBox="0 0 40 40"><path d="M7 20h26l-3 15q-10 4-20 0z" fill="#fff6e4" stroke="#8a6a4a" stroke-width="1.500"/><path d="M10 20q3-9 6-2 2-13 6-1 4-9 8 3" fill="none" stroke="#e0531a" stroke-width="2.800" stroke-linecap="round"/><ellipse cx="20" cy="21" rx="12" ry="3" fill="#f08a24"/></svg>',"Saffron"],
+  almond:['<svg viewBox="0 0 40 40"><g stroke="#6e3f1c" stroke-width="1.500"><path d="M6 25q1-14 16-17 3 15-9 22-6 1-7-5z" fill="#c98746"/><path d="M18 33q2-15 17-16 1 15-12 20-5 0-5-4z" fill="#b87436"/></g><path d="M11 26q2-8 8-13M23 34q3-8 9-12" fill="none" stroke="#f0cfa0" stroke-width="1.500"/></svg>',"Almond"],
+  riceflour:['<svg viewBox="0 0 40 40"><path d="M5 18h30q0 17-15 17T5 18z" fill="#8fb9d8" stroke="#2f4d63" stroke-width="1.500"/><path d="M7 18q2-10 13-11t13 11z" fill="#fff" stroke="#2f4d63" stroke-width="1.500"/></svg>',"Rice flour"]});
+{const have={donut:1,bomboloni:1,cinnamon:1,brownie:1};let i=0;for(const[k,name,bake,need]of SWEETS){const lv=have[k]?1:4+Math.floor(i++/4);if(bake)ITEMS[k]={art:1,lv,name,price:Math.round((130+lv*11+bake*4)/5)*5,bake,need:need.split(" ")};else Object.assign(ITEMS[k],{name,lv})}
+  // the game's older recipes follow once the list is complete
+  ["choconut","mocha","berrycheese","nutty","honeybun","berrycup","banana","coco","espresso","rose","greencheese","golden"].forEach((k,j)=>ITEMS[k].lv=20+j*3)}
+const thumbTops=k=>ITEMS[k].art?[]:[ITEMS[k].glaze||(/brownie|cake/.test(ITEMS[k].base||k)?"choco":"straw")];
+/* ---------- 100 days ---------- */
+const LEVELS=100,WEEK=1,DAYS=LEVELS*WEEK,VISITS=4,GAP=20;
 const lvOf=i=>Math.floor(i/WEEK)+1,dyOf=i=>i%WEEK+1;
-const isTrio=(L,d)=>L>=3&&(L%3===0||L>20&&d>=5); // every third level; from Level 21 the weekend rush too
+const isTrio=L=>L>=3&&(L%3===0||L>20&&L%7===5); // every third day, and a little more often after Day 20
 const groupsOf=(L,d)=>L<3?[1,1,1,1]:isTrio(L,d)?[3,1]:[2,2];
 const worldOf=L=>L<6?0:L<11?1:L<21?2:L<31?3:L<41?4:5;
-const known=L=>Object.keys(ITEMS).filter(k=>(ITEMS[k].lv||1)<=L);
+const bought=k=>prof.own.includes("cake:"+k),opens=L=>Object.keys(ITEMS).filter(k=>ITEMS[k].lv===L);
+const known=L=>Object.keys(ITEMS).filter(k=>(ITEMS[k].lv||1)<=L||bought(k));
 const knownIng=L=>[...new Set([...known(L).flatMap(k=>ITEMS[k].need),"mirch"])];
-const hard=L=>(L-1)/(LEVELS-1);
+const hard=L=>Math.min(1,(L-1)/49);
 const patienceFor=(L,size)=>Math.round([0,90,104,120][size]-[0,34,38,36][size]*hard(L));
 const greenFor=(L,size)=>4.8-1.6*hard(L)+(size>1?1.2:0);
 const targetOf=(L,d)=>isTrio(L,d)?"Serve all 3 challenge guests":"Serve at least 3 of 4 guests";
@@ -1414,12 +1564,12 @@ const INTRO={3:["Three at once!","A new guest walks in every <b>20 seconds</b>. 
   4:["Two together!","Guests now come in pairs, <b>20 seconds</b> apart.","Tap the order cards to switch. A <b>Double oven</b> bakes two desserts at once. Find it in the upgrades!"],
   6:["Empty jars!","Some ingredients run out now. Tap them to restock while something else bakes."],
   11:["Special requests!","Guests may ask for <b>extra</b> of something, or <b>without</b> it. Read the order line. Recipes hide after a few seconds too."],
-  21:["Weekend rush!","On Days 5, 6 and 7 three guests come together, even in regular levels. Some want three toppings."],
+  21:["Rush hour!","Three guests come together more often now. Some want three toppings."],
   31:["Big boxes!","Any guest may order a box of <b>×2</b> now. More VIPs are coming as well, with double tips."],
   41:["Master baker!","The busiest guests in town. Patience is short, so keep that oven full!"]};
 function makeDay(idx){
   const L=lvOf(idx),d=dyOf(idx),all=known(L),ings=knownIng(L),groups=groupsOf(L,d);
-  const items=shuffle(all).slice(0,VISITS),fresh1=all.find(k=>ITEMS[k].lv===L);if(d===1&&fresh1&&!items.includes(fresh1))items[0]=fresh1;
+  const news=shuffle(opens(L)),items=shuffle([...news,...shuffle(all.filter(k=>!news.includes(k)))].slice(0,VISITS)); // today's new desserts are ordered first
   // Challenge days open with a big slow order, so all three guests really wait together.
   const trio=isTrio(L,d);if(trio)items.sort((a,b)=>ITEMS[b].bake-ITEMS[a].bake);
   const pool=shuffle(LOOKS),bday=Math.floor(Math.random()*VISITS),vips=idx?shuffle([0,1,2,3].filter(k=>k!==bday)).slice(0,L>30?2:1):[];
@@ -1432,7 +1582,7 @@ function makeDay(idx){
       if(drop&&Math.random()<.6){need=need.filter(x=>x!==drop);trap=drop;req="no "+ING[drop][1].toLowerCase()}
       else if(need.length<5){const add=shuffle(["chocolate","cream","vanilla","cinnamon","biscuit"].filter(x=>!need.includes(x)))[0];need.push(add);req="extra "+ING[add][1].toLowerCase()}
     }
-    const tops=[it.glaze||rnd(GLAZE)];if(L>1||d>3)tops.push(...shuffle(EXTRA).slice(0,L>20&&Math.random()<.45?2:1));
+    const tops=[it.glaze||rnd(GLAZE)];if(L>1)tops.push(...shuffle(EXTRA).slice(0,L>20&&Math.random()<.45?2:1));
     const qty=trio&&k===0||L>30&&Math.random()<.35?2:1,out=L>5&&Math.random()<.45?(L>15&&Math.random()<.4?2:1):0;
     const other=shuffle(ings.filter(x=>!need.includes(x)&&x!==trap));
     return {...s,k,item,need,req,tops,qty,vip,bday:k===bday,fav:l.fav===(it.base||item),li:LOOKS.indexOf(l),look:{...l,hat:k===bday?"party":vip?"crown":""},
@@ -1452,12 +1602,12 @@ const UPS={
 const GLZ={straw:"url(#gStraw)",choco:"url(#gGan)",vanilla:"url(#gVan)"};
 const CIN=(()=>{let p="";for(let i=0;i<=90;i++){const a=i*.215,r=1-i/96;p+=(i?"L":"M")+(50+37*r*Math.cos(a)).toFixed(1)+" "+(44+20*r*Math.sin(a)).toFixed(1)}return p})();
 function dessert(type,tops=[],raw=false){
-  const own=ITEMS[type]&&ITEMS[type].base?ITEMS[type]:null;if(own)type=own.base;
+  const art=ART.has(type),own=ITEMS[type]&&ITEMS[type].base?ITEMS[type]:null;if(own)type=own.base;
   const has=t=>tops.includes(t),g=["straw","choco","vanilla"].find(has),G1=g&&GLZ[g],E='stroke="#3a1608" stroke-opacity=".45" stroke-width="1.1" stroke-linejoin="round"';
   const dough=own?own.dough:raw?"url(#gRaw)":"url(#gDough)",W=(d,w=3,op=.7)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
   const drip=(x,y,l,b="")=>`<path class="melt ${b}" d="M${x-4} ${y}h8v${l}a4 4.500 0 0 1-8 0z" fill="${G1}"/>`;
   let s=`<ellipse cx="50" cy="90" rx="43" ry="6.500" fill="#3a1608" opacity=".2"/>`,pts,ch;
-  if(type==="donut"){
+  if(art){const a=ART.draw(type,G1,raw);s+=a[0];pts=a[1];ch=a[2]}else if(type==="donut"){
     s+=`<path fill-rule="evenodd" d="M50 14c28 0 44 16 44 37S78 91 50 91 6 72 6 51s16-37 44-37zm0 27c-9 0-14 4-14 10s5 10 14 10 14-4 14-10-5-10-14-10z" fill="${dough}" ${E}/><path d="M10 62c6 16 22 24 40 24s34-8 40-24" fill="none" stroke="#fff0c8" stroke-width="3" opacity=".6"/>`;
     if(G1)s+=`${drip(24,66,10)}${drip(66,70,11,"b")}<path fill-rule="evenodd" d="M50 17c25 0 40 13 40 31 0 10-6 9-9 15-4 9-10 4-16 9-7 6-14 5-20 0-6-4-12 1-17-6-4-7-14-7-14-18 0-18 13-31 36-31zm0 21c-10 0-17 5-17 13s7 13 17 13 17-5 17-13-7-13-17-13z" fill="${G1}" ${E}/>`+W("M21 40c4-10 14-16 26-17",4.5)+W("M74 30c5 3 8 7 9 12",3,.5)+W("M38 66q12 5 23 0",2.500,.45);
     pts=[[22,48],[31,32],[48,27],[66,30],[79,44],[75,58],[27,60],[41,70],[61,69]];ch=[50,28];
@@ -1566,6 +1716,7 @@ const REVIEWS={
   velvet:["Looks like love, tastes like love!","That cream with red velvet, wow!"],cheese:["Creamy, dreamy cheesecake bliss!","So smooth, my spoon is in love!"],
   cinnamon:["Warm swirls of pure happiness!","The icing dripped everywhere. Worth it!"],bomboloni:["The filling burst out, I squealed!","Pillow soft with a melty surprise!"]
 };
+const SWEETSAY=["The $ was a dream come true!","I could eat this $ every single day!","Wow! Best $ in the whole town!","One bite of $ and I was dancing!"];
 const SLOW=["Yummy, but my tummy waited so long!","Tasty! A little faster next time?"],ANGRY=["I left hungry and sad...","My tummy is still crying!"];
 const rate=n=>`<span class="rate" aria-label="${n} of 5 stars">${"★".repeat(n)}<s>${"★".repeat(5-n)}</s></span>`;
 
@@ -1714,8 +1865,8 @@ let chef="girl";try{if(localStorage.getItem("craveblisss-baker")==="boy")chef="b
 
 /* ---------- State ---------- */
 const KEY="craveblisss-v1";
-const fresh=()=>({v:2,max:0,at:0,days:[],seen:[],stars:0,reviews:[],coins:0,total:0,done:0,lost:0,up:{oven:0,mixer:0,shoes:0,decor:0,twin:0}});
-const upgradeSave=o=>{if(!o)return null;if(o.v===2)return Object.assign(fresh(),o);const d=Math.max(1,Math.min(6,o.day||1))-1,n=fresh();for(const k of ["stars","coins","total","done","lost"])n[k]=o[k]||0;n.reviews=(o.reviews||[]).slice(-12);Object.assign(n.up,o.up);n.max=n.at=d;for(let i=0;i<d;i++)n.days[i]={s:2,e:Math.round(n.total/d),n:4,q:80};return n};
+const fresh=()=>({v:3,max:0,at:0,days:[],seen:[],stars:0,reviews:[],coins:0,total:0,done:0,lost:0,up:{oven:0,mixer:0,shoes:0,decor:0,twin:0}});
+const upgradeSave=o=>{if(!o)return null;if(o.v===3)return Object.assign(fresh(),o);if(o.v===2){const n=Object.assign(fresh(),o,{v:3});n.max=Math.min(DAYS,n.max);n.at=Math.min(DAYS-1,n.at);n.days=n.days.slice(0,DAYS);n.seen=n.seen.filter(L=>L<=n.max);return n}const d=Math.max(1,Math.min(6,o.day||1))-1,n=fresh();for(const k of ["stars","coins","total","done","lost"])n[k]=o[k]||0;n.reviews=(o.reviews||[]).slice(-12);Object.assign(n.up,o.up);n.max=n.at=d;for(let i=0;i<d;i++)n.days[i]={s:2,e:Math.round(n.total/d),n:4,q:80};return n};
 let S=null,G=null,dayStart="",mode="menu",jobs=[],muted=false,last=0,bakerX=.35,toastT=0;
 const load=()=>{try{return upgradeSave(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1799,13 +1950,14 @@ function setWorld(day){
 function setMood(i,n){ // time of day moves on with each customer; rain is occasional
   $("app").dataset.time="maen"[Math.min(3,Math.floor(i/n*4))];
   const rain=Math.random()<.28,was=$("app").classList.contains("rainy");$("app").classList.toggle("rainy",rain);
-  if(i===0){$("banner")?.remove();temp("banner",`<small>LEVEL ${G.L} – DAY ${G.d}/${WEEK}</small>${isTrio(G.L,G.d)?"3-guest challenge!":WORLDS[world].n}<small>Goal: ${targetOf(G.L,G.d)}</small>`,"shop",3.2)}
+  if(i===0){$("banner")?.remove();temp("banner",`<small>DAY ${G.L}</small>${isTrio(G.L,G.d)?"3-guest challenge!":WORLDS[world].n}<small>Goal: ${targetOf(G.L,G.d)}</small>`,"shop",3.2)}
   else if(rain&&!was)toast("🌧️ It started raining outside!");
 }
 function startDay(idx,ready){
   if(idx===undefined)idx=S.at;S.at=idx=Math.max(0,Math.min(idx,Math.min(S.max,DAYS-1)));
   const L=lvOf(idx),d=dyOf(idx);setWorld(worldOf(L)+1);
-  if(!ready&&d===1&&INTRO[L]&&!S.seen.includes(L)){S.seen.push(L);mode="over";const [h,...t]=INTRO[L];return sheet(`<small class="kick">LEVEL ${L}</small><h1>${h}</h1>${t.map(x=>`<p>${x}</p>`).join("")}`,{key:"intro",foot:`<button class="btn" data-go="ready">Let's bake!</button>`})}
+  const news=L>3?opens(L):[],tip=INTRO[L],fresh4=news.length&&!S.seen.includes(L);if(!ready&&tip&&!S.seen.includes("t"+L)){S.seen.push("t"+L);mode="over";const [h,...t]=tip;return sheet(`<small class="kick">DAY ${L}</small><h1>${h}</h1>${t.map(x=>`<p>${x}</p>`).join("")}`,{key:"tip",foot:`<button class="btn" data-go="${fresh4?"news":"ready"}">${fresh4?"Next: new desserts ›":"Let's bake!"}</button>`})}
+  if(!ready&&fresh4){S.seen.push(L);mode="over";return sheet(`<small class="kick">DAY ${L}</small><h1>${news.length>1?news.length+" new desserts!":"New dessert!"}</h1><div class="new4 n${news.length}">${news.map(k=>`<div>${dessert(k,thumbTops(k))}<b>${ITEMS[k].name}</b></div>`).join("")}</div><p>Your guests want ${news.length>1?"them":"it"} today!</p>`,{key:"intro",foot:`<button class="btn ready" data-go="ready">Let's bake!</button>`})}
   dayStart=JSON.stringify(S);save();
   G={idx,L,d,list:makeDay(idx),groups:groupsOf(L,d),g:-1,f:0,tasks:[],busy:false,clock:0,earn:0,tips:0,bonus:0,ok:0,bad:0,reviews:[],walk:null,deck:shuffle(["cat","flour","nap","delivery","cat","chat"])};
   jobs=[];mode="play";nav();$("ov").hidden=true;$("app").classList.remove("paused");$("app").classList.toggle("multi",L>2);
@@ -1821,7 +1973,7 @@ function task(fn){G.tasks.push(fn);runTask()}
 function runTask(){if(G.busy||!G.tasks.length)return;G.busy=true;const g=G,fn=G.tasks.shift();fn(()=>{if(g!==G)return;G.busy=false;runTask()})}
 function hud(){const n=S?S.coins:purse();$("hCoin").textContent="🪙 "+(n<1e4?n:Math.floor(n/100)/10+"k");$("hEarn").textContent="Today ₹"+(G?G.earn+G.bonus:0)}
 function drawQueue(){
-  $("queue").innerHTML=`<span class="lvl"><b>LEVEL ${G.L}</b> · DAY ${G.d}/${WEEK}</span>`+G.list.map(c=>`<div class="q ${c.res===true?"ok":c.res===false?"bad":c.waiting?"now":""}">${guest(c.look,"ok",true)}${c.res===null?"":`<b>${c.res?"✓":"✗"}</b>`}</div>`).join("");
+  $("queue").innerHTML=`<span class="lvl"><b>DAY ${G.L}</b></span>`+G.list.map(c=>`<div class="q ${c.res===true?"ok":c.res===false?"bad":c.waiting?"now":""}">${guest(c.look,"ok",true)}${c.res===null?"":`<b>${c.res?"✓":"✗"}</b>`}</div>`).join("");
 }
 function mood(c,m){if(c.mood!==m&&c.el){c.mood=m;c.el.firstElementChild.innerHTML=guest(c.look,m)}}
 const spot=c=>[[],[.22],[.24,.64],[.17,.48,.79]][c.gn][c.gi];
@@ -1929,7 +2081,7 @@ function draw(){
   $("decoItem").innerHTML=p==="deco"||p==="set"?dessert(c.item,c.put):p==="serve"?dessert(c.item,c.tops):"";
   if(p==="pick"){
     P.innerHTML=(who||"")+`<h2>1. Pick the right dessert</h2><div class="grid">`+c.menu.map(k=>
-      `<button class="card" data-pick="${k}">${dessert(k,[ITEMS[k].glaze||(/brownie|cake/.test(ITEMS[k].base||k)?"choco":"straw")])}<span>${ITEMS[k].name}</span></button>`).join("")+`</div>`;
+      `<button class="card" data-pick="${k}">${dessert(k,thumbTops(k))}<span>${ITEMS[k].name}</span></button>`).join("")+`</div>`;
   }else if(p==="mix"){
     P.innerHTML=(c.hide?who:"")+`<h2>2. Add${c.qty>1?" <u>2 of each</u>":""}: <span id="rec">${c.hide?`<button class="linkb" data-act="recipe">Show recipe (−3 sec)</button>`:c.need.map(n=>ING[n][1]).join(" + ")}</span></h2><div class="grid">`+c.shelf.map(k=>
       `<button class="card ${c.empty.includes(k)?c.fetch===k?"fetch":"empty":""} ${c.got[k]&&left1(c,k)<1?"done":""}" data-ing="${k}"><em>${ING[k][0]}</em><span>${c.empty.includes(k)?c.fetch===k?"Getting it...":"Get "+ING[k][1].toLowerCase().split(" ").pop():half(c,k)}</span></button>`).join("")+`</div>`;
@@ -2020,7 +2172,7 @@ function paid(c){
   if(!multi())$("bubble").innerHTML="<span>Mmm... nom nom...</span>";else nextFocus();
   let eating=true;const nom=()=>{if(eating){snd.munch();after(.42,nom)}};nom();drawQueue();
   after(2.1,()=>{
-    eating=false;sn.remove();review(c,c.n,c.n>3?rnd(REVIEWS[ITEMS[c.item].base||c.item]):rnd(SLOW));mood(c,"joy");c.el.classList.add("joy");if(c.ui.m)put(c.ui.m,"text","😍");
+    eating=false;sn.remove();review(c,c.n,c.n>3?rnd(REVIEWS[ITEMS[c.item].base||c.item]||SWEETSAY).replace("$",ITEMS[c.item].name):rnd(SLOW));mood(c,"joy");c.el.classList.add("joy");if(c.ui.m)put(c.ui.m,"text","😍");
     for(let i=0;i<6;i++)fly("🪙",c.el,$("hCoin"),i*80);
     c.note=`🪙 +₹${sum}<br>₹${price} + ₹${tip} tip`;phase(c,"leave");snd.success();snd.coin();hud();groupBonus(c);
     after(multi()?2:3.2,()=>leave(c));
@@ -2152,7 +2304,7 @@ function who(){
   mode="menu";
   sheet(`<h1>Who is playing?</h1><p>Tap your baker to begin</p><div class="pickb">${Object.keys(CHEFS).map((k,i)=>`<button data-chef="${k}" style="--d:${i*-.4}s">${animeBaker(k)}<b>${CHEFS[k].name}</b></button>`).join("")}</div>`,{key:"who",quiet:1,close:load()&&prof.met?menu:null});
 }
-const iconOf=L=>Object.keys(ITEMS)[(L-1)*7%Object.keys(ITEMS).length];
+const iconOf=L=>opens(L)[0]||Object.keys(ITEMS)[(L*7+3)%Object.keys(ITEMS).length];
 const lvStars=(s,L)=>{let n=0;for(let i=(L-1)*WEEK;i<L*WEEK;i++)n+=s.days[i]?s.days[i].s:0;return n};
 function menu(){
   mode="menu";S=null;G=null;const s=load(),L=s?lvOf(Math.min(s.max,DAYS-1)):1,n=canClaim(),d=dessert;hud();
@@ -2160,19 +2312,19 @@ function menu(){
   <div class="stop"><span class="chip">🪙 ${purse()}</span><span class="chip">★ ${s?sumStars(s):0}</span><button class="rb" data-go="sound" aria-label="Sound on or off">${muted?"🔇":"🔊"}</button><button class="rb" data-go="settings" data-from="menu" aria-label="Settings">⚙️</button></div>
   <div class="logo"><h1>Craveblisss</h1><small>${WORLDS[worldOf(L)].n}</small></div>
   <div class="cast"><div class="side">${d("cinnamon",["vanilla"])}${d("cheese",["straw","cherry"])}</div>${animeBaker(chef)}<div class="side">${d("bomboloni",["straw"])}${d("truffle",["choco"])}</div></div>
-  <div class="dock">${s?`<button class="btn go" data-go="cont">${s.max>=DAYS?"▶ Play again<small>All levels done!</small>":`▶ Continue<small>Level ${L} · Day ${dyOf(s.max)}</small>`}</button>`:`<button class="btn go" data-go="new">▶ Open the bakery</button>`}
-  <div class="tiles">${tile("map","🗺️","Level map","menu")}${tile("book","📖","Recipe book","menu")}${tile("rewards","🎁","Rewards","menu",n?`<b class="new">${n}</b>`:"")}${tile("shop","🛍️","Boutique","menu")}${tile("tower","🍫","Play obby","menu")}${tile("who","🧑‍🍳","Baker","menu")}</div></div>`,{key:"start",cls:"start",raw:1,full:1});
+  <div class="dock">${s?`<button class="btn go" data-go="cont">${s.max>=DAYS?"▶ Play again<small>All days done!</small>":`▶ Continue<small>Day ${L}</small>`}</button>`:`<button class="btn go" data-go="new">▶ Open the bakery</button>`}
+  <div class="tiles">${tile("map","🗺️","Day map","menu")}${tile("book","📖","Recipe book","menu")}${tile("rewards","🎁","Rewards","menu",n?`<b class="new">${n}</b>`:"")}${tile("shop","🛍️","Boutique","menu")}${tile("tower","🍫","Play obby","menu")}${tile("who","🧑‍🍳","Baker","menu")}</div></div>`,{key:"start",cls:"start",raw:1,full:1});
 }
 /* Bakery menu: opens in the middle of baking and brings you back to the same moment */
 function home(){
   if(mode!=="play")return;mode="pause";$("app").classList.add("paused");
-  sheet(`<small class="kick">LEVEL ${G.L} – DAY ${G.d}/${WEEK}</small><h1>Bakery menu</h1><p>Your baking is paused. Everything waits for you.</p>${playTiles("home")}`,{key:"home",cls:"home",close:resume,foot:`<button class="btn ready big2" data-go="resume">▶ Back to baking</button><button class="btn alt" data-go="menu">🏠 Leave to the start screen</button>`});
+  sheet(`<small class="kick">DAY ${G.L}</small><h1>Bakery menu</h1><p>Your baking is paused. Everything waits for you.</p>${playTiles("home")}`,{key:"home",cls:"home",close:resume,foot:`<button class="btn ready big2" data-go="resume">▶ Back to baking</button><button class="btn alt" data-go="menu">🏠 Leave to the start screen</button>`});
 }
 function resume(){mode="play";nav();$("app").classList.remove("paused");$("ov").hidden=true}
 const toHome=()=>{mode="play";home()};
 function pause(restart){
   if(mode!=="play")return;mode="pause";$("app").classList.add("paused");
-  const at=`<small class="kick">LEVEL ${G.L} – DAY ${G.d}/${WEEK}</small>`;
+  const at=`<small class="kick">DAY ${G.L}</small>`;
   if(restart)sheet(`${at}<h1>Restart the day?</h1><p>You keep the coins you had when the day started.</p>`,{key:"redo",close:resume,foot:`<button class="btn" data-go="redo">↻ Restart Day ${G.d}</button><button class="btn alt" data-go="resume">▶ Keep playing</button>`});
   else sheet(`${at}<h1>Paused</h1><p>All timers are paused too. Your game saves by itself at the end of each day.</p>${playTiles("pause")}`,{key:"pause",close:resume,foot:`<button class="btn ready" data-go="resume">▶ Resume</button><button class="btn alt" data-go="menu">🏠 Main menu</button>`});
 }
@@ -2180,7 +2332,7 @@ function starsHTML(n){return `<div class="stars" aria-label="${n} star">`+[0,1,2
 const rating=()=>{const n=S.done+S.lost;return n?(S.stars/n).toFixed(1):"–"};
 /* Level reward, given once */
 function reward(L){
-  const r={L,coins:100+20*L,recipes:Object.keys(ITEMS).filter(k=>ITEMS[k].lv===L+1),gear:[]};
+  const r={L,coins:40+4*L,recipes:[],gear:[]};
   if(L===2)r.gear.push("🔥 Double oven is now in the upgrades");if(L===20)r.gear.push("🔥 Triple oven is now in the upgrades");
   if(L<LEVELS&&worldOf(L+1)!==worldOf(L)){const w=WORLDS[worldOf(L+1)];r.gear.push(`${w.i} New bakery: ${w.n}`)}
   const g=GIFTS[L];if(g){if(prof.own.includes("decor:"+g))r.coins+=Math.round(DECOR[g].c/2);else{prof.own.push("decor:"+g);prof.decor.push(g);saveProf();r.gear.push("🎀 Gift decoration: "+DECOR[g].n)}}
@@ -2190,49 +2342,50 @@ function endDay(){
   mode="over";$("bubble").hidden=true;const l=G.list,q=l.reduce((a,c)=>a+c.n,0)/VISITS,pass=isTrio(G.L,G.d)?l.filter(c=>c.gn===3).every(c=>c.res):G.ok>=3;
   const s=!pass?0:G.ok===VISITS&&q>=4.2?3:G.ok===VISITS||q>=3.8?2:1,old=S.days[G.idx],r={s,e:G.earn+G.bonus,n:G.ok,q:Math.round(q*20)};
   if(pass&&(!old||s>old.s||s===old.s&&r.e>old.e))S.days[G.idx]=r;
-  G.res={...r,pass};if(pass&&G.idx===S.max){S.max++;if(G.d===WEEK)G.prize=reward(G.L)}
+  G.res={...r,pass};if(pass&&G.idx===S.max){S.max++;const p=reward(G.L);G.gift=p.coins;if(p.gear.length||G.L===LEVELS)G.prize=p}
   S.at=pass?Math.min(G.idx+1,DAYS-1):G.idx;save();if(pass)G.prize?snd.unlock():snd.victory();else snd.sad();hud();dayScreen();
 }
 function dayScreen(){
   const r=G.res,last=G.idx+1>=DAYS,redo=t=>`<button class="btn ${r.pass?"alt sq":""}" data-go="retry" aria-label="Replay this day">${t}</button>`;
-  sheet(`<small class="kick">LEVEL ${G.L} – DAY ${G.d}/${WEEK}</small><h1>${r.pass?["","Day complete!","Great day!","Perfect day!"][r.s]:"So close!"}</h1>${starsHTML(r.s)}
+  sheet(`<small class="kick">DAY ${G.L}</small><h1>${r.pass?["","Day complete!","Great day!","Perfect day!"][r.s]:"So close!"}</h1>${starsHTML(r.s)}
   ${r.pass?"":`<p>Goal: <b>${targetOf(G.L,G.d)}</b>. Your coins stay with you. Try again!</p>`}
   <div class="chips"><div>${G.ok}/${VISITS}<small>Served</small></div><div>${G.bad}<small>Missed</small></div><div>${r.q}%<small>Happy</small></div><div>₹${G.earn+G.bonus}<small>Earned</small></div><div>₹${G.bonus}<small>Bonus</small></div><div>${rating()} ★<small>Rating</small></div></div>
-  <div class="tiles day6">${tile("reviews","💬","Reviews","day")}${tile("ups","🔥","Upgrades","day")}${tile("shop","🛍️","Boutique","day")}${tile("map","🗺️","Level map","day")}${tile("tower","🍫","Play obby","day")}${tile("menu","🏠","Main menu","day")}</div>`,{key:"day",quiet:1,foot:`<div class="row2">${!r.pass?redo(`↻ Try Day ${G.d} again`):redo("↻")+(G.prize?`<button class="btn ready" data-go="prize">🎁 Level ${G.L} complete!</button>`:last?"":`<button class="btn ready" data-go="day">Next: ${dyOf(G.idx+1)===1?`Level ${G.L+1} · `:""}Day ${dyOf(G.idx+1)} ›</button>`)}</div>`});
+  ${G.gift?`<p class="gift">🎁 Day reward: <b>+${G.gift} 🪙</b>${G.L<LEVELS&&G.L>2&&opens(G.L+1).length?` &nbsp;·&nbsp; Tomorrow: <b>${opens(G.L+1).length} new dessert${opens(G.L+1).length>1?"s":""}!</b>`:""}</p>`:""}
+  <div class="tiles day6">${tile("reviews","💬","Reviews","day")}${tile("ups","🔥","Upgrades","day")}${tile("shop","🛍️","Boutique","day")}${tile("map","🗺️","Day map","day")}${tile("tower","🍫","Play obby","day")}${tile("menu","🏠","Main menu","day")}</div>`,{key:"day",quiet:1,foot:`<div class="row2">${!r.pass?redo(`↻ Try Day ${G.L} again`):redo("↻")+(G.prize?`<button class="btn ready" data-go="prize">🎁 Open your gift!</button>`:last?"":`<button class="btn ready" data-go="day">Next: Day ${G.L+1} ›</button>`)}</div>`});
 }
 function prizeScreen(){
   const p=G.prize,L=p.L,d=S.days.slice((L-1)*WEEK,L*WEEK),sum=k=>d.reduce((a,x)=>a+x[k],0),end=L===LEVELS;
-  sheet(`<small class="kick">LEVEL ${L} OF ${LEVELS}</small><h1>${end?"You are a master baker!":"Level complete!"}</h1><div class="cakewin">${dessert(iconOf(L),["choco","cherry","sprinkles"])}</div><div class="total">★ ${sum("s")}<small>/${WEEK*3}</small></div>
+  sheet(`<small class="kick">DAY ${L} OF ${LEVELS}</small><h1>${end?"You are a master baker!":"A gift for you!"}</h1><div class="cakewin">${dessert(iconOf(L),["choco","cherry","sprinkles"])}</div><div class="total">★ ${sum("s")}<small>/${WEEK*3}</small></div>
   <div class="chips"><div>₹${sum("e")}<small>Earned</small></div><div>${sum("n")}/${WEEK*VISITS}<small>Served</small></div><div>${Math.round(sum("q")/WEEK)}%<small>Happy</small></div></div>
-  <div class="rws"><div class="rw big can" style="--i:3"><em>🪙</em><div>Level reward</div><b>+${p.coins}</b></div>${p.recipes.map((k,i)=>`<div class="rw big" style="--i:${6+i*3}"><em>📖</em><div>New recipe<small style="display:block">${ITEMS[k].name}</small></div><i style="width:62px">${dessert(k,[ITEMS[k].glaze||"vanilla"])}</i></div>`).join("")}${p.gear.map((x,i)=>`<div class="rw big" style="--i:${9+i*3}"><div>${x}</div></div>`).join("")}</div>
-  ${end?`<p>All ${LEVELS} levels finished! Replay any day from the map to collect every star.</p>`:""}`,{key:"prize",quiet:1,foot:`${end?"":`<button class="btn ready big" data-go="day">NEXT LEVEL ›</button>`}<div class="row2"><button class="btn alt" data-go="map" data-from="prize">🗺️ Map</button><button class="btn alt" data-go="result">Day results</button>${end?`<button class="btn alt" data-go="menu">🏠 Menu</button>`:""}</div>`});
+  <div class="rws"><div class="rw big can" style="--i:3"><em>🪙</em><div>Day reward</div><b>+${p.coins}</b></div>${p.recipes.map((k,i)=>`<div class="rw big" style="--i:${6+i*3}"><em>📖</em><div>New recipe<small style="display:block">${ITEMS[k].name}</small></div><i style="width:62px">${dessert(k,[ITEMS[k].glaze||"vanilla"])}</i></div>`).join("")}${p.gear.map((x,i)=>`<div class="rw big" style="--i:${9+i*3}"><div>${x}</div></div>`).join("")}</div>
+  ${end?`<p>All ${LEVELS} days finished! Replay any day from the map to collect every star.</p>`:""}`,{key:"prize",quiet:1,foot:`${end?"":`<button class="btn ready big" data-go="day">NEXT DAY ›</button>`}<div class="row2"><button class="btn alt" data-go="map" data-from="prize">🗺️ Map</button><button class="btn alt" data-go="result">Day results</button>${end?`<button class="btn alt" data-go="menu">🏠 Menu</button>`:""}</div>`});
   if(!G.fan){G.fan=1;snd.victory();snd.coin()}
 }
 let mapBack=null;
 function mapScreen(){
   const s=S||load()||fresh(),now=Math.min(LEVELS,lvOf(s.max)),H=86,TOP0=34,x=i=>50+34*Math.sin(i*1.05),tot=s.days.reduce((a,d)=>a+(d?d.s:0),0);let path="";
   for(let i=0;i<LEVELS;i++)path+=(i?`Q${(x(i-1)+x(i))/2+(i%2?7:-7)} ${(i+.05)*H+TOP0} `:"M")+`${x(i)} ${(i+.55)*H+TOP0}`;
-  const band=[0,1,2,3,4,5].map(w=>{const a=[0,5,10,20,30,40][w],b=[5,10,20,30,40,50][w],t=WORLDS[w];return `<div class="band" style="top:${a*H+(w?TOP0:0)}px;height:${(b-a)*H+(w?0:TOP0)}px;background:linear-gradient(${t.wall},${t.pat})"><b>${t.i} ${t.n}</b></div>`}).join("");
-  sheet(`<div class="shoph"><h1>Level map</h1><b>★ ${tot}</b></div><div class="lmap"><div class="road" style="height:${LEVELS*H+TOP0}px">${band}<svg viewBox="0 0 100 ${LEVELS*H+TOP0}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#fff6e4" stroke-width="16" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#7a4229" stroke-width="8" stroke-dasharray="2 14" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
-  ${[...Array(LEVELS).keys()].map(i=>{const L=i+1,st=L<now||s.max>=DAYS?"done":L===now?"here":"lock",n=lvStars(s,L);return `<button class="node ${st}" data-lv="${L}" style="left:${x(i)}%;top:${(i+.55)*H+TOP0}px" ${st==="lock"?`data-lock="Finish Level ${L-1} first"`:""} aria-label="Level ${L}, ${st==="lock"?"locked":n+" stars"}">${dessert(iconOf(L),["straw"]).replace(/ class="melt[^"]*"/g,"")}<b>${L}</b><small>${st==="lock"?"🔒":st==="done"?"★ "+n+"/21":"Day "+dyOf(s.max)}</small></button>`}).join("")}</div></div>`,{key:"map",cls:"shop mapsheet",raw:1,close:mapBack||menu});
+  const band=[0,1,2,3,4,5].map(w=>{const a=[0,5,10,20,30,40][w],b=[5,10,20,30,40,LEVELS][w],t=WORLDS[w];return `<div class="band" style="top:${a*H+(w?TOP0:0)}px;height:${(b-a)*H+(w?0:TOP0)}px;background:linear-gradient(${t.wall},${t.pat})"><b>${t.i} ${t.n}</b></div>`}).join("");
+  sheet(`<div class="shoph"><h1>Day map</h1><b>★ ${tot}</b></div><div class="lmap"><div class="road" style="height:${LEVELS*H+TOP0}px">${band}<svg viewBox="0 0 100 ${LEVELS*H+TOP0}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#fff6e4" stroke-width="16" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#7a4229" stroke-width="8" stroke-dasharray="2 14" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+  ${[...Array(LEVELS).keys()].map(i=>{const L=i+1,st=L<now||s.max>=DAYS?"done":L===now?"here":"lock",n=lvStars(s,L);return `<button class="node ${st}" data-lv="${L}" style="left:${x(i)}%;top:${(i+.55)*H+TOP0}px" ${st==="lock"?`data-lock="Finish Day ${L-1} first"`:""} aria-label="Day ${L}, ${st==="lock"?"locked":n+" stars"}">${dessert(iconOf(L),ITEMS[iconOf(L)].art?[]:["straw"]).replace(/ class="melt[^"]*"/g,"")}<b>${L}</b><small>${st==="lock"?"🔒":st==="done"?"★".repeat(n):"Play"}</small></button>`}).join("")}</div></div>`,{key:"map",cls:"shop mapsheet",raw:1,close:mapBack||menu});
   const m=document.querySelector(".lmap");m.scrollTop=(now-.45)*H-m.clientHeight/2;
 }
 function levelScreen(L){
-  const s=S||load()||fresh(),a=(L-1)*WEEK,w=WORLDS[worldOf(L)],t=isTrio(L,1)?"3-customer challenge":L>20?"Pairs, with a 3-guest weekend rush":L>2?"Two guests at a time":"One guest at a time";
-  sheet(`<small class="kick">${w.i} ${w.n}</small><h1>Level ${L}</h1><p><b>${t}</b><br>${VISITS} customers every day</p><div class="days">${[...Array(WEEK).keys()].map(i=>{const k=a+i,d=s.days[k],open=k<=s.max;return `<button class="${k===s.max?"here":d?"done":""}" data-day="${k}" ${open?"":`data-lock="Finish the day before it first"`}><b>Day ${i+1}</b><span>${d?"★".repeat(d.s)+`<s>${"★".repeat(3-d.s)}</s>`:open?"Play":"🔒"}</span></button>`}).join("")}</div>`,{key:"lv"+L,close:mapScreen,foot:`<div class="row2"><button class="btn alt" data-lv="${L-1}" ${L<2?"disabled":""} aria-label="Previous level">‹ Previous</button><button class="btn alt" data-lv="${L+1}" ${L>=LEVELS?"disabled":(L*WEEK>s.max)?`data-lock="Finish Level ${L} first"`:""} aria-label="Next level">Next ›</button></div><button class="btn" data-go="map">🗺️ Level map</button>`});
+  const s=S||load()||fresh(),w=WORLDS[worldOf(L)],d=s.days[L-1],open=L-1<=s.max,news=L>3?opens(L):[],t=isTrio(L)?"3-guest challenge":L>2?"Two guests at a time":"One guest at a time";
+  sheet(`<small class="kick">${w.i} ${w.n}</small><h1>Day ${L}</h1>${d?starsHTML(d.s):""}<p><b>${t}</b><br>Goal: ${targetOf(L)}</p>${news.length?`<div class="new4 n${news.length}">${news.map(k=>`<div>${dessert(k,thumbTops(k))}<b>${ITEMS[k].name}</b></div>`).join("")}</div>`:""}`,{key:"lv"+L,close:mapScreen,foot:`<button class="btn ready" data-day="${L-1}" ${open?"":`data-lock="Finish Day ${L-1} first"`}>${d?"↻ Play again":"▶ Play Day "+L}</button><div class="row2"><button class="btn alt" data-lv="${L-1}" ${L<2?"disabled":""} aria-label="Previous day">‹ Day ${L>1?L-1:""}</button><button class="btn alt" data-lv="${L+1}" ${L>=LEVELS?"disabled":L>s.max?`data-lock="Finish Day ${L} first"`:""} aria-label="Next day">${L<LEVELS?"Day "+(L+1):""} ›</button></div>`});
 }
 $("ov").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;const g=b.dataset.go,k=b.dataset.buy,from=r=>r==="day"?dayScreen:r==="prize"?prizeScreen:r==="pause"?()=>{mode="play";pause()}:r==="home"?toHome:r==="settings"?()=>settings():menu,d=b.dataset;
   if(d.lock){snd.no();toast("🔒 "+d.lock);b.classList.remove("lockshake");void b.offsetWidth;b.classList.add("lockshake");return}
   if(d.tg){cfg[d.tg]=!cfg[d.tg];if(cfg[d.tg]&&muted)setSound(true);mix3();saveCfg();settings();snd.select();return}
   if(d.claim)return claim(d.claim,b);
-  if(d.dish){const v=ITEMS[d.dish].lv||1;if(v>curLv()){snd.no();toast("🔒 Opens at Level "+v);return}return dish(d.dish)}
+  if(d.dish){const v=ITEMS[d.dish].lv||1;if(v>curLv()&&!bought(d.dish)){snd.no();toast(`🔒 Opens on Day ${v}, or buy it in the Boutique`);return}return dish(d.dish)}
   if(b.dataset.chef){chef=b.dataset.chef;try{localStorage.setItem("craveblisss-baker",chef)}catch(e){}snd.select();prof.met=1;saveProf();menu();return}
   if(k)return buyUp(k,+b.dataset.cost,b);
   if(b.dataset.lv){snd.pop();return levelScreen(+b.dataset.lv)}
   if(b.dataset.day){snd.select();if(!S)S=load()||fresh();return startDay(+b.dataset.day)}
   if(!g)return;if(g==="x")return closeSheet();
-  if(g==="startover"){snd.no();return sheet("<h1>Start over?</h1><p>You go back to Level 1. Your coins, clothes, hair, decor and pets stay with you.</p>",{key:"over",close:()=>settings(),foot:'<button class="btn alt" data-go="new">Yes, back to Level 1</button><button class="btn" data-go="x">No, keep my levels</button>'})}
+  if(g==="startover"){snd.no();return sheet("<h1>Start over?</h1><p>You go back to Day 1. Your coins, clothes, hair, decor and pets stay with you.</p>",{key:"over",close:()=>settings(),foot:'<button class="btn alt" data-go="new">Yes, back to Day 1</button><button class="btn" data-go="x">No, keep my days</button>'})}
   snd.click();
   if(g==="new"){const c=purse();wipe();S=fresh();S.coins=c;prof.bank=0;saveProf();startDay(0)}
   else if(g==="shop")boutique(from(b.dataset.from));
@@ -2249,6 +2402,7 @@ $("ov").addEventListener("click",e=>{
   else if(g==="who")who();
   else if(g==="day")startDay(G.idx+1);
   else if(g==="ready")startDay(S.at,true);
+  else if(g==="news")startDay(S.at);
   else if(g==="retry")startDay(G.idx);
   else if(g==="prize")prizeScreen();
   else if(g==="result")dayScreen();
@@ -2375,26 +2529,27 @@ function dress(){
   $("decoLayer").innerHTML=decorSVG(prof.decor);$("pet").hidden=!prof.pet;$("pet").innerHTML=prof.pet?petSVG(prof.pet):"";
 }
 let shopTab="outfit",pick="",shopBack=null;
-const TABS={outfit:["👗","Clothes"],hair:["💇","Hair"],decor:["🎀","Decor"],pet:["🐾","Pets"],up:["🔥","Kitchen"]};
-const goods=()=>({outfit:OUTFITS,hair:HAIR[chef],decor:DECOR,pet:PETS})[shopTab]||OUTFITS;
-const owned=id=>!goods()[id].c||prof.own.includes(shopTab+":"+id);
-const worn=id=>shopTab==="outfit"?prof.outfit===id:shopTab==="hair"?prof.hair[chef]===id:shopTab==="decor"?prof.decor.includes(id):prof.pet===id;
+const DISHES={};for(const[k]of SWEETS)DISHES[k]={get n(){return ITEMS[k].name},c:100+25*(ITEMS[k].lv||1),dish:1};
+const TABS={cake:["🍰","Desserts"],outfit:["👗","Clothes"],hair:["💇","Hair"],decor:["🎀","Decor"],pet:["🐾","Pets"],up:["🔥","Kitchen"]};
+const goods=()=>({cake:DISHES,outfit:OUTFITS,hair:HAIR[chef],decor:DECOR,pet:PETS})[shopTab]||OUTFITS;
+const owned=id=>shopTab==="cake"&&(ITEMS[id].lv||1)<=curLv()||!goods()[id].c||prof.own.includes(shopTab+":"+id);
+const worn=id=>shopTab==="cake"?owned(id):shopTab==="outfit"?prof.outfit===id:shopTab==="hair"?prof.hair[chef]===id:shopTab==="decor"?prof.decor.includes(id):prof.pet===id;
 function boutique(back){if(back)shopBack=back;pick="";drawShop()}
 function drawShop(){
   const top3=`<div class="shoph"><h1>Boutique</h1><b>🪙 ${purse()}</b></div><div class="tabs">${Object.keys(TABS).map(t=>`<button data-tab="${t}" aria-pressed="${t===shopTab}">${TABS[t][0]}<br>${TABS[t][1]}</button>`).join("")}</div>`,opt={key:"shop",cls:"shop",raw:1,close:shopBack||menu};
   if(shopTab==="up")return sheet(`${top3}<p><b>${midDay()?"New equipment can be fitted when the day is over.":load()?"Better tools make baking easier":"Open the bakery first, then come back!"}</b></p><div class="goods ups">${upgradeList()}</div>`,opt);
-  const g=goods(),ids=Object.keys(g);if(!pick)pick=ids.find(i=>worn(i))||ids[0];const it=g[pick],list=document.querySelector(".goods"),top=list&&list.dataset.t===shopTab?list.scrollTop:0,own=owned(pick),on=worn(pick),short=it.c-purse();
-  const prev=shopTab==="decor"?`<svg viewBox="0 0 760 400">${`<rect width="760" height="350" fill="${WORLDS[world].wall}"/><rect y="350" width="760" height="50" fill="${WORLDS[world].floor[0]}"/>`}${decorSVG([...prof.decor,pick])}</svg>`:shopTab==="pet"?petSVG(pick):animeBaker(chef,{outfit:shopTab==="outfit"?pick:0,hair:shopTab==="hair"?pick:0});
-  const label=own?(shopTab==="decor"?(on?"Put away":"Place it"):shopTab==="pet"?(on?"Let it rest":"Bake together"):on?"Wearing it":"Wear it"):short>0?`Need 🪙 ${short} more`:`Buy for 🪙 ${it.c}`;
-  const thumb=id=>shopTab==="outfit"?animeBaker(chef,{outfit:id}):shopTab==="hair"?animeBaker(chef,{hair:id}).replace('viewBox="0 -8 200 316"','viewBox="20 -16 160 176"'):shopTab==="pet"?petSVG(id):`<svg viewBox="${{flags:"0 40 240 90",rug:"130 340 440 70",balloons:"200 95 125 125",neon:"160 55 110 85",teddy:"205 225 115 130",cart:"390 215 130 140",crystal:"410 10 140 100",trophy:"660 160 80 90"}[id]}">${decorSVG([id])}</svg>`;
-  sheet(`${top3}  <div class="prev ${shopTab}">${prev}<div><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:shopTab==="decor"?"<p>+3% tips from every customer</p>":""}<button class="btn ${own&&!on||!own&&short<=0?"ready":""}" data-shop="do" ${on&&(shopTab==="outfit"||shopTab==="hair")?"disabled":""}>${label}</button></div></div>
-  <div class="goods" data-t="${shopTab}">${ids.map(id=>`<button data-pick-item="${id}" class="${id===pick?"sel":""}">${thumb(id)}<b>${g[id].n}</b><span>${worn(id)?"✓ In use":owned(id)?"Owned":"🪙 "+g[id].c}</span></button>`).join("")}</div>`,opt);
+  const g=goods(),ids=Object.keys(g);if(!pick)pick=(shopTab==="cake"?ids.find(i=>!owned(i)):ids.find(i=>worn(i)))||ids[0];const it=g[pick],list=document.querySelector(".goods"),top=list&&list.dataset.t===shopTab?list.scrollTop:0,own=owned(pick),on=worn(pick),short=it.c-purse();
+  const prev=shopTab==="cake"?dessert(pick,thumbTops(pick)):shopTab==="decor"?`<svg viewBox="0 0 760 400">${`<rect width="760" height="350" fill="${WORLDS[world].wall}"/><rect y="350" width="760" height="50" fill="${WORLDS[world].floor[0]}"/>`}${decorSVG([...prof.decor,pick])}</svg>`:shopTab==="pet"?petSVG(pick):animeBaker(chef,{outfit:shopTab==="outfit"?pick:0,hair:shopTab==="hair"?pick:0});
+  const label=own?(shopTab==="cake"?"✓ In your recipe book":shopTab==="decor"?(on?"Put away":"Place it"):shopTab==="pet"?(on?"Let it rest":"Bake together"):on?"Wearing it":"Wear it"):short>0?`Need 🪙 ${short} more`:`Buy for 🪙 ${it.c}`;
+  const thumb=id=>shopTab==="cake"?dessert(id,thumbTops(id)):shopTab==="outfit"?animeBaker(chef,{outfit:id}):shopTab==="hair"?animeBaker(chef,{hair:id}).replace('viewBox="0 -8 200 316"','viewBox="20 -16 160 176"'):shopTab==="pet"?petSVG(id):`<svg viewBox="${{flags:"0 40 240 90",rug:"130 340 440 70",balloons:"200 95 125 125",neon:"160 55 110 85",teddy:"205 225 115 130",cart:"390 215 130 140",crystal:"410 10 140 100",trophy:"660 160 80 90"}[id]}">${decorSVG([id])}</svg>`;
+  sheet(`${top3}  <div class="prev ${shopTab}">${prev}<div><h3>${it.n}</h3>${it.dish?`<p>Sells for ₹${ITEMS[pick].price}<br>${own?"Guests can order it":`Opens free on Day ${ITEMS[pick].lv}, or buy it now`}</p>`:it.d?`<p>${it.d}</p>`:shopTab==="decor"?"<p>+3% tips from every customer</p>":""}<button class="btn ${own&&!on||!own&&short<=0?"ready":""}" data-shop="do" ${on&&(shopTab==="outfit"||shopTab==="hair"||shopTab==="cake")?"disabled":""}>${label}</button></div></div>
+  <div class="goods" data-t="${shopTab}">${ids.map(id=>`<button data-pick-item="${id}" class="${id===pick?"sel":""}">${thumb(id)}<b>${g[id].n}</b><span>${shopTab==="cake"&&owned(id)?"✓ Yours":worn(id)?"✓ In use":owned(id)?"Owned":"🪙 "+g[id].c}</span></button>`).join("")}</div>`,opt);
   document.querySelector(".goods").scrollTop=top;
 }
 function shopDo(){
   const it=goods()[pick];
   if(!owned(pick)){if(purse()<it.c){snd.no();toast(`You need 🪙 ${it.c-purse()} more`);const b=document.querySelector("[data-shop=do]");b.classList.remove("lockshake");void b.offsetWidth;b.classList.add("lockshake");return}pay(-it.c);prof.own.push(shopTab+":"+pick);snd.coin();snd.reward()}else snd.pop(3);
-  if(shopTab==="outfit")prof.outfit=pick;else if(shopTab==="hair")prof.hair[chef]=pick;else if(shopTab==="pet")prof.pet=worn(pick)?"":pick;
+  if(shopTab==="cake")toast("📖 New recipe: "+it.n);else if(shopTab==="outfit")prof.outfit=pick;else if(shopTab==="hair")prof.hair[chef]=pick;else if(shopTab==="pet")prof.pet=worn(pick)?"":pick;
   else prof.decor=worn(pick)?prof.decor.filter(x=>x!==pick):[...prof.decor,pick];
   saveProf();dress();drawShop();
 }
@@ -2410,7 +2565,7 @@ function settings(back){
 }
 $("ov").addEventListener("input",e=>{const k=e.target.dataset.vol;if(!k)return;const v=+e.target.value;e.target.style.setProperty("--v",v+"%");if(k==="master"){cfg.master=v;if(muted&&v)setSound(true);e.target.parentElement.querySelector("output").textContent=v+"%"}else cfg[k+"V"]=v;mix3();saveCfg()});
 $("ov").addEventListener("change",e=>{if(e.target.dataset.vol&&e.target.dataset.vol!=="music")snd.select()});
-function howTo(){sheet(`<h1>How to play</h1><ol class="how"><li>Read the order and pick the <b>right dessert</b></li><li>Add the ingredients to mix</li><li>Take it out of the oven <b>in the green zone</b></li><li>Decorate it and serve</li></ol><p>${LEVELS} levels, ${WEEK} days each, 6 beautiful bakeries!</p><p>Serve at least 3 of the 4 guests to finish a day.</p>`,{key:"how",close:()=>settings(),foot:'<button class="btn" data-go="x">Got it</button>'})}
+function howTo(){sheet(`<h1>How to play</h1><ol class="how"><li>Read the order and pick the <b>right dessert</b></li><li>Add the ingredients to mix</li><li>Take it out of the oven <b>in the green zone</b></li><li>Decorate it and serve</li></ol><p>${LEVELS} days, 6 beautiful bakeries and ${Object.keys(ITEMS).length} desserts!</p><p>Serve at least 3 of the 4 guests to finish a day.</p>`,{key:"how",close:()=>settings(),foot:'<button class="btn" data-go="x">Got it</button>'})}
 const standalone=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 let askInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();askInstall=e});
 async function install(){
@@ -2422,13 +2577,13 @@ async function install(){
 let bookBack=null;const curLv=()=>Math.min(LEVELS,lvOf((S||load()||{max:0}).max));
 function book(back){
   if(back)bookBack=back;const L=curLv(),ids=Object.keys(ITEMS).sort((a,b)=>(ITEMS[a].lv||1)-(ITEMS[b].lv||1)),n=ids.filter(k=>(ITEMS[k].lv||1)<=L).length;
-  sheet(`<div class="shoph"><h1>Recipe book</h1><b>${n}/${ids.length}</b></div><div class="goods">${ids.map(k=>{const v=ITEMS[k].lv||1,on=v<=L;return `<button data-dish="${k}" class="${on?"":"lockd"}">${dessert(k,[ITEMS[k].glaze||"straw"])}<b>${on?ITEMS[k].name:"???"}</b><span>${on?"₹"+ITEMS[k].price:"🔒 Level "+v}</span></button>`}).join("")}</div>`,{key:"book",cls:"shop book",raw:1,close:bookBack});
+  sheet(`<div class="shoph"><h1>Recipe book</h1><b>${n}/${ids.length}</b></div><div class="goods">${ids.map(k=>{const v=ITEMS[k].lv||1,on=v<=L||bought(k);return `<button data-dish="${k}" class="${on?"":"lockd"}">${dessert(k,thumbTops(k))}<b>${on?ITEMS[k].name:"???"}</b><span>${on?"₹"+ITEMS[k].price:"🔒 Day "+v}</span></button>`}).join("")}</div>`,{key:"book",cls:"shop book",raw:1,close:bookBack});
 }
-function dish(k){const t=ITEMS[k];snd.select();sheet(`<h1>${t.name}</h1><div class="dish">${dessert(k,[t.glaze||"straw"])}<div class="facts">🪙 Sells for ₹${t.price}<br>🔥 Bakes in ${t.bake} sec<br>⭐ From level ${t.lv||1}</div></div><p><b>Mix these ingredients</b></p><div class="ings">${t.need.map(n=>`<span><em>${ING[n][0]}</em>${ING[n][1]}</span>`).join("")}</div>`,{key:"dish",close:()=>book(),foot:'<button class="btn" data-go="x">‹ Recipe book</button>'})}
+function dish(k){const t=ITEMS[k];snd.select();sheet(`<h1>${t.name}</h1><div class="dish">${dessert(k,thumbTops(k))}<div class="facts">🪙 Sells for ₹${t.price}<br>🔥 Bakes in ${t.bake} sec<br>⭐ ${bought(k)?"Bought in the Boutique":"From Day "+(t.lv||1)}</div></div><p><b>Mix these ingredients</b></p><div class="ings">${t.need.map(n=>`<span><em>${ING[n][0]}</em>${ING[n][1]}</span>`).join("")}</div>`,{key:"dish",close:()=>book(),foot:'<button class="btn" data-go="x">‹ Recipe book</button>'})}
 /* ---------- Rewards ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const treat=()=>40+10*Math.min(26,curLv());
-const BADGES=[["serve1","🧁","First dozen","customers served",s=>s.done,12,50],["star1","⭐","Star baker","stars earned",s=>sumStars(s),10,60],["dress1","👗","Well dressed","boutique items",()=>prof.own.length,3,100],["perf1","💯","Perfectionist","3-star days",s=>s.days.filter(d=>d&&d.s===3).length,10,200],["star2","🌟","Star collector","stars earned",s=>sumStars(s),50,250],["serve2","🍰","Crowd pleaser","customers served",s=>s.done,150,250],["lv1","🏅","Rising baker","levels finished",s=>Math.floor(s.max/WEEK),5,300],["serve3","🎂","Town favourite","customers served",s=>s.done,600,800],["lv2","🏆","Pastry chef","levels finished",s=>Math.floor(s.max/WEEK),20,1000],["star3","👑","Dessert royalty","stars earned",s=>sumStars(s),300,1200]];
+const BADGES=[["serve1","🧁","First dozen","customers served",s=>s.done,12,50],["star1","⭐","Star baker","stars earned",s=>sumStars(s),10,60],["dress1","👗","Well dressed","boutique items",()=>prof.own.filter(x=>!x.startsWith("cake:")).length,3,100],["perf1","💯","Perfectionist","3-star days",s=>s.days.filter(d=>d&&d.s===3).length,10,200],["star2","🌟","Star collector","stars earned",s=>sumStars(s),50,250],["serve2","🍰","Crowd pleaser","customers served",s=>s.done,150,250],["lv1","🏅","Rising baker","days finished",s=>s.max,10,200],["serve3","🎂","Town favourite","customers served",s=>s.done,350,600],["lv2","🏆","Pastry chef","days finished",s=>s.max,40,800],["star3","👑","Dessert royalty","stars earned",s=>sumStars(s),200,1200]];
 const sumStars=s=>s.days.reduce((a,d)=>a+(d?d.s:0),0),claimed=()=>prof.badges||(prof.badges=[]);
 const canClaim=()=>{const s=S||load()||fresh();return (prof.daily!==today()?1:0)+BADGES.filter(b=>!claimed().includes(b[0])&&b[4](s)>=b[5]).length};
 let rewBack=null;
@@ -2436,7 +2591,7 @@ function rewards(back){
   if(back)rewBack=back;const s=S||load()||fresh(),L=curLv(),g=Object.keys(GIFTS).map(Number).find(x=>x>=L),got=prof.daily===today();
   const order=b=>claimed().includes(b[0])?2:b[4](s)>=b[5]?0:1;
   sheet(`<h1>Rewards</h1><div class="rws" style="margin-top:10px"><div class="rw big ${got?"got":"can"}" style="--i:0"><em>🎁</em><div>Daily treat<small style="display:block">${got?"Come back tomorrow!":"A little gift for today"}</small></div>${got?"<b>✓ Taken</b>":`<button data-claim="daily">🪙 ${treat()}</button>`}</div>
-  ${g?`<div class="rw big" style="--i:1"><em>🎀</em><div>${DECOR[GIFTS[g]].n}<small style="display:block">Gift for finishing Level ${g}</small></div><b>🔒</b></div>`:""}
+  ${g?`<div class="rw big" style="--i:1"><em>🎀</em><div>${DECOR[GIFTS[g]].n}<small style="display:block">Gift for finishing Day ${g}</small></div><b>🔒</b></div>`:""}
   ${BADGES.slice().sort((a,b)=>order(a)-order(b)).map((b,i)=>{const v=Math.min(b[5],b[4](s)),o=order(b);return `<div class="rw ${["can","","got"][o]}" style="--i:${i+2}"><em>${b[1]}</em>${b[2]}<small>${v}/${b[5]} ${b[3]}</small>${o===0?`<button data-claim="${b[0]}">🪙 ${b[6]}</button>`:o===2?"<b>✓ Taken</b>":`<div class="bar"><i style="width:${v/b[5]*100}%"></i></div><small>🪙 ${b[6]}</small>`}</div>`}).join("")}</div>`,{key:"rewards",close:rewBack});
 }
 function claim(id,el){
@@ -2448,7 +2603,7 @@ function claim(id,el){
 const midDay=()=>$("app").classList.contains("paused");
 function upgradeList(){
   const s=S||load(),max=s?s.max:0,up=s?s.up:{};return Object.keys(UPS).filter(k=>k!=="twin"||max>=2*WEEK).map(k=>{const u=UPS[k],l=up[k]||0,top=k==="twin"?(max>=20*WEEK?2:1):2,c=k==="twin"?[300,2500][l]:u.c*(l+1);
-    return `<div class="up"><em>${u.i}</em><div>${k==="twin"&&l?"Triple oven":u.n} ${l&&k!=="twin"?"Lv "+l:""}<small>${k==="twin"&&l?"Bakes three desserts at once":u.d}</small></div><button data-buy="${k}" data-cost="${c}" ${l>=top||!s||midDay()?"disabled":""}>${l>1?"Max":l>=top?"Level 21":"🪙 "+c}</button></div>`}).join("");
+    return `<div class="up"><em>${u.i}</em><div>${k==="twin"&&l?"Triple oven":u.n} ${l&&k!=="twin"?"Lv "+l:""}<small>${k==="twin"&&l?"Bakes three desserts at once":u.d}</small></div><button data-buy="${k}" data-cost="${c}" ${l>=top||!s||midDay()?"disabled":""}>${l>1?"Max":l>=top?"Day 21":"🪙 "+c}</button></div>`}).join("");
 }
 function buyUp(k,c,b){
   if(purse()<c){snd.no();toast(`You need 🪙 ${c-purse()} more`);b.classList.remove("lockshake");void b.offsetWidth;b.classList.add("lockshake");return}
@@ -2512,6 +2667,7 @@ async function takePhoto(ob){
   // stays finger-sized in the corner of the kitchen, also when the kitchen shrinks
   const put=()=>{const k=$("kitchen").getBoundingClientRect(),q=$("app").getBoundingClientRect();b.style.top=Math.round(k.top-q.top+5)+"px";b.style.left=Math.round(k.right-q.left-49)+"px"},ro=window.ResizeObserver&&new ResizeObserver(()=>requestAnimationFrame(put));if(ro)for(const n of["app","queue","shop","pat","kitchen","panel"])ro.observe($(n));addEventListener("resize",put);put()}
 
+{const s=load();if(s){for(const g in GIFTS)if(s.max>=+g&&!prof.own.includes("decor:"+GIFTS[g])){prof.own.push("decor:"+GIFTS[g]);prof.decor.push(GIFTS[g]);saveProf()}try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}}
 $("app").dataset.time="m";setWorld(worldOf(lvOf(Math.min((load()||{max:0}).max,DAYS-1)))+1);fit();dress();if(prof.met)menu();else who();$("app").classList.add("sheeted");requestAnimationFrame(tick);
 </script>
 </body>
