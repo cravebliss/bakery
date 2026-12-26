@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="Craveblisss is a cosy 2D storybook bakery simulation game. Players choose a baker, read each customer's dessert order, mix ingredients, bake, decorate and serve before patience runs out, then earn coins to spend on upgrades, outfits, hairstyles, bakery decor and helper pets. One hundred days take players through six illustrated bakeries on a dessert day map, with four new desserts opening every day from Day 4, one, two or three customers waiting at the same time, star ratings, a chef cat, weather and customer reviews, plus Chocolate Tower, a 3D obby mini-game. Similar to cooking and time-management games.">
+<meta name="claude:search" content="Craveblisss is a cosy 2D storybook bakery simulation game. Players choose a baker, read each customer's dessert order, mix ingredients, bake, decorate and serve before patience runs out, then earn coins to spend on upgrades, outfits, hairstyles, bakery decor and helper pets. Fifty levels of four days each take players through six illustrated bakeries on a dessert level map, with four new desserts opening in every level from Level 4, one, two or three customers waiting at the same time, star ratings, a chef cat, weather and customer reviews, plus Chocolate Tower, a 3D obby mini-game. Similar to cooking and time-management games.">
 <style>
 :root{--choco:#43210f;--choco2:#643620;--choco3:#8d5a3d;--pink:#c9a07c;--pink-d:#875437;--pink-l:#f1e6da;--blush:#fbf7f1;--cream:#fffdf9;--line:#e2d0bd;--green:#3f9a5b;--amber:#ef9f2f;--red:#cf4141}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -316,6 +316,9 @@ button{transition:transform .13s,filter .13s}button:active{filter:brightness(.95
 @media (max-width:460px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}.tabs button{min-height:44px;padding:2px;font-size:13px}.tabs button br{display:none}}
 @media (max-height:480px) and (orientation:landscape){.new4{grid-template-columns:repeat(4,minmax(0,1fr))}.new4 b{font-size:12px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button br{display:none}}
 .goods{grid-auto-rows:max-content}.goods button{height:auto}.goods button>b{flex:1 0 auto}.goods button>span,.goods svg{flex:none}
+.hb{position:absolute;z-index:5;left:-4px;top:-4px;width:48px;height:48px;border-radius:50%;background:linear-gradient(#ffe4ea,#ffb3c5);border:3px solid #fff6ec;font-size:21px;line-height:1;box-shadow:0 4px 10px rgba(80,20,30,.35)}.hb:active{transform:scale(.9)}
+.shop .hb{left:-2px;top:-2px}.hashb .shoph{padding-left:44px}
+.days.four{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -793,7 +796,7 @@ const CSS=`#ob3{position:absolute;inset:0;z-index:40;overflow:hidden;background:
 #ob3 .jump{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9fb5,#d9486c);color:#fff;font-size:26px;line-height:1.05;font-weight:800;border:5px solid rgba(255,255,255,.9);box-shadow:0 6px 0 #a8304f}#ob3 .jump small{display:block;font-size:12px;opacity:.95}#ob3 .jump.on{transform:translateY(4px) scale(.96);box-shadow:0 2px 0 #a8304f}
 #ob3.kb .stick{display:none}#ob3.kb .jump{width:92px;height:92px;font-size:20px}@media (max-width:350px){#ob3 .stick{width:130px;height:130px;left:8px}#ob3 .jump{width:112px;height:112px;right:8px;font-size:23px}}@media (max-height:420px){#ob3 .stick{width:126px;height:126px;bottom:14px}#ob3 .jump{width:108px;height:108px;bottom:18px}}
 #ob3 .msg{position:absolute;left:50%;top:21%;transform:translate(-50%,8px);background:linear-gradient(#e56482,#c23f61);color:#fff;border:3px solid #fff;border-radius:20px;padding:8px 20px;font-size:18px;text-align:center;opacity:0;transition:.22s;pointer-events:none;width:max-content;max-width:78%;white-space:pre-line}#ob3 .msg.on{opacity:1;transform:translate(-50%,0)}
-#ob3 .pan{position:absolute;inset:0;display:flex;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));overflow:auto;touch-action:pan-y;background:linear-gradient(rgba(60,28,14,.08),rgba(60,28,14,.42))}#ob3 .pan>div{margin:auto auto 0;width:100%;max-width:560px;background:linear-gradient(#fffaf2,#ffeedd);border:5px solid #7a4229;border-radius:28px;box-shadow:0 0 0 4px #ffb8c8,0 14px 34px rgba(50,20,5,.45);padding:14px 16px 16px;text-align:center}#ob3 .pan.mid>div{margin:auto;max-width:420px}#ob3 h1{font:700 27px/1.1 Georgia,serif;color:#8a3a4e}#ob3 .pan p{margin:6px 0;font-size:15.500px;line-height:1.35}#ob3 .btn{width:100%;margin-top:9px}#ob3 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ob3 .two .btn{font-size:16px;padding:9px 4px;min-height:48px}
+#ob3 .pan{position:absolute;inset:0;display:flex;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));overflow:auto;touch-action:pan-y;background:linear-gradient(rgba(60,28,14,.08),rgba(60,28,14,.42))}#ob3 .pan>div{margin:auto auto 0;width:100%;max-width:560px;background:linear-gradient(#fffaf2,#ffeedd);border:5px solid #7a4229;border-radius:28px;box-shadow:0 0 0 4px #ffb8c8,0 14px 34px rgba(50,20,5,.45);padding:14px 16px 16px;text-align:center}#ob3 .pan.mid>div{margin:auto;max-width:420px}#ob3 .hm{display:none;position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));min-height:46px;padding:0 16px;border-radius:16px;border:0;background:linear-gradient(#ffe4ea,#ffb3c5);box-shadow:0 3px 0 #c9637f,0 6px 14px rgba(50,20,5,.3);font:800 17px system-ui;color:#5b2a14}#ob3 .pan:not([hidden])~.hm{display:block}#ob3 .hm:active{transform:translateY(2px)}#ob3 h1{font:700 27px/1.1 Georgia,serif;color:#8a3a4e}#ob3 .pan p{margin:6px 0;font-size:15.500px;line-height:1.35}#ob3 .btn{width:100%;margin-top:9px}#ob3 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ob3 .two .btn{font-size:16px;padding:9px 4px;min-height:48px}
 #ob3 .cards{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 10px;touch-action:pan-x;scroll-snap-type:x proximity}#ob3 .wc{flex:0 0 128px;scroll-snap-align:center;border-radius:18px;padding:9px 6px;color:#fff;min-height:122px;border:3px solid #fff;box-shadow:0 3px 8px rgba(80,30,10,.3);font-size:13.500px;line-height:1.12;display:flex;flex-direction:column;align-items:center;gap:3px;text-shadow:0 1px 3px rgba(40,10,0,.75)}#ob3 .wc i{font-style:normal;font-size:33px;line-height:1.1}#ob3 .wc small{margin-top:auto;font-size:12px}#ob3 .wc.lock{filter:saturate(.45) brightness(.86)}#ob3 .wc.sel{outline:4px solid #ffc52e}
 #ob3 .wear{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:6px}#ob3 .wear button{border-radius:15px;background:#fff;border:2px solid #e8c8b0;padding:6px 3px;font-size:13px;font-weight:800;color:#5b2a14;min-height:70px}#ob3 .wear i{display:block;font-style:normal;font-size:23px}#ob3 .wear .sel{border:3px solid #d9486c;background:#ffe9ee}#ob3 .wear small{display:block;color:#96532f}#ob3 .sl{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;text-align:left;margin:9px 0;font-size:15px}#ob3 input[type=range]{width:100%;height:34px;accent-color:#d9486c;touch-action:pan-x}#ob3 .qs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#ob3 .qs button{min-height:44px;border-radius:12px;background:#fff;border:2px solid #e8c8b0;font-weight:800;font-size:13.500px;color:#5b2a14}#ob3 .qs .sel{background:#d9486c;color:#fff;border-color:#d9486c}
 #ob3 .st{font-size:44px;line-height:1.1;color:#e3d2c2}#ob3 .st b{color:#f0a81f;display:inline-block;animation:obpop .5s backwards}@keyframes obpop{from{transform:scale(0) rotate(-90deg)}}#ob3 table{width:100%;border-collapse:collapse;font-size:16px}#ob3 td{padding:6px 4px;border-bottom:2px dotted #e2cdb9;text-align:left}#ob3 td:last-child{text-align:right}
@@ -803,7 +806,7 @@ const QUAL={low:{pr:1.35,sh:0,phys:0,n:.4},medium:{pr:2,sh:1024,phys:0,n:.7},hig
 let live=null;
 function start(o){
   const old=document.getElementById("ob3");if(old)old.remove();
-  const el=document.createElement("div");el.id="ob3";el.innerHTML=`<style>${CSS}<\/style><canvas aria-label="3D dessert obstacle course"><\/canvas><div class="hud" hidden><div class="top"><button class="sq" data-a="pause" aria-label="Pause">❚❚<\/button><div class="prog"><i><\/i><\/div><span class="chip" id="obT">0:00<\/span><button class="sq" data-a="photo" aria-label="Take a photo">📷<\/button><\/div><div class="row2"><span class="chip" id="obC">🪙 0<\/span><span class="chip" id="obS">☆☆☆<\/span><span class="chip" id="obF" hidden><\/span><\/div><div class="stick" role="group" aria-label="Move"><i><\/i><\/div><button class="jump" style="touch-action:none">Jump<small>tap twice!<\/small><\/button><\/div><div class="msg" role="status"><\/div><div class="pan" hidden><\/div><div class="ld"><span>Melting the chocolate...<\/span><div><i><\/i><\/div><p>Dessert Obby<\/p><\/div>`;
+  const el=document.createElement("div");el.id="ob3";el.innerHTML=`<style>${CSS}<\/style><canvas aria-label="3D dessert obstacle course"><\/canvas><div class="hud" hidden><div class="top"><button class="sq" data-a="pause" aria-label="Pause">❚❚<\/button><div class="prog"><i><\/i><\/div><span class="chip" id="obT">0:00<\/span><button class="sq" data-a="photo" aria-label="Take a photo">📷<\/button><\/div><div class="row2"><span class="chip" id="obC">🪙 0<\/span><span class="chip" id="obS">☆☆☆<\/span><span class="chip" id="obF" hidden><\/span><\/div><div class="stick" role="group" aria-label="Move"><i><\/i><\/div><button class="jump" style="touch-action:none">Jump<small>tap twice!<\/small><\/button><\/div><div class="msg" role="status"><\/div><div class="pan" hidden><\/div><button class="hm" data-a="home" aria-label="Home">🏠 Home<\/button><div class="ld"><span>Melting the chocolate...<\/span><div><i><\/i><\/div><p>Dessert Obby<\/p><\/div>`;
   o.root.append(el);const $=q=>el.querySelector(q),sv=load(),store=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}},coarse=matchMedia("(pointer:coarse)").matches;
   if(o.muted){if(!sv.set.was)sv.set.was=[sv.set.music,sv.set.sfx];sv.set.music=0;sv.set.sfx=0}else if(sv.set.was){[sv.set.music,sv.set.sfx]=sv.set.was;delete sv.set.was}
   const weak=(()=>{try{const g=document.createElement("canvas").getContext("webgl"),e=g.getExtension("WEBGL_debug_renderer_info"),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"";g.getExtension("WEBGL_lose_context")?.loseContext();return/intel|swiftshader|basic render/i.test(n)}catch(e){return true}})(),autoQ=coarse||weak?"medium":"high";const snd=Sound(sv.set),fx=snd.fx;let run=true,mode="load",qn=sv.set.q==="auto"?autoQ:sv.set.q,Q=QUAL[qn],gl;
@@ -919,7 +922,7 @@ function start(o){
     if(d.soon)say("This world is being baked. Coming soon!",1.6);if(d.w&&+d.w!==wid){wid=+d.w;sv.last=wid;store();await build();lobby()}
     if(d.q){sv.set.q=d.q;store();const n=d.q==="auto"?autoQ:d.q;done=false;tried=0;if(n!==qn){qn=n;Q=QUAL[n];scaleQ=1;const bk=settings.back,m=mode;await build(true);mode=m;if(bk==="lobby")spawnShow();settings(bk)}else settings(settings.back)}
     if(d.wear){const[t,k]=d.wear.split(":"),w=WEAR[t][k];if(!has(t,k)){if(!w.coins)return say(w.star?`Collect ${w.star} golden star${w.star>1?"s":""}`:"Finish a world first");if(o.purse()<w.coins)return say(`You need 🪙 ${w.coins-o.purse()} more`);o.onCoin(-w.coins);sv.own.push(t+k);fx.star()}sv[t]=k;store();dressUp();const y=$(".pan").scrollTop;wear();$(".pan").scrollTop=y}
-    switch(d.a){case"pause":pause();break;case"photo":if(o.onPhoto&&mode==="play"&&!over){blur();mode="pause";o.onPhoto(live)}break;case"go":mode="play";$(".pan").hidden=true;break;case"retry":mode="play";$(".pan").hidden=true;spawn();break;case"new":case"again":play(true);break;case"cont":play(false);break;case"lobby":lobbyTab="";if(mode==="pause")save();lobby();break;case"wear":wear();break;case"set":settings("lobby");break;case"pset":settings("paused");break;case"paused":mode="play";pause();break;case"calm":sv.set.easy=!calm();store();W.reset&&W.reset();chips();settings(settings.back);break;case"mute":{const on=sv.set.music||sv.set.sfx;sv.set.music=on?0:.6;sv.set.sfx=on?0:.8;snd.vol();store();settings(settings.back);break}case"exit":exit();break;case"tower":exit(true)}});
+    switch(d.a){case"pause":pause();break;case"photo":if(o.onPhoto&&mode==="play"&&!over){blur();mode="pause";o.onPhoto(live)}break;case"go":mode="play";$(".pan").hidden=true;break;case"retry":mode="play";$(".pan").hidden=true;spawn();break;case"new":case"again":play(true);break;case"cont":play(false);break;case"lobby":lobbyTab="";if(mode==="pause")save();lobby();break;case"wear":wear();break;case"set":settings("lobby");break;case"pset":settings("paused");break;case"paused":mode="play";pause();break;case"calm":sv.set.easy=!calm();store();W.reset&&W.reset();chips();settings(settings.back);break;case"mute":{const on=sv.set.music||sv.set.sfx;sv.set.music=on?0:.6;sv.set.sfx=on?0:.8;snd.vol();store();settings(settings.back);break}case"exit":exit();break;case"home":if(mode==="pause")save();o.onExit=o.onHome||o.onExit;exit();break;case"tower":exit(true)}});
   el.addEventListener("input",e=>{const k=e.target.dataset.set;if(k){sv.set[k]=+e.target.value;snd.vol();store()}});
   /* ---- camera ---- */
   const cp0=V(),lk=V(),want=V(),st=V();let camInit=true;
@@ -1546,10 +1549,10 @@ Object.assign(ING,{hazelnut:["🌰","Hazelnut"],caramel:["🍮","Caramel"],mango
   // the game's older recipes follow once the list is complete
   ["choconut","mocha","berrycheese","nutty","honeybun","berrycup","banana","coco","espresso","rose","greencheese","golden"].forEach((k,j)=>ITEMS[k].lv=20+j*3)}
 const thumbTops=k=>ITEMS[k].art?[]:[ITEMS[k].glaze||(/brownie|cake/.test(ITEMS[k].base||k)?"choco":"straw")];
-/* ---------- 100 days ---------- */
-const LEVELS=100,WEEK=1,DAYS=LEVELS*WEEK,VISITS=4,GAP=20;
+/* ---------- 50 levels x 4 days ---------- */
+const LEVELS=50,WEEK=4,DAYS=LEVELS*WEEK,VISITS=4,GAP=20;
 const lvOf=i=>Math.floor(i/WEEK)+1,dyOf=i=>i%WEEK+1;
-const isTrio=L=>L>=3&&(L%3===0||L>20&&L%7===5); // every third day, and a little more often after Day 20
+const isTrio=(L,d)=>L>=3&&(L%3===0||L>20&&d===WEEK); // every third level; from Level 21 the last day of each level too
 const groupsOf=(L,d)=>L<3?[1,1,1,1]:isTrio(L,d)?[3,1]:[2,2];
 const worldOf=L=>L<6?0:L<11?1:L<21?2:L<31?3:L<41?4:5;
 const bought=k=>prof.own.includes("cake:"+k),opens=L=>Object.keys(ITEMS).filter(k=>ITEMS[k].lv===L);
@@ -1564,12 +1567,12 @@ const INTRO={3:["Three at once!","A new guest walks in every <b>20 seconds</b>. 
   4:["Two together!","Guests now come in pairs, <b>20 seconds</b> apart.","Tap the order cards to switch. A <b>Double oven</b> bakes two desserts at once. Find it in the upgrades!"],
   6:["Empty jars!","Some ingredients run out now. Tap them to restock while something else bakes."],
   11:["Special requests!","Guests may ask for <b>extra</b> of something, or <b>without</b> it. Read the order line. Recipes hide after a few seconds too."],
-  21:["Rush hour!","Three guests come together more often now. Some want three toppings."],
+  21:["Rush hour!","On Day 4 three guests come together, even in regular levels. Some want three toppings."],
   31:["Big boxes!","Any guest may order a box of <b>×2</b> now. More VIPs are coming as well, with double tips."],
   41:["Master baker!","The busiest guests in town. Patience is short, so keep that oven full!"]};
 function makeDay(idx){
   const L=lvOf(idx),d=dyOf(idx),all=known(L),ings=knownIng(L),groups=groupsOf(L,d);
-  const news=shuffle(opens(L)),items=shuffle([...news,...shuffle(all.filter(k=>!news.includes(k)))].slice(0,VISITS)); // today's new desserts are ordered first
+  const news=shuffle(opens(L)).slice(0,d===1?VISITS:1),items=shuffle([...news,...shuffle(all.filter(k=>!news.includes(k)))].slice(0,VISITS)); // Day 1 of a level: guests want the new desserts
   // Challenge days open with a big slow order, so all three guests really wait together.
   const trio=isTrio(L,d);if(trio)items.sort((a,b)=>ITEMS[b].bake-ITEMS[a].bake);
   const pool=shuffle(LOOKS),bday=Math.floor(Math.random()*VISITS),vips=idx?shuffle([0,1,2,3].filter(k=>k!==bday)).slice(0,L>30?2:1):[];
@@ -1865,8 +1868,8 @@ let chef="girl";try{if(localStorage.getItem("craveblisss-baker")==="boy")chef="b
 
 /* ---------- State ---------- */
 const KEY="craveblisss-v1";
-const fresh=()=>({v:3,max:0,at:0,days:[],seen:[],stars:0,reviews:[],coins:0,total:0,done:0,lost:0,up:{oven:0,mixer:0,shoes:0,decor:0,twin:0}});
-const upgradeSave=o=>{if(!o)return null;if(o.v===3)return Object.assign(fresh(),o);if(o.v===2){const n=Object.assign(fresh(),o,{v:3});n.max=Math.min(DAYS,n.max);n.at=Math.min(DAYS-1,n.at);n.days=n.days.slice(0,DAYS);n.seen=n.seen.filter(L=>L<=n.max);return n}const d=Math.max(1,Math.min(6,o.day||1))-1,n=fresh();for(const k of ["stars","coins","total","done","lost"])n[k]=o[k]||0;n.reviews=(o.reviews||[]).slice(-12);Object.assign(n.up,o.up);n.max=n.at=d;for(let i=0;i<d;i++)n.days[i]={s:2,e:Math.round(n.total/d),n:4,q:80};return n};
+const fresh=()=>({v:4,max:0,at:0,days:[],seen:[],stars:0,reviews:[],coins:0,total:0,done:0,lost:0,up:{oven:0,mixer:0,shoes:0,decor:0,twin:0}});
+const upgradeSave=o=>{if(!o)return null;if(o.v===4)return Object.assign(fresh(),o);if(o.v===2||o.v===3){const n=Object.assign(fresh(),o,{v:4});n.max=Math.min(DAYS,n.max);n.at=Math.min(DAYS-1,n.at);n.days=n.days.slice(0,DAYS);n.seen=n.seen.filter(L=>typeof L==="string"||L<=lvOf(n.max));return n}const d=Math.max(1,Math.min(6,o.day||1))-1,n=fresh();for(const k of ["stars","coins","total","done","lost"])n[k]=o[k]||0;n.reviews=(o.reviews||[]).slice(-12);Object.assign(n.up,o.up);n.max=n.at=d;for(let i=0;i<d;i++)n.days[i]={s:2,e:Math.round(n.total/d),n:4,q:80};return n};
 let S=null,G=null,dayStart="",mode="menu",jobs=[],muted=false,last=0,bakerX=.35,toastT=0;
 const load=()=>{try{return upgradeSave(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1950,14 +1953,14 @@ function setWorld(day){
 function setMood(i,n){ // time of day moves on with each customer; rain is occasional
   $("app").dataset.time="maen"[Math.min(3,Math.floor(i/n*4))];
   const rain=Math.random()<.28,was=$("app").classList.contains("rainy");$("app").classList.toggle("rainy",rain);
-  if(i===0){$("banner")?.remove();temp("banner",`<small>DAY ${G.L}</small>${isTrio(G.L,G.d)?"3-guest challenge!":WORLDS[world].n}<small>Goal: ${targetOf(G.L,G.d)}</small>`,"shop",3.2)}
+  if(i===0){$("banner")?.remove();temp("banner",`<small>LEVEL ${G.L} · DAY ${G.d}/${WEEK}</small>${isTrio(G.L,G.d)?"3-guest challenge!":WORLDS[world].n}<small>Goal: ${targetOf(G.L,G.d)}</small>`,"shop",3.2)}
   else if(rain&&!was)toast("🌧️ It started raining outside!");
 }
 function startDay(idx,ready){
-  if(idx===undefined)idx=S.at;S.at=idx=Math.max(0,Math.min(idx,Math.min(S.max,DAYS-1)));
+  held=null;$("app").classList.remove("paused");if(idx===undefined)idx=S.at;S.at=idx=Math.max(0,Math.min(idx,Math.min(S.max,DAYS-1)));
   const L=lvOf(idx),d=dyOf(idx);setWorld(worldOf(L)+1);
-  const news=L>3?opens(L):[],tip=INTRO[L],fresh4=news.length&&!S.seen.includes(L);if(!ready&&tip&&!S.seen.includes("t"+L)){S.seen.push("t"+L);mode="over";const [h,...t]=tip;return sheet(`<small class="kick">DAY ${L}</small><h1>${h}</h1>${t.map(x=>`<p>${x}</p>`).join("")}`,{key:"tip",foot:`<button class="btn" data-go="${fresh4?"news":"ready"}">${fresh4?"Next: new desserts ›":"Let's bake!"}</button>`})}
-  if(!ready&&fresh4){S.seen.push(L);mode="over";return sheet(`<small class="kick">DAY ${L}</small><h1>${news.length>1?news.length+" new desserts!":"New dessert!"}</h1><div class="new4 n${news.length}">${news.map(k=>`<div>${dessert(k,thumbTops(k))}<b>${ITEMS[k].name}</b></div>`).join("")}</div><p>Your guests want ${news.length>1?"them":"it"} today!</p>`,{key:"intro",foot:`<button class="btn ready" data-go="ready">Let's bake!</button>`})}
+  const news=L>3?opens(L):[],tip=INTRO[L],fresh4=news.length&&!S.seen.includes(L);if(!ready&&tip&&!S.seen.includes("t"+L)){S.seen.push("t"+L);mode="over";const [h,...t]=tip;return sheet(`<small class="kick">LEVEL ${L}</small><h1>${h}</h1>${t.map(x=>`<p>${x}</p>`).join("")}`,{key:"tip",foot:`<button class="btn" data-go="${fresh4?"news":"ready"}">${fresh4?"Next: new desserts ›":"Let's bake!"}</button>`})}
+  if(!ready&&fresh4){S.seen.push(L);mode="over";return sheet(`<small class="kick">LEVEL ${L}</small><h1>${news.length>1?news.length+" new desserts!":"New dessert!"}</h1><div class="new4 n${news.length}">${news.map(k=>`<div>${dessert(k,thumbTops(k))}<b>${ITEMS[k].name}</b></div>`).join("")}</div><p>Your guests want ${news.length>1?"them":"it"} in this level!</p>`,{key:"intro",foot:`<button class="btn ready" data-go="ready">Let's bake!</button>`})}
   dayStart=JSON.stringify(S);save();
   G={idx,L,d,list:makeDay(idx),groups:groupsOf(L,d),g:-1,f:0,tasks:[],busy:false,clock:0,earn:0,tips:0,bonus:0,ok:0,bad:0,reviews:[],walk:null,deck:shuffle(["cat","flour","nap","delivery","cat","chat"])};
   jobs=[];mode="play";nav();$("ov").hidden=true;$("app").classList.remove("paused");$("app").classList.toggle("multi",L>2);
@@ -1973,7 +1976,7 @@ function task(fn){G.tasks.push(fn);runTask()}
 function runTask(){if(G.busy||!G.tasks.length)return;G.busy=true;const g=G,fn=G.tasks.shift();fn(()=>{if(g!==G)return;G.busy=false;runTask()})}
 function hud(){const n=S?S.coins:purse();$("hCoin").textContent="🪙 "+(n<1e4?n:Math.floor(n/100)/10+"k");$("hEarn").textContent="Today ₹"+(G?G.earn+G.bonus:0)}
 function drawQueue(){
-  $("queue").innerHTML=`<span class="lvl"><b>DAY ${G.L}</b></span>`+G.list.map(c=>`<div class="q ${c.res===true?"ok":c.res===false?"bad":c.waiting?"now":""}">${guest(c.look,"ok",true)}${c.res===null?"":`<b>${c.res?"✓":"✗"}</b>`}</div>`).join("");
+  $("queue").innerHTML=`<span class="lvl"><b>LEVEL ${G.L}</b> · DAY ${G.d}/${WEEK}</span>`+G.list.map(c=>`<div class="q ${c.res===true?"ok":c.res===false?"bad":c.waiting?"now":""}">${guest(c.look,"ok",true)}${c.res===null?"":`<b>${c.res?"✓":"✗"}</b>`}</div>`).join("");
 }
 function mood(c,m){if(c.mood!==m&&c.el){c.mood=m;c.el.firstElementChild.innerHTML=guest(c.look,m)}}
 const spot=c=>[[],[.22],[.24,.64],[.17,.48,.79]][c.gn][c.gi];
@@ -2286,8 +2289,8 @@ function place(){
 let shKey="",onClose=null,navT=0,tapX=-99,tapY=-99;const nav=()=>{navT=performance.now()};
 function sheet(h,o={}){
   const ov=$("ov"),key=o.key||"card",same=!ov.hidden&&key===shKey,full=!!o.full;if(!same){nav();if(ov.hidden||shKey!=="shop")$("toast").classList.remove("on")}shKey=key;onClose=o.close||null;
-  ov.classList.toggle("full",full);
-  ov.innerHTML=`<div class="sheet ${o.cls||""} ${onClose?"cl":""} ${same?"same":""}" role="dialog" aria-modal="true">${onClose?'<button class="xb" data-go="x" aria-label="Close">✕</button>':""}${o.raw?h:`<div class="sb">${h}</div>`}${o.foot?`<div class="sf">${o.foot}</div>`:""}</div>`;
+  ov.classList.toggle("full",full);const hb=!full&&!["load","err","over"].includes(key)&&(key!=="who"||onClose);
+  ov.innerHTML=`<div class="sheet ${o.cls||""} ${onClose?"cl":""} ${hb?"hashb":""} ${same?"same":""}" role="dialog" aria-modal="true">${onClose?'<button class="xb" data-go="x" aria-label="Close">✕</button>':""}${hb?'<button class="hb" data-go="menu" aria-label="Home">🏠</button>':""}${o.raw?h:`<div class="sb">${h}</div>`}${o.foot?`<div class="sf">${o.foot}</div>`:""}</div>`;
   ov.hidden=false;if(!same&&!full&&!o.quiet&&navigator.userActivation?.hasBeenActive!==false)snd.open();
 }
 function closeSheet(){if(onClose){snd.close();nav();const f=onClose;onClose=null;f()}}
@@ -2306,59 +2309,61 @@ function who(){
 }
 const iconOf=L=>opens(L)[0]||Object.keys(ITEMS)[(L*7+3)%Object.keys(ITEMS).length];
 const lvStars=(s,L)=>{let n=0;for(let i=(L-1)*WEEK;i<L*WEEK;i++)n+=s.days[i]?s.days[i].s:0;return n};
+let held=null; // the day you left in the middle
+function backToDay(){const n=load().coins-held.c;({S,G}=held);held=null;if(n){S.coins=Math.max(0,S.coins+n);const d=JSON.parse(dayStart);d.coins=Math.max(0,d.coins+n);dayStart=JSON.stringify(d)}dress();hud();resume()}
 function menu(){
-  mode="menu";S=null;G=null;const s=load(),L=s?lvOf(Math.min(s.max,DAYS-1)):1,n=canClaim(),d=dessert;hud();
+  mode="menu";if(S&&G&&!G.res)held={S,G,c:load().coins};$("app").classList.toggle("paused",!!held);S=null;G=null;const s=load(),L=s?lvOf(Math.min(s.max,DAYS-1)):1,n=canClaim(),d=dessert;hud();
   sheet(`<div class="ice"><svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v9c-9 0-9 14-18 14s-8-12-17-12-8 22-18 22-9-20-19-20-9 9-18 9-9-13-19-13-9 19-18 19-8-17-18-17-9 11-18 11-9-14-19-14-9 23-18 23-9-20-19-20-9 12-18 12-8-14-18-14-9 18-19 18-9-16-18-16-9 9-18 9-9-11-18-11-9 20-19 20-8-18-17-18-9 8-17 8z" fill="#4b2212"/></svg></div>
   <div class="stop"><span class="chip">🪙 ${purse()}</span><span class="chip">★ ${s?sumStars(s):0}</span><button class="rb" data-go="sound" aria-label="Sound on or off">${muted?"🔇":"🔊"}</button><button class="rb" data-go="settings" data-from="menu" aria-label="Settings">⚙️</button></div>
   <div class="logo"><h1>Craveblisss</h1><small>${WORLDS[worldOf(L)].n}</small></div>
   <div class="cast"><div class="side">${d("cinnamon",["vanilla"])}${d("cheese",["straw","cherry"])}</div>${animeBaker(chef)}<div class="side">${d("bomboloni",["straw"])}${d("truffle",["choco"])}</div></div>
-  <div class="dock">${s?`<button class="btn go" data-go="cont">${s.max>=DAYS?"▶ Play again<small>All days done!</small>":`▶ Continue<small>Day ${L}</small>`}</button>`:`<button class="btn go" data-go="new">▶ Open the bakery</button>`}
-  <div class="tiles">${tile("map","🗺️","Day map","menu")}${tile("book","📖","Recipe book","menu")}${tile("rewards","🎁","Rewards","menu",n?`<b class="new">${n}</b>`:"")}${tile("shop","🛍️","Boutique","menu")}${tile("tower","🍫","Play obby","menu")}${tile("who","🧑‍🍳","Baker","menu")}</div></div>`,{key:"start",cls:"start",raw:1,full:1});
+  <div class="dock">${s?`<button class="btn go" data-go="cont">${s.max>=DAYS&&!held?"▶ Play again<small>All levels done!</small>":`▶ Continue<small>Level ${held?held.G.L:L} · Day ${held?held.G.d:dyOf(s.max)}</small>`}</button>`:`<button class="btn go" data-go="new">▶ Open the bakery</button>`}
+  <div class="tiles">${tile("map","🗺️","Level map","menu")}${tile("book","📖","Recipe book","menu")}${tile("rewards","🎁","Rewards","menu",n?`<b class="new">${n}</b>`:"")}${tile("shop","🛍️","Boutique","menu")}${tile("tower","🍫","Play obby","menu")}${tile("who","🧑‍🍳","Baker","menu")}</div></div>`,{key:"start",cls:"start",raw:1,full:1});
 }
 /* Bakery menu: opens in the middle of baking and brings you back to the same moment */
 function home(){
   if(mode!=="play")return;mode="pause";$("app").classList.add("paused");
-  sheet(`<small class="kick">DAY ${G.L}</small><h1>Bakery menu</h1><p>Your baking is paused. Everything waits for you.</p>${playTiles("home")}`,{key:"home",cls:"home",close:resume,foot:`<button class="btn ready big2" data-go="resume">▶ Back to baking</button><button class="btn alt" data-go="menu">🏠 Leave to the start screen</button>`});
+  sheet(`<small class="kick">LEVEL ${G.L} · DAY ${G.d}/${WEEK}</small><h1>Bakery menu</h1><p>Your baking is paused. Everything waits for you.</p>${playTiles("home")}`,{key:"home",cls:"home",close:resume,foot:`<button class="btn ready big2" data-go="resume">▶ Back to baking</button><button class="btn alt" data-go="menu">🏠 Home</button>`});
 }
 function resume(){mode="play";nav();$("app").classList.remove("paused");$("ov").hidden=true}
 const toHome=()=>{mode="play";home()};
 function pause(restart){
   if(mode!=="play")return;mode="pause";$("app").classList.add("paused");
-  const at=`<small class="kick">DAY ${G.L}</small>`;
+  const at=`<small class="kick">LEVEL ${G.L} · DAY ${G.d}/${WEEK}</small>`;
   if(restart)sheet(`${at}<h1>Restart the day?</h1><p>You keep the coins you had when the day started.</p>`,{key:"redo",close:resume,foot:`<button class="btn" data-go="redo">↻ Restart Day ${G.d}</button><button class="btn alt" data-go="resume">▶ Keep playing</button>`});
-  else sheet(`${at}<h1>Paused</h1><p>All timers are paused too. Your game saves by itself at the end of each day.</p>${playTiles("pause")}`,{key:"pause",close:resume,foot:`<button class="btn ready" data-go="resume">▶ Resume</button><button class="btn alt" data-go="menu">🏠 Main menu</button>`});
+  else sheet(`${at}<h1>Paused</h1><p>All timers are paused too. Your game saves by itself at the end of each day.</p>${playTiles("pause")}`,{key:"pause",close:resume,foot:`<button class="btn ready" data-go="resume">▶ Resume</button><button class="btn alt" data-go="menu">🏠 Home</button>`});
 }
 function starsHTML(n){return `<div class="stars" aria-label="${n} star">`+[0,1,2].map(i=>`<i class="${i<n?"on":""}" style="animation-delay:${i*.3}s">★</i>`).join("")+`</div>`}
 const rating=()=>{const n=S.done+S.lost;return n?(S.stars/n).toFixed(1):"–"};
 /* Level reward, given once */
 function reward(L){
-  const r={L,coins:40+4*L,recipes:[],gear:[]};
+  const r={L,coins:100+20*L,recipes:[],gear:[]};
   if(L===2)r.gear.push("🔥 Double oven is now in the upgrades");if(L===20)r.gear.push("🔥 Triple oven is now in the upgrades");
   if(L<LEVELS&&worldOf(L+1)!==worldOf(L)){const w=WORLDS[worldOf(L+1)];r.gear.push(`${w.i} New bakery: ${w.n}`)}
   const g=GIFTS[L];if(g){if(prof.own.includes("decor:"+g))r.coins+=Math.round(DECOR[g].c/2);else{prof.own.push("decor:"+g);prof.decor.push(g);saveProf();r.gear.push("🎀 Gift decoration: "+DECOR[g].n)}}
+  const nx=L>2&&L<LEVELS?opens(L+1).length:0;if(nx)r.gear.unshift(`🍰 ${nx} new dessert${nx>1?"s":""} in Level ${L+1}!`);
   S.coins+=r.coins;S.total+=r.coins;return r;
 }
 function endDay(){
   mode="over";$("bubble").hidden=true;const l=G.list,q=l.reduce((a,c)=>a+c.n,0)/VISITS,pass=isTrio(G.L,G.d)?l.filter(c=>c.gn===3).every(c=>c.res):G.ok>=3;
   const s=!pass?0:G.ok===VISITS&&q>=4.2?3:G.ok===VISITS||q>=3.8?2:1,old=S.days[G.idx],r={s,e:G.earn+G.bonus,n:G.ok,q:Math.round(q*20)};
   if(pass&&(!old||s>old.s||s===old.s&&r.e>old.e))S.days[G.idx]=r;
-  G.res={...r,pass};if(pass&&G.idx===S.max){S.max++;const p=reward(G.L);G.gift=p.coins;if(p.gear.length||G.L===LEVELS)G.prize=p}
+  G.res={...r,pass};if(pass&&G.idx===S.max){S.max++;if(G.d===WEEK)G.prize=reward(G.L)}
   S.at=pass?Math.min(G.idx+1,DAYS-1):G.idx;save();if(pass)G.prize?snd.unlock():snd.victory();else snd.sad();hud();dayScreen();
 }
 function dayScreen(){
   const r=G.res,last=G.idx+1>=DAYS,redo=t=>`<button class="btn ${r.pass?"alt sq":""}" data-go="retry" aria-label="Replay this day">${t}</button>`;
-  sheet(`<small class="kick">DAY ${G.L}</small><h1>${r.pass?["","Day complete!","Great day!","Perfect day!"][r.s]:"So close!"}</h1>${starsHTML(r.s)}
+  sheet(`<small class="kick">LEVEL ${G.L} · DAY ${G.d}/${WEEK}</small><h1>${r.pass?["","Day complete!","Great day!","Perfect day!"][r.s]:"So close!"}</h1>${starsHTML(r.s)}
   ${r.pass?"":`<p>Goal: <b>${targetOf(G.L,G.d)}</b>. Your coins stay with you. Try again!</p>`}
   <div class="chips"><div>${G.ok}/${VISITS}<small>Served</small></div><div>${G.bad}<small>Missed</small></div><div>${r.q}%<small>Happy</small></div><div>₹${G.earn+G.bonus}<small>Earned</small></div><div>₹${G.bonus}<small>Bonus</small></div><div>${rating()} ★<small>Rating</small></div></div>
-  ${G.gift?`<p class="gift">🎁 Day reward: <b>+${G.gift} 🪙</b>${G.L<LEVELS&&G.L>2&&opens(G.L+1).length?` &nbsp;·&nbsp; Tomorrow: <b>${opens(G.L+1).length} new dessert${opens(G.L+1).length>1?"s":""}!</b>`:""}</p>`:""}
-  <div class="tiles day6">${tile("reviews","💬","Reviews","day")}${tile("ups","🔥","Upgrades","day")}${tile("shop","🛍️","Boutique","day")}${tile("map","🗺️","Day map","day")}${tile("tower","🍫","Play obby","day")}${tile("menu","🏠","Main menu","day")}</div>`,{key:"day",quiet:1,foot:`<div class="row2">${!r.pass?redo(`↻ Try Day ${G.L} again`):redo("↻")+(G.prize?`<button class="btn ready" data-go="prize">🎁 Open your gift!</button>`:last?"":`<button class="btn ready" data-go="day">Next: Day ${G.L+1} ›</button>`)}</div>`});
+  <div class="tiles day6">${tile("reviews","💬","Reviews","day")}${tile("ups","🔥","Upgrades","day")}${tile("shop","🛍️","Boutique","day")}${tile("map","🗺️","Level map","day")}${tile("tower","🍫","Play obby","day")}${tile("menu","🏠","Home","day")}</div>`,{key:"day",quiet:1,foot:`<div class="row2">${!r.pass?redo(`↻ Try Day ${G.d} again`):redo("↻")+(G.prize?`<button class="btn ready" data-go="prize">🎁 Level ${G.L} complete!</button>`:last?"":`<button class="btn ready" data-go="day">Next: Day ${dyOf(G.idx+1)} ›</button>`)}</div>`});
 }
 function prizeScreen(){
   const p=G.prize,L=p.L,d=S.days.slice((L-1)*WEEK,L*WEEK),sum=k=>d.reduce((a,x)=>a+x[k],0),end=L===LEVELS;
-  sheet(`<small class="kick">DAY ${L} OF ${LEVELS}</small><h1>${end?"You are a master baker!":"A gift for you!"}</h1><div class="cakewin">${dessert(iconOf(L),["choco","cherry","sprinkles"])}</div><div class="total">★ ${sum("s")}<small>/${WEEK*3}</small></div>
+  sheet(`<small class="kick">LEVEL ${L} OF ${LEVELS}</small><h1>${end?"You are a master baker!":"Level complete!"}</h1><div class="cakewin">${dessert(iconOf(L),["choco","cherry","sprinkles"])}</div><div class="total">★ ${sum("s")}<small>/${WEEK*3}</small></div>
   <div class="chips"><div>₹${sum("e")}<small>Earned</small></div><div>${sum("n")}/${WEEK*VISITS}<small>Served</small></div><div>${Math.round(sum("q")/WEEK)}%<small>Happy</small></div></div>
-  <div class="rws"><div class="rw big can" style="--i:3"><em>🪙</em><div>Day reward</div><b>+${p.coins}</b></div>${p.recipes.map((k,i)=>`<div class="rw big" style="--i:${6+i*3}"><em>📖</em><div>New recipe<small style="display:block">${ITEMS[k].name}</small></div><i style="width:62px">${dessert(k,[ITEMS[k].glaze||"vanilla"])}</i></div>`).join("")}${p.gear.map((x,i)=>`<div class="rw big" style="--i:${9+i*3}"><div>${x}</div></div>`).join("")}</div>
-  ${end?`<p>All ${LEVELS} days finished! Replay any day from the map to collect every star.</p>`:""}`,{key:"prize",quiet:1,foot:`${end?"":`<button class="btn ready big" data-go="day">NEXT DAY ›</button>`}<div class="row2"><button class="btn alt" data-go="map" data-from="prize">🗺️ Map</button><button class="btn alt" data-go="result">Day results</button>${end?`<button class="btn alt" data-go="menu">🏠 Menu</button>`:""}</div>`});
+  <div class="rws"><div class="rw big can" style="--i:3"><em>🪙</em><div>Level reward</div><b>+${p.coins}</b></div>${p.recipes.map((k,i)=>`<div class="rw big" style="--i:${6+i*3}"><em>📖</em><div>New recipe<small style="display:block">${ITEMS[k].name}</small></div><i style="width:62px">${dessert(k,[ITEMS[k].glaze||"vanilla"])}</i></div>`).join("")}${p.gear.map((x,i)=>`<div class="rw big" style="--i:${9+i*3}"><div>${x}</div></div>`).join("")}</div>
+  ${end?`<p>All ${LEVELS} levels finished! Replay any day from the map to collect every star.</p>`:""}`,{key:"prize",quiet:1,foot:`${end?"":`<button class="btn ready big" data-go="day">NEXT LEVEL ›</button>`}<div class="row2"><button class="btn alt" data-go="map" data-from="prize">🗺️ Map</button><button class="btn alt" data-go="result">Day results</button>${end?`<button class="btn alt" data-go="menu">🏠 Menu</button>`:""}</div>`});
   if(!G.fan){G.fan=1;snd.victory();snd.coin()}
 }
 let mapBack=null;
@@ -2366,26 +2371,26 @@ function mapScreen(){
   const s=S||load()||fresh(),now=Math.min(LEVELS,lvOf(s.max)),H=86,TOP0=34,x=i=>50+34*Math.sin(i*1.05),tot=s.days.reduce((a,d)=>a+(d?d.s:0),0);let path="";
   for(let i=0;i<LEVELS;i++)path+=(i?`Q${(x(i-1)+x(i))/2+(i%2?7:-7)} ${(i+.05)*H+TOP0} `:"M")+`${x(i)} ${(i+.55)*H+TOP0}`;
   const band=[0,1,2,3,4,5].map(w=>{const a=[0,5,10,20,30,40][w],b=[5,10,20,30,40,LEVELS][w],t=WORLDS[w];return `<div class="band" style="top:${a*H+(w?TOP0:0)}px;height:${(b-a)*H+(w?0:TOP0)}px;background:linear-gradient(${t.wall},${t.pat})"><b>${t.i} ${t.n}</b></div>`}).join("");
-  sheet(`<div class="shoph"><h1>Day map</h1><b>★ ${tot}</b></div><div class="lmap"><div class="road" style="height:${LEVELS*H+TOP0}px">${band}<svg viewBox="0 0 100 ${LEVELS*H+TOP0}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#fff6e4" stroke-width="16" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#7a4229" stroke-width="8" stroke-dasharray="2 14" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
-  ${[...Array(LEVELS).keys()].map(i=>{const L=i+1,st=L<now||s.max>=DAYS?"done":L===now?"here":"lock",n=lvStars(s,L);return `<button class="node ${st}" data-lv="${L}" style="left:${x(i)}%;top:${(i+.55)*H+TOP0}px" ${st==="lock"?`data-lock="Finish Day ${L-1} first"`:""} aria-label="Day ${L}, ${st==="lock"?"locked":n+" stars"}">${dessert(iconOf(L),ITEMS[iconOf(L)].art?[]:["straw"]).replace(/ class="melt[^"]*"/g,"")}<b>${L}</b><small>${st==="lock"?"🔒":st==="done"?"★".repeat(n):"Play"}</small></button>`}).join("")}</div></div>`,{key:"map",cls:"shop mapsheet",raw:1,close:mapBack||menu});
+  sheet(`<div class="shoph"><h1>Level map</h1><b>★ ${tot}</b></div><div class="lmap"><div class="road" style="height:${LEVELS*H+TOP0}px">${band}<svg viewBox="0 0 100 ${LEVELS*H+TOP0}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#fff6e4" stroke-width="16" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#7a4229" stroke-width="8" stroke-dasharray="2 14" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+  ${[...Array(LEVELS).keys()].map(i=>{const L=i+1,st=L<now||s.max>=DAYS?"done":L===now?"here":"lock",n=lvStars(s,L);return `<button class="node ${st}" data-lv="${L}" style="left:${x(i)}%;top:${(i+.55)*H+TOP0}px" ${st==="lock"?`data-lock="Finish Level ${L-1} first"`:""} aria-label="Level ${L}, ${st==="lock"?"locked":n+" stars"}">${dessert(iconOf(L),ITEMS[iconOf(L)].art?[]:["straw"]).replace(/ class="melt[^"]*"/g,"")}<b>${L}</b><small>${st==="lock"?"🔒":st==="done"?"★ "+n+"/"+WEEK*3:"Day "+dyOf(s.max)}</small></button>`}).join("")}</div></div>`,{key:"map",cls:"shop mapsheet",raw:1,close:mapBack||menu});
   const m=document.querySelector(".lmap");m.scrollTop=(now-.45)*H-m.clientHeight/2;
 }
 function levelScreen(L){
-  const s=S||load()||fresh(),w=WORLDS[worldOf(L)],d=s.days[L-1],open=L-1<=s.max,news=L>3?opens(L):[],t=isTrio(L)?"3-guest challenge":L>2?"Two guests at a time":"One guest at a time";
-  sheet(`<small class="kick">${w.i} ${w.n}</small><h1>Day ${L}</h1>${d?starsHTML(d.s):""}<p><b>${t}</b><br>Goal: ${targetOf(L)}</p>${news.length?`<div class="new4 n${news.length}">${news.map(k=>`<div>${dessert(k,thumbTops(k))}<b>${ITEMS[k].name}</b></div>`).join("")}</div>`:""}`,{key:"lv"+L,close:mapScreen,foot:`<button class="btn ready" data-day="${L-1}" ${open?"":`data-lock="Finish Day ${L-1} first"`}>${d?"↻ Play again":"▶ Play Day "+L}</button><div class="row2"><button class="btn alt" data-lv="${L-1}" ${L<2?"disabled":""} aria-label="Previous day">‹ Day ${L>1?L-1:""}</button><button class="btn alt" data-lv="${L+1}" ${L>=LEVELS?"disabled":L>s.max?`data-lock="Finish Day ${L} first"`:""} aria-label="Next day">${L<LEVELS?"Day "+(L+1):""} ›</button></div>`});
+  const s=S||load()||fresh(),a=(L-1)*WEEK,w=WORLDS[worldOf(L)],news=L>3?opens(L):[],t=isTrio(L,1)?"3-guest challenge":L>20?"Pairs, with a 3-guest rush on Day "+WEEK:L>2?"Two guests at a time":"One guest at a time";
+  sheet(`<small class="kick">${w.i} ${w.n}</small><h1>Level ${L}</h1><p><b>${t}</b></p><div class="days four">${[...Array(WEEK).keys()].map(i=>{const k=a+i,d=s.days[k],open=k<=s.max;return `<button class="${k===s.max?"here":d?"done":""}" data-day="${k}" ${open?"":'data-lock="Finish the day before it first"'}><b>Day ${i+1}</b><span>${d?"★".repeat(d.s)+`<s>${"★".repeat(3-d.s)}</s>`:open?"Play":"🔒"}</span></button>`}).join("")}</div>${news.length?`<p><b>New in this level</b></p><div class="new4 n${news.length}">${news.map(k=>`<div>${dessert(k,thumbTops(k))}<b>${ITEMS[k].name}</b></div>`).join("")}</div>`:""}`,{key:"lv"+L,close:mapScreen,foot:`<div class="row2"><button class="btn alt" data-lv="${L-1}" ${L<2?"disabled":""} aria-label="Previous level">‹ Previous</button><button class="btn alt" data-lv="${L+1}" ${L>=LEVELS?"disabled":L*WEEK>s.max?`data-lock="Finish Level ${L} first"`:""} aria-label="Next level">Next ›</button></div>`});
 }
 $("ov").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;const g=b.dataset.go,k=b.dataset.buy,from=r=>r==="day"?dayScreen:r==="prize"?prizeScreen:r==="pause"?()=>{mode="play";pause()}:r==="home"?toHome:r==="settings"?()=>settings():menu,d=b.dataset;
   if(d.lock){snd.no();toast("🔒 "+d.lock);b.classList.remove("lockshake");void b.offsetWidth;b.classList.add("lockshake");return}
   if(d.tg){cfg[d.tg]=!cfg[d.tg];if(cfg[d.tg]&&muted)setSound(true);mix3();saveCfg();settings();snd.select();return}
   if(d.claim)return claim(d.claim,b);
-  if(d.dish){const v=ITEMS[d.dish].lv||1;if(v>curLv()&&!bought(d.dish)){snd.no();toast(`🔒 Opens on Day ${v}, or buy it in the Boutique`);return}return dish(d.dish)}
+  if(d.dish){const v=ITEMS[d.dish].lv||1;if(v>curLv()&&!bought(d.dish)){snd.no();toast(`🔒 Opens at Level ${v}, or buy it in the Boutique`);return}return dish(d.dish)}
   if(b.dataset.chef){chef=b.dataset.chef;try{localStorage.setItem("craveblisss-baker",chef)}catch(e){}snd.select();prof.met=1;saveProf();menu();return}
   if(k)return buyUp(k,+b.dataset.cost,b);
   if(b.dataset.lv){snd.pop();return levelScreen(+b.dataset.lv)}
   if(b.dataset.day){snd.select();if(!S)S=load()||fresh();return startDay(+b.dataset.day)}
   if(!g)return;if(g==="x")return closeSheet();
-  if(g==="startover"){snd.no();return sheet("<h1>Start over?</h1><p>You go back to Day 1. Your coins, clothes, hair, decor and pets stay with you.</p>",{key:"over",close:()=>settings(),foot:'<button class="btn alt" data-go="new">Yes, back to Day 1</button><button class="btn" data-go="x">No, keep my days</button>'})}
+  if(g==="startover"){snd.no();return sheet("<h1>Start over?</h1><p>You go back to Level 1. Your coins, clothes, hair, decor and pets stay with you.</p>",{key:"over",close:()=>settings(),foot:'<button class="btn alt" data-go="new">Yes, back to Level 1</button><button class="btn" data-go="x">No, keep my levels</button>'})}
   snd.click();
   if(g==="new"){const c=purse();wipe();S=fresh();S.coins=c;prof.bank=0;saveProf();startDay(0)}
   else if(g==="shop")boutique(from(b.dataset.from));
@@ -2398,7 +2403,7 @@ $("ov").addEventListener("click",e=>{
   else if(g==="rewards")rewards(from(d.from));
   else if(g==="reviews")reviewsScreen();
   else if(g==="ups"){shopTab="up";boutique(from(d.from))}
-  else if(g==="cont"){S=load()||fresh();G=null;startDay(S.max)}
+  else if(g==="cont"){if(held)return backToDay();S=load()||fresh();G=null;startDay(S.max)}
   else if(g==="who")who();
   else if(g==="day")startDay(G.idx+1);
   else if(g==="ready")startDay(S.at,true);
@@ -2409,7 +2414,7 @@ $("ov").addEventListener("click",e=>{
   else if(g==="redo"){S=JSON.parse(dayStart);startDay(S.at)}
   else if(g==="resume"){snd.close();resume()}
   else if(g==="sound"){setSound();menu()}else if(g==="askredo"){mode="play";pause(true)}
-  else if(g==="menu"){$("app").classList.remove("paused");menu()}
+  else if(g==="menu")menu()
 });
 /* ---------- Boutique: clothes, hair, decor and baking pets (kept between games) ---------- */
 const PKEY="craveblisss-profile";
@@ -2542,7 +2547,7 @@ function drawShop(){
   const prev=shopTab==="cake"?dessert(pick,thumbTops(pick)):shopTab==="decor"?`<svg viewBox="0 0 760 400">${`<rect width="760" height="350" fill="${WORLDS[world].wall}"/><rect y="350" width="760" height="50" fill="${WORLDS[world].floor[0]}"/>`}${decorSVG([...prof.decor,pick])}</svg>`:shopTab==="pet"?petSVG(pick):animeBaker(chef,{outfit:shopTab==="outfit"?pick:0,hair:shopTab==="hair"?pick:0});
   const label=own?(shopTab==="cake"?"✓ In your recipe book":shopTab==="decor"?(on?"Put away":"Place it"):shopTab==="pet"?(on?"Let it rest":"Bake together"):on?"Wearing it":"Wear it"):short>0?`Need 🪙 ${short} more`:`Buy for 🪙 ${it.c}`;
   const thumb=id=>shopTab==="cake"?dessert(id,thumbTops(id)):shopTab==="outfit"?animeBaker(chef,{outfit:id}):shopTab==="hair"?animeBaker(chef,{hair:id}).replace('viewBox="0 -8 200 316"','viewBox="20 -16 160 176"'):shopTab==="pet"?petSVG(id):`<svg viewBox="${{flags:"0 40 240 90",rug:"130 340 440 70",balloons:"200 95 125 125",neon:"160 55 110 85",teddy:"205 225 115 130",cart:"390 215 130 140",crystal:"410 10 140 100",trophy:"660 160 80 90"}[id]}">${decorSVG([id])}</svg>`;
-  sheet(`${top3}  <div class="prev ${shopTab}">${prev}<div><h3>${it.n}</h3>${it.dish?`<p>Sells for ₹${ITEMS[pick].price}<br>${own?"Guests can order it":`Opens free on Day ${ITEMS[pick].lv}, or buy it now`}</p>`:it.d?`<p>${it.d}</p>`:shopTab==="decor"?"<p>+3% tips from every customer</p>":""}<button class="btn ${own&&!on||!own&&short<=0?"ready":""}" data-shop="do" ${on&&(shopTab==="outfit"||shopTab==="hair"||shopTab==="cake")?"disabled":""}>${label}</button></div></div>
+  sheet(`${top3}  <div class="prev ${shopTab}">${prev}<div><h3>${it.n}</h3>${it.dish?`<p>Sells for ₹${ITEMS[pick].price}<br>${own?"Guests can order it":`Opens free at Level ${ITEMS[pick].lv}, or buy it now`}</p>`:it.d?`<p>${it.d}</p>`:shopTab==="decor"?"<p>+3% tips from every customer</p>":""}<button class="btn ${own&&!on||!own&&short<=0?"ready":""}" data-shop="do" ${on&&(shopTab==="outfit"||shopTab==="hair"||shopTab==="cake")?"disabled":""}>${label}</button></div></div>
   <div class="goods" data-t="${shopTab}">${ids.map(id=>`<button data-pick-item="${id}" class="${id===pick?"sel":""}">${thumb(id)}<b>${g[id].n}</b><span>${shopTab==="cake"&&owned(id)?"✓ Yours":worn(id)?"✓ In use":owned(id)?"Owned":"🪙 "+g[id].c}</span></button>`).join("")}</div>`,opt);
   document.querySelector(".goods").scrollTop=top;
 }
@@ -2565,7 +2570,7 @@ function settings(back){
 }
 $("ov").addEventListener("input",e=>{const k=e.target.dataset.vol;if(!k)return;const v=+e.target.value;e.target.style.setProperty("--v",v+"%");if(k==="master"){cfg.master=v;if(muted&&v)setSound(true);e.target.parentElement.querySelector("output").textContent=v+"%"}else cfg[k+"V"]=v;mix3();saveCfg()});
 $("ov").addEventListener("change",e=>{if(e.target.dataset.vol&&e.target.dataset.vol!=="music")snd.select()});
-function howTo(){sheet(`<h1>How to play</h1><ol class="how"><li>Read the order and pick the <b>right dessert</b></li><li>Add the ingredients to mix</li><li>Take it out of the oven <b>in the green zone</b></li><li>Decorate it and serve</li></ol><p>${LEVELS} days, 6 beautiful bakeries and ${Object.keys(ITEMS).length} desserts!</p><p>Serve at least 3 of the 4 guests to finish a day.</p>`,{key:"how",close:()=>settings(),foot:'<button class="btn" data-go="x">Got it</button>'})}
+function howTo(){sheet(`<h1>How to play</h1><ol class="how"><li>Read the order and pick the <b>right dessert</b></li><li>Add the ingredients to mix</li><li>Take it out of the oven <b>in the green zone</b></li><li>Decorate it and serve</li></ol><p>${LEVELS} levels of ${WEEK} days, 6 beautiful bakeries and ${Object.keys(ITEMS).length} desserts!</p><p>Serve at least 3 of the 4 guests to finish a day.</p>`,{key:"how",close:()=>settings(),foot:'<button class="btn" data-go="x">Got it</button>'})}
 const standalone=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 let askInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();askInstall=e});
 async function install(){
@@ -2577,13 +2582,13 @@ async function install(){
 let bookBack=null;const curLv=()=>Math.min(LEVELS,lvOf((S||load()||{max:0}).max));
 function book(back){
   if(back)bookBack=back;const L=curLv(),ids=Object.keys(ITEMS).sort((a,b)=>(ITEMS[a].lv||1)-(ITEMS[b].lv||1)),n=ids.filter(k=>(ITEMS[k].lv||1)<=L).length;
-  sheet(`<div class="shoph"><h1>Recipe book</h1><b>${n}/${ids.length}</b></div><div class="goods">${ids.map(k=>{const v=ITEMS[k].lv||1,on=v<=L||bought(k);return `<button data-dish="${k}" class="${on?"":"lockd"}">${dessert(k,thumbTops(k))}<b>${on?ITEMS[k].name:"???"}</b><span>${on?"₹"+ITEMS[k].price:"🔒 Day "+v}</span></button>`}).join("")}</div>`,{key:"book",cls:"shop book",raw:1,close:bookBack});
+  sheet(`<div class="shoph"><h1>Recipe book</h1><b>${n}/${ids.length}</b></div><div class="goods">${ids.map(k=>{const v=ITEMS[k].lv||1,on=v<=L||bought(k);return `<button data-dish="${k}" class="${on?"":"lockd"}">${dessert(k,thumbTops(k))}<b>${on?ITEMS[k].name:"???"}</b><span>${on?"₹"+ITEMS[k].price:"🔒 Level "+v}</span></button>`}).join("")}</div>`,{key:"book",cls:"shop book",raw:1,close:bookBack});
 }
-function dish(k){const t=ITEMS[k];snd.select();sheet(`<h1>${t.name}</h1><div class="dish">${dessert(k,thumbTops(k))}<div class="facts">🪙 Sells for ₹${t.price}<br>🔥 Bakes in ${t.bake} sec<br>⭐ ${bought(k)?"Bought in the Boutique":"From Day "+(t.lv||1)}</div></div><p><b>Mix these ingredients</b></p><div class="ings">${t.need.map(n=>`<span><em>${ING[n][0]}</em>${ING[n][1]}</span>`).join("")}</div>`,{key:"dish",close:()=>book(),foot:'<button class="btn" data-go="x">‹ Recipe book</button>'})}
+function dish(k){const t=ITEMS[k];snd.select();sheet(`<h1>${t.name}</h1><div class="dish">${dessert(k,thumbTops(k))}<div class="facts">🪙 Sells for ₹${t.price}<br>🔥 Bakes in ${t.bake} sec<br>⭐ ${bought(k)?"Bought in the Boutique":"From Level "+(t.lv||1)}</div></div><p><b>Mix these ingredients</b></p><div class="ings">${t.need.map(n=>`<span><em>${ING[n][0]}</em>${ING[n][1]}</span>`).join("")}</div>`,{key:"dish",close:()=>book(),foot:'<button class="btn" data-go="x">‹ Recipe book</button>'})}
 /* ---------- Rewards ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const treat=()=>40+10*Math.min(26,curLv());
-const BADGES=[["serve1","🧁","First dozen","customers served",s=>s.done,12,50],["star1","⭐","Star baker","stars earned",s=>sumStars(s),10,60],["dress1","👗","Well dressed","boutique items",()=>prof.own.filter(x=>!x.startsWith("cake:")).length,3,100],["perf1","💯","Perfectionist","3-star days",s=>s.days.filter(d=>d&&d.s===3).length,10,200],["star2","🌟","Star collector","stars earned",s=>sumStars(s),50,250],["serve2","🍰","Crowd pleaser","customers served",s=>s.done,150,250],["lv1","🏅","Rising baker","days finished",s=>s.max,10,200],["serve3","🎂","Town favourite","customers served",s=>s.done,350,600],["lv2","🏆","Pastry chef","days finished",s=>s.max,40,800],["star3","👑","Dessert royalty","stars earned",s=>sumStars(s),200,1200]];
+const BADGES=[["serve1","🧁","First dozen","customers served",s=>s.done,12,50],["star1","⭐","Star baker","stars earned",s=>sumStars(s),10,60],["dress1","👗","Well dressed","boutique items",()=>prof.own.filter(x=>!x.startsWith("cake:")).length,3,100],["perf1","💯","Perfectionist","3-star days",s=>s.days.filter(d=>d&&d.s===3).length,10,200],["star2","🌟","Star collector","stars earned",s=>sumStars(s),50,250],["serve2","🍰","Crowd pleaser","customers served",s=>s.done,150,250],["lv1","🏅","Rising baker","levels finished",s=>Math.floor(s.max/WEEK),5,300],["serve3","🎂","Town favourite","customers served",s=>s.done,600,800],["lv2","🏆","Pastry chef","levels finished",s=>Math.floor(s.max/WEEK),20,1000],["star3","👑","Dessert royalty","stars earned",s=>sumStars(s),300,1200]];
 const sumStars=s=>s.days.reduce((a,d)=>a+(d?d.s:0),0),claimed=()=>prof.badges||(prof.badges=[]);
 const canClaim=()=>{const s=S||load()||fresh();return (prof.daily!==today()?1:0)+BADGES.filter(b=>!claimed().includes(b[0])&&b[4](s)>=b[5]).length};
 let rewBack=null;
@@ -2591,7 +2596,7 @@ function rewards(back){
   if(back)rewBack=back;const s=S||load()||fresh(),L=curLv(),g=Object.keys(GIFTS).map(Number).find(x=>x>=L),got=prof.daily===today();
   const order=b=>claimed().includes(b[0])?2:b[4](s)>=b[5]?0:1;
   sheet(`<h1>Rewards</h1><div class="rws" style="margin-top:10px"><div class="rw big ${got?"got":"can"}" style="--i:0"><em>🎁</em><div>Daily treat<small style="display:block">${got?"Come back tomorrow!":"A little gift for today"}</small></div>${got?"<b>✓ Taken</b>":`<button data-claim="daily">🪙 ${treat()}</button>`}</div>
-  ${g?`<div class="rw big" style="--i:1"><em>🎀</em><div>${DECOR[GIFTS[g]].n}<small style="display:block">Gift for finishing Day ${g}</small></div><b>🔒</b></div>`:""}
+  ${g?`<div class="rw big" style="--i:1"><em>🎀</em><div>${DECOR[GIFTS[g]].n}<small style="display:block">Gift for finishing Level ${g}</small></div><b>🔒</b></div>`:""}
   ${BADGES.slice().sort((a,b)=>order(a)-order(b)).map((b,i)=>{const v=Math.min(b[5],b[4](s)),o=order(b);return `<div class="rw ${["can","","got"][o]}" style="--i:${i+2}"><em>${b[1]}</em>${b[2]}<small>${v}/${b[5]} ${b[3]}</small>${o===0?`<button data-claim="${b[0]}">🪙 ${b[6]}</button>`:o===2?"<b>✓ Taken</b>":`<div class="bar"><i style="width:${v/b[5]*100}%"></i></div><small>🪙 ${b[6]}</small>`}</div>`}).join("")}</div>`,{key:"rewards",close:rewBack});
 }
 function claim(id,el){
@@ -2603,7 +2608,7 @@ function claim(id,el){
 const midDay=()=>$("app").classList.contains("paused");
 function upgradeList(){
   const s=S||load(),max=s?s.max:0,up=s?s.up:{};return Object.keys(UPS).filter(k=>k!=="twin"||max>=2*WEEK).map(k=>{const u=UPS[k],l=up[k]||0,top=k==="twin"?(max>=20*WEEK?2:1):2,c=k==="twin"?[300,2500][l]:u.c*(l+1);
-    return `<div class="up"><em>${u.i}</em><div>${k==="twin"&&l?"Triple oven":u.n} ${l&&k!=="twin"?"Lv "+l:""}<small>${k==="twin"&&l?"Bakes three desserts at once":u.d}</small></div><button data-buy="${k}" data-cost="${c}" ${l>=top||!s||midDay()?"disabled":""}>${l>1?"Max":l>=top?"Day 21":"🪙 "+c}</button></div>`}).join("");
+    return `<div class="up"><em>${u.i}</em><div>${k==="twin"&&l?"Triple oven":u.n} ${l&&k!=="twin"?"Lv "+l:""}<small>${k==="twin"&&l?"Bakes three desserts at once":u.d}</small></div><button data-buy="${k}" data-cost="${c}" ${l>=top||!s||midDay()?"disabled":""}>${l>1?"Max":l>=top?"Level 21":"🪙 "+c}</button></div>`}).join("");
 }
 function buyUp(k,c,b){
   if(purse()<c){snd.no();toast(`You need 🪙 ${c-purse()} more`);b.classList.remove("lockshake");void b.offsetWidth;b.classList.add("lockshake");return}
@@ -2621,7 +2626,7 @@ async function openTower(back){
     if(!window.THREE)await script("three.min.js").catch(()=>script("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"));
     if(!window.DessertObby)await script("obby3d.js");if(!DessertObby.worlds[1])await script("obby3d-world1.js");if(!DessertObby.worlds[11])await script("obby3d-asmr.js");
     $("ov").hidden=true;
-    DessertObby.start({root:$("app"),look:OUTFITS[prof.outfit],hair:HAIR[chef][prof.hair[chef]],skin:chef==="boy"?"#fbd9bd":"#ffe3cd",girl:chef==="girl",muted:muted||!cfg.sfx&&!cfg.music,purse,onCoin:n=>pay(n),onExit:()=>back(),onPhoto:l=>takePhoto(l),onTower:()=>oldTower(back),onFail:e=>{obErr=e;oldTower(back)}});
+    DessertObby.start({root:$("app"),look:OUTFITS[prof.outfit],hair:HAIR[chef][prof.hair[chef]],skin:chef==="boy"?"#fbd9bd":"#ffe3cd",girl:chef==="girl",muted:muted||!cfg.sfx&&!cfg.music,purse,onCoin:n=>pay(n),onExit:()=>back(),onHome:()=>menu(),onPhoto:l=>takePhoto(l),onTower:()=>oldTower(back),onFail:e=>{obErr=e;oldTower(back)}});
   }catch(e){obErr=e;oldTower(back)}
 }
 let obErr=null;async function oldTower(back){
@@ -2667,7 +2672,7 @@ async function takePhoto(ob){
   // stays finger-sized in the corner of the kitchen, also when the kitchen shrinks
   const put=()=>{const k=$("kitchen").getBoundingClientRect(),q=$("app").getBoundingClientRect();b.style.top=Math.round(k.top-q.top+5)+"px";b.style.left=Math.round(k.right-q.left-49)+"px"},ro=window.ResizeObserver&&new ResizeObserver(()=>requestAnimationFrame(put));if(ro)for(const n of["app","queue","shop","pat","kitchen","panel"])ro.observe($(n));addEventListener("resize",put);put()}
 
-{const s=load();if(s){for(const g in GIFTS)if(s.max>=+g&&!prof.own.includes("decor:"+GIFTS[g])){prof.own.push("decor:"+GIFTS[g]);prof.decor.push(GIFTS[g]);saveProf()}try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}}
+{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}const s=load();if(s){if(o.v===3){for(const k in ITEMS)if(ITEMS[k].lv>lvOf(s.max)&&ITEMS[k].lv<=o.max+1&&!bought(k))prof.own.push("cake:"+k);saveProf()}for(const g in GIFTS)if(s.max>=+g*WEEK&&!prof.own.includes("decor:"+GIFTS[g])){prof.own.push("decor:"+GIFTS[g]);prof.decor.push(GIFTS[g]);saveProf()}try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}}
 $("app").dataset.time="m";setWorld(worldOf(lvOf(Math.min((load()||{max:0}).max,DAYS-1)))+1);fit();dress();if(prof.met)menu();else who();$("app").classList.add("sheeted");requestAnimationFrame(tick);
 </script>
 </body>
