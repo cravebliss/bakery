@@ -1,5 +1,5 @@
 /* Keeps the game playable offline. Always tries the network first, so updates arrive straight away. */
-const CACHE="craveblisss-26",FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png"];
+const CACHE="craveblisss-27",FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("craveblisss-")&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
