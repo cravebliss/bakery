@@ -408,6 +408,26 @@ background:radial-gradient(circle at 50% 0,#cf935c 11.5px,transparent 12px) 0 10
 .tiny #hud{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:4px}.land:not(.wide) #hud{padding-top:16px;padding-bottom:4px}
 @media (prefers-reduced-motion:reduce){.steam{animation:none}}
 .land:not(.wide) #cat{bottom:2px}
+/* ---- big kitchen on phones ---- */
+#kwrap{position:relative;flex:none;overflow:hidden;background:var(--wall)}.land>#kwrap{grid-area:5/1}
+#kitchen{will-change:transform;transform-origin:0 0}
+.ph #queue{position:absolute;left:0;right:0;top:var(--hh);height:44px;z-index:6;background:none;pointer-events:none;padding-top:9px}.ph.land>#queue{grid-area:1/1/6/2}.ph #baker{width:130px;height:206px;margin-left:-65px;bottom:36px}.foc.short #bubble svg{width:42px}.foc.short #bubble.mini{bottom:4px;padding:3px 5px}
+.ph .lvl{background:rgba(255,250,240,.93);border:2px solid #c98d4e;border-radius:99px;padding:2px 11px}
+.foc #queue{display:none}
+.foc #bg,.foc #decoLayer{bottom:auto;top:-34px;height:230px}
+.foc #bubble.mini{bottom:7px}.foc #chat{bottom:12px}.foc .tag{top:16%}
+.foc #toast{top:var(--tt)}
+.ph #cat{left:max(1px,calc(50% - 374px*var(--sc,.5)));width:min(58px,max(46px,calc(104px*var(--sc,.5))))}
+.foc #cat{left:auto;right:8px;bottom:5px;width:58px;z-index:6}.foc.short #cat{width:46px}.foc.multi #cat{display:none}.foc.multi #cat.gifted{display:block}
+.ph #body>.grid .card em{font-size:40px}.ph #body>.grid .card em svg{width:44px;height:44px}.ph.short #body>.grid .card em{font-size:32px}.ph.short #body>.grid .card em svg{width:34px;height:34px}.ph.multi #body>.grid .card em{font-size:27px}.ph.multi #body>.grid .card em svg{width:29px;height:29px}
+.ph #stMix{width:104px;bottom:80px;--lb:-46px}.ph #stDeco{left:90%;width:94px;bottom:80px;--lb:-46px}.ph #decoItem{width:86px;height:86px;margin-bottom:-13px}.ph #stServe{width:62px}.ph .st small{font-size:15px}.ph #prJar{left:46%!important}
+.foc #kitchen{height:246px}.foc #kwrap{animation:zoomin .4s cubic-bezier(.2,.9,.3,1.1)}@keyframes zoomin{from{transform:scale(.9);opacity:.5}}
+.mixing #baker>svg{animation:bob .24s infinite alternate ease-in-out}@keyframes bob{from{transform:rotate(-2.5deg) translateX(-3px)}to{transform:rotate(3deg) translate(3px,3px) scaleY(.985)}}
+.mixing #stMix{animation:jig .24s infinite alternate ease-in-out}@keyframes jig{from{transform:translateX(-52%) rotate(-2deg)}to{transform:translateX(-48%) rotate(2deg)}}
+.plop{animation:plop .4s}@keyframes plop{40%{transform:translateX(-50%) scale(1.16,.86)}70%{transform:translateX(-50%) scale(.95,1.08)}}
+.spl{position:absolute;bottom:128px;left:29%;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset -2px -2px 2px rgba(60,20,5,.25);pointer-events:none;animation:spl .7s ease-out forwards}@keyframes spl{45%{transform:translate(calc(var(--x)*.6),-46px)}100%{transform:translate(var(--x),18px) scale(.6);opacity:0}}
+.fly.big{font-size:44px;z-index:25}.fly.big svg{width:52px;height:52px}
+.stirw{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;font-weight:800;font-size:19px}.stirw .btn{min-height:84px;font-size:23px}.stirw .btn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -445,7 +465,7 @@ background:radial-gradient(circle at 50% 0,#cf935c 11.5px,transparent 12px) 0 10
     <button id="cat" aria-label="Bakery cat"></button><div id="bubble" hidden></div><div id="chat" hidden></div>
   </div>
   <div id="pat"><span class="pm">🙂</span><div class="track"><div class="fill"></div></div><span class="pt">–</span></div>
-  <div id="kitchen">
+  <div id="kwrap"><div id="kitchen">
     <div id="kbg"></div>
     <div id="helper"></div>
     <div id="baker"></div>
@@ -458,7 +478,7 @@ background:radial-gradient(circle at 50% 0,#cf935c 11.5px,transparent 12px) 0 10
     <div class="steam"></div><div class="steam" style="animation-delay:.7s"></div><div class="steam" style="animation-delay:1.4s"></div>
     <div class="smoke"></div><div class="smoke" style="animation-delay:.45s"></div><div class="smoke" style="animation-delay:.9s"></div>
     <div class="st" id="stDeco"><div id="decoItem"></div><svg viewBox="0 0 90 20"><ellipse cx="45" cy="6" rx="43" ry="5.500" fill="url(#gBowl)" stroke="#43210f" stroke-width="1.200"/><path d="M36 11h18l4 8H32z" fill="url(#gBowl)" stroke="#43210f" stroke-width="1.200"/></svg><small>Decorate</small></div>
-  </div>
+  </div></div>
   <div id="panel"><div id="steps"></div><div id="body"></div></div>
   <div id="toast" role="status"></div>
   <div id="ov"></div>
@@ -4118,7 +4138,7 @@ function phase(c,p){
   if(isF(c))draw();G.list.forEach(card);
 }
 function draw(){
-  const c=cur(),p=c.phase,it=ITEMS[c.item],P=$("body"),who=multi()?`<div class="who">${c.look.n}: ${orderText(c)}</div>`:"";steps();
+  const c=cur(),p=c.phase,it=ITEMS[c.item],P=$("body"),who=multi()?`<div class="who">${c.look.n}: ${orderText(c)}</div>`:"";steps();if(focNow()!==focOn)fit();
   $("bubble").classList.toggle("mini",!["pick","eat","leave","enter"].includes(p));
   $("decoItem").innerHTML=p==="deco"||p==="set"?dessert(c.item,c.put):p==="serve"?dessert(c.item,c.tops):"";
   if(p==="pick"){
@@ -4139,11 +4159,11 @@ function draw(){
   }else if(p==="serve"){
     P.innerHTML=`${who}<h2>5. ${it.name} is ready!</h2><div class="ready-box">${dessert(c.item,c.tops)}${badge(c)}</div><button class="btn wide ready" data-act="serve">🛎️ Serve ${multi()?c.look.n:"customer"}</button>`;
   }else if(c.note)wait(c.note);
-  else wait({idle:ARR(c),enter:ARR(c),queue:"⏳ The baker is finishing another job..."+hint(),mixing:"🥣 Mixing..."+hint(),toOven:"🚶 Off to the oven..."+hint(),burnt:"🔥 Oh no, it burnt!<br>Make it again.",move:"✨ Time to decorate..."+hint(),serving:"🚶 Taking the order over..."+hint(),eat:"😋 Tasting time..."}[p]||"");
+  else wait({idle:ARR(c),enter:ARR(c),queue:"⏳ The baker is finishing another job..."+hint(),mixing:`<div class="stirw"><button class="btn ready" data-act="stir">🥣 Tap to stir faster!</button></div>`+hint(),toOven:"🚶 Off to the oven..."+hint(),burnt:"🔥 Oh no, it burnt!<br>Make it again.",move:"✨ Time to decorate..."+hint(),serving:"🚶 Taking the order over..."+hint(),eat:"😋 Tasting time..."}[p]||"");
 }
 const hint=()=>{const o=G.list.find(c=>c.waiting&&!isF(c)&&["pick","mix","deco","serve"].includes(c.phase)||c.waiting&&!isF(c)&&c.ov&&c.ov.ready);return multi()&&o?`<button class="btn alt hop" data-ord="${o.k}">Work on ${o.look.n}'s order ›</button>`:""};
 function addIng(c,k){
-  c.got[k]=(c.got[k]||0)+1;snd.pop(Object.values(c.got).reduce((a,b)=>a+b));
+  c.got[k]=(c.got[k]||0)+1;if(isF(c))drop(ING[k][0],document.querySelector(`[data-ing="${k}"]`),$("stMix").querySelector("svg"));snd.pop(Object.values(c.got).reduce((a,b)=>a+b));
   if(c.need.every(n=>left1(c,n)<1)){cancel("k"+c.k);phase(c,"queue");task(done=>mix(c,done))}
   else if(isF(c)){const b=document.querySelector(`[data-ing="${k}"]`);if(b){if(left1(c,k)<1)b.classList.add("done");b.lastElementChild.textContent=half(c,k)}}
 }
@@ -4151,16 +4171,16 @@ function mix(c,done){
   if(gone(c))return done();phase(c,"mixing");
   walkTo(.35,()=>{
     if(gone(c))return done();$("kitchen").classList.add("mixing");
-    const swish=()=>{if($("kitchen").classList.contains("mixing")){snd.whisk();after(.27,swish)}};swish();petHelp("puppy");
+    const swish=()=>{if($("kitchen").classList.contains("mixing")){snd.whisk();splash();after(.27,swish)}};swish();petHelp("puppy");
     after([3,2,1.2][S.up.mixer]*(petIs("puppy")?.55:1),()=>{
       $("kitchen").classList.remove("mixing");if(gone(c))return done();
       if(ovenFree()){c.ov={hold:1};toOven(c,done)}else{phase(c,"batter");toast("🔥 The oven is full! Batter is waiting");done()}
-    });
+    },"stir");
   });
 }
 function toOven(c,done){
   phase(c,"toOven");carry(dessert(c.item,[],true));
-  walkTo(.62,()=>{carry();if(gone(c)){c.ov=null;return done()}phase(c,"bake");done()});
+  walkTo(spotX(.62),()=>{carry();if(gone(c)){c.ov=null;return done()}phase(c,"bake");done()});
 }
 function renderOven(){
   const l=G.list.filter(c=>c.ov&&c.ov.st);$("ovenItem").className="n"+l.length;$("ovenItem").innerHTML=l.map(c=>`<div class="oi" data-o="${c.k}">${dessert(c.item,[],true)}${dessert(c.item)}</div>`).join("");
@@ -4180,20 +4200,20 @@ function takeOut(c){
   const o=c.ov;if(!o||!o.st)return;
   if(o.t<o.st)return penalty(c,2,"Still raw!",$("bOut"));
   c.ov=null;renderOven();door();beep(660,880);toast("Perfect bake! 👌");phase(c,"move");freed();
-  task(done=>{if(gone(c))return done();walkTo(.62,()=>{carry(dessert(c.item));walkTo(.85,()=>{carry();if(!gone(c))phase(c,"deco");done()})})});
+  task(done=>{if(gone(c))return done();walkTo(spotX(.62),()=>{carry(dessert(c.item));walkTo(spotX(.85),()=>{carry();if(!gone(c))phase(c,"deco");done()})})});
 }
 function burn(c){
   c.ov=null;renderOven();$("kitchen").classList.add("burnt");snd.burn();toast("🔥 "+ITEMS[c.item].name+" burnt!");phase(c,"burnt");freed();
   after(1.8,()=>{$("kitchen").classList.remove("burnt");if(!gone(c))phase(c,"mix")});
 }
 function addTop(c,k){
-  c.put.push(k);snd.pop(c.put.length+2);
+  c.put.push(k);if(isF(c))drop(GLAZE.includes(k)?`<i class="dot" style="display:block;background:${TOP[k][0]}"></i>`:TOP[k][0],document.querySelector(`[data-top="${k}"]`),$("decoItem"));snd.pop(c.put.length+2);
   if(isF(c)){document.querySelector(`[data-top="${k}"]`)?.classList.add("done");$("decoItem").innerHTML=dessert(c.item,c.put);if($("big"))$("big").innerHTML=dessert(c.item,c.put)}
   if(c.put.length===c.tops.length){c.phase="set";after(.5,()=>{if(!gone(c))phase(c,"serve")},"k"+c.k)}
 }
 function serve(c){
   phase(c,"serving");
-  task(done=>{if(gone(c))return done();walkTo(.85,()=>{if(gone(c))return done();carry(dessert(c.item,c.tops));walkTo(.12,()=>{carry();if(!gone(c))paid(c);done()})})});
+  task(done=>{if(gone(c))return done();walkTo(spotX(.85),()=>{if(gone(c))return done();carry(dessert(c.item,c.tops));walkTo(.12,()=>{carry();if(!gone(c))paid(c);done()})})});
 }
 function fly(html,from,to,delay){
   const e=document.createElement("div"),A=$("app").getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
@@ -4260,6 +4280,7 @@ $("panel").addEventListener("click",e=>{
   }else if(d.act==="recipe"&&c.phase==="mix"){penalty(c,3,"Recipe shown");c.hide=false;draw()}
   else if(d.act==="out"&&c.phase==="bake"){snd.click();takeOut(c)}
   else if(d.act==="oven"&&c.phase==="batter"&&ovenFree()){snd.click();c.ov={hold:1};phase(c,"queue");task(done=>{if(gone(c)){c.ov=null;return done()}walkTo(.35,()=>{if(gone(c)){c.ov=null;return done()}toOven(c,done)})})}
+  else if(d.act==="stir"&&c.phase==="mixing"){const j=jobs.find(j=>j.tag==="stir");if(j)j.t-=.3;splash();splash();splash();snd.whisk()}
   else if(d.act==="serve"&&c.phase==="serve"){snd.select();serve(c)}
 });
 const soundIcon=()=>{$("bSound").querySelector("b").innerHTML=muted?`<svg viewBox="0 0 34 30"><path d="M3 11h6l9-7v22l-9-7H3z" fill="#b99a80" stroke="#4a2413" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 11l8 8M31 11l-8 8" stroke="#b3402a" stroke-width="3" stroke-linecap="round"/></svg>`:`<svg viewBox="0 0 34 30"><path d="M3 11h6l9-7v22l-9-7H3z" fill="#7a4326" stroke="#4a2413" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 10q4 5 0 10M26 6q7 9 0 18" fill="none" stroke="#7a4326" stroke-width="2.800" stroke-linecap="round"/></svg>`};
@@ -4306,16 +4327,23 @@ function step(dt){
   // every guest keeps their own patience
   for(const c of party3()){if(c.waiting){c.excite-=dt;c.left-=dt;patience(c);if(c.left<=0)lost(c)}else if(c.phase==="idle"||c.phase==="enter")patience(c)}
   petX+=((bakerX>.74?bakerX-.12:bakerX+.11)-petX)*Math.min(1,dt*4);
-  place();
+  place();camera(dt);
 }
+const BAKING=["mix","queue","mixing","batter","toOven","bake","burnt","move","deco","set","serve","serving"];
+let focOn="",camX=0,camL=500,camV=500;
+const focNow=()=>{const c=G&&mode!=="menu"&&G.list&&G.list[G.f];return !c||$("app").classList.contains("wide")?"":BAKING.includes(c.phase)?"foc":c.phase!=="pick"&&G.L<3&&!$("app").classList.contains("land")?"see":""};
+const spotX=x=>$("app").classList.contains("wide")?x:x===.62?.43:.77;
+function camera(dt){const p=G&&G.list&&G.list[G.f]&&G.list[G.f].phase,m=Math.max(0,camL-camV),x=(p==="bake"?.52:p==="deco"||p==="serve"||p==="set"?.84:bakerX)*camL-camV/2,t=Math.max(0,Math.min(m,x));camX=dt?camX+(t-camX)*Math.min(1,dt*5):t;put($("kitchen"),"transform",m?"translateX("+(-camX/camL*100).toFixed(2)+"%)":"none")}
+function splash(){const e=document.createElement("i");e.className="spl";e.style.cssText="--x:"+Math.round(Math.random()*120-60)+"px;--c:"+["#7a4326","#fff0d6","#ff9db8"][Math.random()*3|0];$("kitchen").append(e);setTimeout(()=>e.remove(),700)}
+function drop(html,from,to){if(!from||!to)return;fly(html,from,to,0);$("app").lastElementChild.classList.add("big");setTimeout(()=>{const s=to.closest(".st");if(s){s.classList.remove("plop");void s.offsetWidth;s.classList.add("plop");splash();splash()}},620)}
 function fit(){
   const A=$("app"),W=innerWidth,H=A.clientHeight,wide=W>H&&W>=900&&H>=520,land=W>H&&(H<520||wide);A.classList.toggle("wide",wide);
-  A.classList.toggle("land",land);A.classList.toggle("tiny",H<640);
-  const bars=$("hud").offsetHeight+$("queue").offsetHeight+$("pat").offsetHeight,ph=Math.min(H<600?226:H<720?252:H<900?296:330,H-bars-84);
+  A.classList.toggle("land",land);A.classList.toggle("tiny",H<640);A.classList.toggle("ph",!wide);focOn=focNow();const foc=focOn==="foc",see=focOn==="see";A.classList.toggle("foc",foc);
+  const hh=$("hud").offsetHeight,bars=hh+(wide?$("queue").offsetHeight:0)+$("pat").offsetHeight,ph=Math.min(see?H<720?120:140:foc?H<600?226:H<720?236:H<900?272:300:H<600?226:H<720?252:H<900?296:330,H-bars-84);
   A.style.setProperty("--ph",ph+"px");
-  const free=H-bars-(land?0:ph),k=Math.max(84,Math.min(230,free*.45)),shop=free-k,room=shop-10,ch=Math.min(room*(shop>300?1.02:1.24),440);
-  $("kitchen").style.zoom=k/230;A.classList.toggle("short",shop<200);
-  A.style.setProperty("--sc",Math.max($("shop").clientWidth/760,$("shop").clientHeight/400).toFixed(4));A.style.setProperty("--ch",ch+"px");A.style.setProperty("--cb",Math.min(4,room-ch)+"px");
+  const free=H-bars-(land?0:ph),strip=foc?land?58:Math.max(74,Math.min(122,free*.25)):0,LH=foc?246:230,k=foc?Math.min(430,free-strip):Math.max(84,Math.min(230,free*.45)),shop=free-k,room=shop-(wide?10:foc?6:46),ch=foc?Math.max(150,shop*1.9):Math.min(room*(shop>300?1.02:1.24),440);
+  {const z=k/LH,w=$("app").clientWidth*(land?.5:1);$("kitchen").style.zoom=z;$("kwrap").style.height=k+"px";camV=w/z;camL=wide?camV:Math.max(camV,500);$("kitchen").style.width=wide?"100%":camL+"px";A.style.setProperty("--hh",hh+"px");A.style.setProperty("--tt",hh+shop+$("pat").offsetHeight+k-(H<640?40:50)+"px")}camera(0);A.classList.toggle("short",shop<200);
+  A.style.setProperty("--sc",Math.max($("shop").clientWidth/760,(foc?230:$("shop").clientHeight)/400).toFixed(4));A.style.setProperty("--ch",ch+"px");A.style.setProperty("--cb",Math.min(4,room-ch)+"px");
 }
 addEventListener("resize",fit);addEventListener("orientationchange",fit);
 function place(){
@@ -4746,7 +4774,7 @@ async function takePhoto(ob){
   picBusy=false}
 {const b=document.createElement("button");b.id="snap";b.innerHTML=`<svg viewBox="0 0 34 30"><path d="M4 9h6l3-5h8l3 5h6v17H4z" fill="#8d5232" stroke="#4a2413" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/><circle cx="17" cy="17" r="6.500" fill="#fff3df" stroke="#4a2413" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/><circle cx="17" cy="17" r="3.500" fill="#5b2d19"/><circle cx="15.500" cy="15.500" r="1.200" fill="#fff"/></svg>`;b.setAttribute("aria-label","Take a photo");b.onclick=e=>{e.stopPropagation();takePhoto()};$("app").append(b);
   // stays finger-sized in the corner of the kitchen, also when the kitchen shrinks
-  const put=()=>{const k=$("kitchen").getBoundingClientRect(),q=$("app").getBoundingClientRect();b.style.top=Math.round(k.top-q.top+5)+"px";b.style.left=Math.round(k.right-q.left-49)+"px"},ro=window.ResizeObserver&&new ResizeObserver(()=>requestAnimationFrame(put));if(ro)for(const n of["app","queue","shop","pat","kitchen","panel"])ro.observe($(n));addEventListener("resize",put);put()}
+  const put=()=>{const k=$("kwrap").getBoundingClientRect(),q=$("app").getBoundingClientRect();b.style.top=Math.round(k.top-q.top+5)+"px";b.style.left=Math.round(k.right-q.left-49)+"px"},ro=window.ResizeObserver&&new ResizeObserver(()=>requestAnimationFrame(put));if(ro)for(const n of["app","queue","shop","pat","kwrap","panel"])ro.observe($(n));addEventListener("resize",put);put()}
 
 {let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}const s=load();if(s){if(o.v===3){for(const k in ITEMS)if(ITEMS[k].lv>lvOf(s.max)&&ITEMS[k].lv<=o.max+1&&!bought(k))prof.own.push("cake:"+k);saveProf()}for(const g in GIFTS)if(s.max>=+g*WEEK&&!prof.own.includes("decor:"+GIFTS[g])){prof.own.push("decor:"+GIFTS[g]);prof.decor.push(GIFTS[g]);saveProf()}try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}}
 $("app").dataset.time="m";setWorld(worldOf(lvOf(Math.min((load()||{max:0}).max,DAYS-1)))+1);fit();dress();if(prof.met)menu();else who();$("app").classList.add("sheeted");requestAnimationFrame(tick);
