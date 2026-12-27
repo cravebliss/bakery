@@ -434,6 +434,7 @@ background:radial-gradient(circle at 50% 0,#cf935c 11.5px,transparent 12px) 0 10
 .lbar{height:16px;border-radius:9px;background:#ecd3bd;overflow:hidden;margin:14px 4px 6px}.lbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c98d4e,#6b371d);transform:scaleX(.04);transform-origin:0 0;transition:transform .25s}
 .land:not(.wide){grid-template-columns:minmax(0,63fr) minmax(0,37fr)}.land:not(.wide) #hud{padding-top:9px!important;padding-bottom:1px!important}.land:not(.wide)>#toast{right:37%}.land:not(.wide) #steps span{font-size:11.5px;padding-left:0;padding-right:0}.land:not(.wide) #body>.grid{gap:6px}.land:not(.wide) #body .card{font-size:13px;line-height:1.1;padding:3px 2px}
 .land:not(.wide) .deco #big{display:none}.land:not(.wide) .deco .card{font-size:12px;line-height:1.08}.land:not(.wide) #hud{padding-top:13px!important}.land:not(.wide) #hud button,.land:not(.wide) #hud .tb{height:44px!important}.land:not(.wide) #steps{gap:2px}.land:not(.wide) #steps span{font-size:10.5px!important}
+.think{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(calc(-50% + var(--sx,0px)));z-index:7;width:max-content;background:#fffdf6;border:2.5px solid #8a5230;border-radius:17px;padding:3px 9px 4px;color:#4a2413;font-size:var(--tf,13.5px);line-height:1.12;font-weight:700;text-align:center;box-shadow:0 3px 9px rgba(67,33,15,.28);animation:thinkin .55s cubic-bezier(.2,.9,.3,1.5)}.think b{display:block;font-size:1.1em;font-weight:900}.think small{display:block;font-size:.88em;font-weight:700;color:#8a4a25}.think i{font-style:normal;font-size:.88em;color:#7a4526}.think::before,.think::after{content:"";position:absolute;left:calc(50% - var(--sx,0px));border-radius:50%;background:#fffdf6;border:2px solid #8a5230;box-sizing:border-box}.think::before{width:11px;height:11px;margin-left:-3px;top:calc(100% - 3px)}.think::after{width:7px;height:7px;margin-left:5px;top:calc(100% + 6px)}.think.now{border-color:#2f8249;box-shadow:0 0 0 2.5px #bfe6c6,0 3px 9px rgba(67,33,15,.28)}@keyframes thinkin{from{transform:translateX(calc(-50% + var(--sx,0px))) scale(.2);opacity:0}}.think.s0 i{font-size:1em}.think.s0 b{display:inline}.think.s1 i{display:none}.foc:not(.multi) #chat{right:72px;max-width:46%}.think.s2 i,.think.s2 small{display:none}.cust{z-index:6}
 #saved{position:absolute;z-index:60;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#fffaf0;color:#4a2413;border:2px solid #b67c4b;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;max-width:92%}#saved.on{opacity:1;transform:translate(-50%,0)}
 button:not(:disabled):active{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 </style>
@@ -4206,13 +4207,16 @@ function enter(c,fn){
   const e=document.createElement("div");e.className="cust walk";e.innerHTML='<div class="custArt"></div><div class="tag" hidden></div>';$("shop").insertBefore(e,$("cat"));e.onclick=()=>{if(multi()&&c.waiting&&mode==="play")focusOn(c)};
   c.el=e;c.cx=1.2;c.cv=0;c.cTo=spot(c);c.phase="enter";c.mood="";mood(c,"ok");c.arrive=()=>{e.classList.remove("walk");if(fn)fn()};place();
 }
+/* thought clouds */
+function think(c){if(!c.el)return;let e=c.el.querySelector(".think");if(!c.waiting||["serving","eat","leave"].includes(c.phase)){if(e)e.remove();return}if(!e){e=document.createElement("div");e.className="think";e.innerHTML=`<i>I want ${c.qty>1?"a box of 2":""}</i><b>${ITEMS[c.item].name}${c.qty>1?" ×2":""}</b><small>+ ${c.tops.map(x=>TOP[x][1]).join(" & ")}${c.req?", "+c.req:""}</small>`;c.el.append(e);c.el.classList.toggle("many",c.gn>1)}thinkFit()}
+function thinkFit(){if(!G||!G.list)return;const foc=$("app").classList.contains("foc");for(const c of G.list)if(c.el){if(c.waiting&&c.hf==null){c.hf=0;try{const v=c.el.querySelector(".custArt svg"),b=v.getBBox(),V=v.viewBox.baseVal;c.hf=Math.max(0,Math.min(.45,(b.y-V.y)/V.height))}catch(e){}}const h=(c.hf||0)*c.el.offsetHeight;c.el.style.marginBottom=foc&&c.waiting?h+"px":"";const e=c.el.querySelector(".think");if(e)e.style.bottom=`calc(100% + ${5-h}px)`}const W=$("shop").clientWidth,top=$("app").classList.contains("foc")||$("app").classList.contains("wide")?12:46;for(const c of G.list){const e=c.el&&c.el.querySelector(".think");if(!e)continue;const n=multi()?c.gn:1;e.classList.toggle("now",n>1&&isF(c));const x=spot(c)*W,mw=W*[0,.62,.41,.315][n];e.style.maxWidth=mw+"px";const head=$("shop").clientHeight-c.el.offsetHeight-parseFloat(getComputedStyle(c.el).bottom||0)+(foc?0:(c.hf||0)*c.el.offsetHeight);const hi=W>560?17:15;out:for(const m of["","s0","s1","s2"]){e.classList.remove("s0","s1","s2");if(m)e.classList.add(m);for(let f=hi;f>=(m==="s2"?10.5:12);f-=.5){e.style.setProperty("--tf",f+"px");if(e.offsetHeight+6<=head-top&&e.scrollWidth<=mw)break out}}const w=e.offsetWidth/2;e.style.setProperty("--sx",Math.max(0,w-x+4)-Math.max(0,x+w-W+4)+"px")}}
 const orderText=c=>`${c.qty>1?"Box of 2 × ":""}${ITEMS[c.item].name} with ${c.tops.map(x=>TOP[x][1]).join(" & ")}${c.req?`, <u>${c.req}</u>`:""}`;
 const badge=c=>c.qty>1?'<em class="x2">×2</em>':"";
 function order(c){
   if(gone(c))return;c.waiting=true;c.left=c.max;c.at=G.clock;c.excite=c.fav||c.bday?2.5:0;beep(520,660);
   if(multi()){if(c.gi)snd.bell();const f=cur();if(f===c||!f.waiting)G.f=c.k}
   else{
-    $("bubble").classList.remove("mini");$("bubble").innerHTML=dessert(c.item,c.tops)+`<span><small>${c.vip?"VIP here! Impress me, darling.":c.bday?"It's my birthday today!":c.fav?"My favourite! Yay!":c.look.talk[0]}</small>${orderText(c)}, please!</span>`;$("bubble").hidden=false;
+    $("bubble").hidden=true;if(c.vip||c.bday||c.fav)after(.8,()=>say(c.vip?"VIP here! Impress me, darling.":c.bday?"It's my birthday today!":"My favourite! Yay!",c));
   }
   phase(c,"pick");drawQueue();drawOrders();if(!isF(c))draw();
   if(c.vip)toast("👑 A VIP customer! Double tips!");else if(c.bday)toast("🎂 It's "+c.look.n+"'s birthday!");else if(c.gi)toast("🔔 "+c.look.n+" is here too!");
@@ -4227,7 +4231,7 @@ function drawOrders(){
     :`<span class="pm">🙂</span><div class="track"><div class="fill"></div></div><span class="pt">–</span>`;
   p.forEach(c=>{const r=multi()?$("pat").querySelector(`[data-k="${c.k}"]`):$("pat");c.ui={r,m:r.querySelector(".pm"),f:r.querySelector(".fill"),t:r.querySelector(".pt"),n:r.querySelector(".nm"),p:r.querySelector(".pips")};patience(c);card(c)});sel();
 }
-function sel(){document.querySelectorAll(".ord").forEach(e=>e.classList.toggle("sel",+e.dataset.k===G.f))}
+function sel(){document.querySelectorAll(".ord").forEach(e=>e.classList.toggle("sel",+e.dataset.k===G.f));thinkFit()}
 const SAY={pick:"New order!",mix:"Add ingredients",queue:"Waiting for baker",mixing:"Mixing",batter:"Needs the oven!",toOven:"To the oven",bake:"Baking",burnt:"Burnt! Remake",move:"Fresh & hot",deco:"Decorate",set:"Almost done",serve:"Ready to serve!",serving:"On its way",eat:"Yum!",leave:"Bye!"};
 function card(c){
   const u=c.ui;if(!multi()||!u||!u.n)return;const n=c.phase in STEP?STEP[c.phase]:-1,hot=c.ov&&c.ov.ready;
@@ -4246,7 +4250,7 @@ function patience(c){
 function temp(id,html,parent,secs){const e=document.createElement("div");e.id=id;e.innerHTML=html;$(parent).append(e);after(secs,()=>e.remove());return e}
 function say(t,c){
   if(multi()){const b=c&&c.el&&c.el.querySelector(".tag");if(!b)return;b.innerHTML=t;b.hidden=false;cancel("tag"+c.k);after(3,()=>{b.hidden=true},"tag"+c.k);return}
-  cancel("say");const b=$("chat");b.textContent=t;b.hidden=!$("bubble").classList.contains("mini");after(3,()=>{b.hidden=true},"say")}
+  cancel("say");const b=$("chat");b.textContent=t;b.hidden=!$("bubble").hidden;after(3,()=>{b.hidden=true},"say")}
 function endStory(){cancel("story");cancel("say");$("chat").hidden=true;$("cat").classList.remove("gifted");$("nap").hidden=true}
 function story(kind){
   const c=cur();if(!c.waiting)return;kind=kind||G.deck[c.k%G.deck.length];if(kind==="nap"&&prof.pet)kind="cat";
@@ -4294,7 +4298,7 @@ function phase(c,p){
 }
 function draw(){
   const c=cur(),p=c.phase,it=ITEMS[c.item],P=$("body"),who=multi()?`<div class="who">${c.look.n}: ${orderText(c)}</div>`:"";steps();if(focNow()!==focOn)fit();
-  $("bubble").classList.toggle("mini",!["pick","eat","leave","enter"].includes(p));
+  $("bubble").classList.toggle("mini",!["pick","eat","leave","enter"].includes(p));G.list.forEach(think);
   $("decoItem").innerHTML=p==="deco"||p==="set"?dessert(c.item,c.put):p==="serve"?dessert(c.item,c.tops):"";
   if(p==="pick"){
     P.innerHTML=(who||"")+`<h2>1. Pick the right dessert</h2><div class="grid">`+c.menu.map(k=>
@@ -4386,7 +4390,7 @@ function paid(c){
   const sn=document.createElement("div");sn.className="snack";sn.innerHTML=dessert(c.item,c.tops);c.el.append(sn);
   if(c.bday)party();
   if(Math.random()<.4)after(.5,()=>{temp("flash","","shop",.8);noise(3000,.08,.2);toast("📸 "+c.look.n+" took a picture of it!")});
-  if(!multi())$("bubble").innerHTML="<span>Mmm... nom nom...</span>";else nextFocus();
+  if(!multi()){$("chat").hidden=true;$("bubble").hidden=false;$("bubble").innerHTML="<span>Mmm... nom nom...</span>"}else nextFocus();
   let eating=true;const nom=()=>{if(eating){snd.munch();after(.42,nom)}};nom();drawQueue();
   after(2.1,()=>{
     eating=false;sn.remove();review(c,c.n,c.n>3?rnd(REVIEWS[ITEMS[c.item].base||c.item]||SWEETSAY).replace("$",ITEMS[c.item].name):rnd(SLOW));mood(c,"joy");c.el.classList.add("joy");if(c.ui.m)put(c.ui.m,"text","😍");
@@ -4402,7 +4406,7 @@ function groupBonus(c){
 function review(c,n,t){
   const r={l:c.li,n,t};G.reviews.push(r);S.reviews=[...S.reviews,r].slice(-12);S.stars+=n;
   if(multi())return say(rate(n),c);
-  $("bubble").innerHTML=`<div>${rate(n)}<br>"${t}"</div>`;$("bubble").style.animation="none";void $("bubble").offsetWidth;$("bubble").style.animation="";
+  $("chat").hidden=true;$("bubble").hidden=false;$("bubble").innerHTML=`<div>${rate(n)}<br>"${t}"</div>`;$("bubble").style.animation="none";void $("bubble").offsetWidth;$("bubble").style.animation="";
 }
 const revHTML=r=>`<div class="rev">${guest(LOOKS[r.l],r.n>3?"joy":r.n>1?"ok":"cry",true)}<div><b>${LOOKS[r.l].n}</b> ${rate(r.n)}<br>"${r.t}"</div></div>`;
 function lost(c){
@@ -4487,7 +4491,7 @@ function step(dt){
 }
 const BAKING=["mix","queue","mixing","batter","toOven","bake","burnt","move","deco","set","serve","serving"];
 let focOn="",camX=0,camL=500,camV=500;
-const focNow=()=>{const c=G&&mode!=="menu"&&G.list&&G.list[G.f];return !c||$("app").classList.contains("wide")?"":BAKING.includes(c.phase)?"foc":c.phase!=="pick"&&G.L<3&&!$("app").classList.contains("land")?"see":""};
+const focNow=()=>{const c=G&&mode!=="menu"&&G.list&&G.list[G.f];return !c||$("app").classList.contains("wide")?"":BAKING.includes(c.phase)||c.waiting&&c.phase==="pick"?"foc":c.phase!=="pick"&&G.L<3&&!$("app").classList.contains("land")?"see":""};
 const spotX=x=>$("app").classList.contains("wide")?x:x===.62?.43:.77;
 function camera(dt){const p=G&&G.list&&G.list[G.f]&&G.list[G.f].phase,m=Math.max(0,camL-camV),x=(p==="bake"?.52:p==="deco"||p==="serve"||p==="set"?.84:bakerX)*camL-camV/2,t=Math.max(0,Math.min(m,x));camX=dt?camX+(t-camX)*Math.min(1,dt*5):t;put($("kitchen"),"transform",m?"translateX("+(-camX/camL*100).toFixed(2)+"%)":"none")}
 function splash(){const e=document.createElement("i");e.className="spl";e.style.cssText="--x:"+Math.round(Math.random()*120-60)+"px;--c:"+["#7a4326","#fff0d6","#ff9db8"][Math.random()*3|0];$("kitchen").append(e);setTimeout(()=>e.remove(),700)}
@@ -4495,11 +4499,11 @@ function drop(html,from,to){if(!from||!to)return;fly(html,from,to,0);$("app").la
 function fit(){
   const A=$("app"),W=innerWidth,H=A.clientHeight,wide=W>H&&W>=900&&H>=520,land=W>H&&(H<520||wide);A.classList.toggle("wide",wide);
   A.classList.toggle("land",land);A.classList.toggle("tiny",H<640);A.classList.toggle("ph",!wide);focOn=focNow();const foc=focOn==="foc",see=focOn==="see";A.classList.toggle("foc",foc);
-  const hh=$("hud").offsetHeight,bars=hh+(wide?$("queue").offsetHeight:0)+$("pat").offsetHeight,ph=Math.min(see?H<720?120:140:foc?H<600?226:H<720?236:H<900?272:300:H<600?226:H<720?252:H<900?296:330,H-bars-84);
+  const hh=$("hud").offsetHeight,bars=hh+(wide?$("queue").offsetHeight:0)+$("pat").offsetHeight,ph=Math.min(see?H<720?120:140:foc&&G.list[G.f].phase!=="pick"?H<600?226:H<720?236:H<900?272:300:H<600?226:H<720?252:H<900?296:330,H-bars-84);
   A.style.setProperty("--ph",ph+"px");
-  const free=H-bars-(land?0:ph),turn=land&&!wide,strip=foc?turn?Math.max(84,free*.37):Math.max(74,Math.min(122,free*.25)):0,LH=foc?turn?226:246:230,k=foc?Math.min(430,free-strip):Math.max(84,Math.min(230,free*.45)),shop=free-k,room=shop-(wide?10:foc?6:46),ch=foc?Math.max(150,shop*1.9):Math.min(room*(shop>300?1.02:1.24),440);
+  const free=H-bars-(land?0:ph),turn=land&&!wide,strip=foc?turn?Math.max(108,free*.47):Math.max(122,Math.min(180,free*.37))+(H>=720&&G.list[G.f].gn===3?20:0):0,LH=foc?turn?226:246:230,k=foc?Math.min(430,free-strip):Math.max(84,Math.min(230,free*(wide?.4:.36))),shop=free-k,tri=foc&&!turn&&H>=720&&G.list[G.f].gn===3?20:0,th=see?0:foc?turn?50:62+tri:shop<215?58:72,room=shop-(wide?10:foc?6:46)-th,ch=foc?Math.max(140,shop*1.45):Math.min(room*(shop>300?1.02:1.5),440);
   {const z=k/LH,w=$("app").clientWidth*(wide?.5:land?.63:1);$("kitchen").style.zoom=z;$("kwrap").style.height=k+"px";camV=w/z;camL=wide?camV:Math.max(camV,500);$("kitchen").style.width=wide?"100%":camL+"px";A.style.setProperty("--hh",hh+"px");A.style.setProperty("--tt",hh+shop+$("pat").offsetHeight+k-(H<640?40:50)+"px")}camera(0);A.classList.toggle("short",shop<200);
-  A.style.setProperty("--sc",Math.max($("shop").clientWidth/760,(foc?230:$("shop").clientHeight)/400).toFixed(4));A.style.setProperty("--ch",ch+"px");A.style.setProperty("--cb",Math.min(4,room-ch)+"px");
+  A.style.setProperty("--sc",Math.max($("shop").clientWidth/760,(foc?230:$("shop").clientHeight)/400).toFixed(4));A.style.setProperty("--ch",ch+"px");A.style.setProperty("--cb",Math.min(4,room-ch)+"px");thinkFit();
 }
 addEventListener("resize",fit);addEventListener("orientationchange",fit);
 function place(){
