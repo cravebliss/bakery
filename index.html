@@ -324,6 +324,19 @@ button{transition:transform .13s,filter .13s}button:active{filter:brightness(.95
 .paused #cafe,.paused #cafe *{animation-play-state:running!important}
 @media (max-height:600px){.cafeb{min-height:44px;font-size:14px}.cafeb small{display:none}}
 .dock .cafeb{margin:0 0 14px}@media (max-height:600px){.dock .cafeb{margin-bottom:8px}}
+.play3{display:grid;gap:9px;margin-bottom:10px}
+.pl{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;border:3px solid #fff3e4;border-radius:24px;padding:6px 14px;text-align:left;color:#fff;font-weight:800;box-shadow:0 5px 0 var(--d),0 10px 18px rgba(80,25,15,.28);background:linear-gradient(var(--a),var(--b));text-shadow:0 1px 2px rgba(50,10,5,.55)}
+.pl:active{transform:translateY(3px);box-shadow:0 2px 0 var(--d)}
+.pl i{font-style:normal;font-size:36px;line-height:1;width:44px;text-align:center;flex:none;text-shadow:none}.pl span{flex:1;min-width:0;font-size:21px;line-height:1.1}.pl small{display:block;font-size:13.5px;font-weight:700;margin-top:3px}
+.pl u{flex:none;width:38px;height:38px;border-radius:50%;background:#fff6ec;color:var(--b);display:grid;place-content:center;font-size:16px;text-decoration:none;text-shadow:none;padding-left:2px}
+.pl.p1{--a:#94502f;--b:#6b3018;--d:#451b0b}.pl.p2{--a:#b7652a;--b:#8e4511;--d:#5f2c08}.pl.p3{--a:#e2587c;--b:#b93159;--d:#7f1a3a}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}.opt2 .tile{flex-direction:row;gap:9px;min-height:54px;font-size:17px}.opt2 .tile>i{font-size:25px;height:auto}
+.dock .tiles.opt3 .tile{min-height:50px;flex-direction:row;gap:5px;font-size:13px;border-radius:16px}.dock .tiles.opt3 .tile>i{font-size:18px;height:auto}
+@media (max-height:700px){.pl{min-height:62px;border-radius:21px}.pl i{font-size:31px}.pl span{font-size:19px}.pl small{font-size:13px;margin-top:2px}.opt2 .tile{min-height:48px;font-size:16px}.dock .tiles.opt3 .tile{min-height:46px}.play3{gap:8px}}
+@media (max-height:600px),(max-width:340px){.pl{min-height:56px;padding:4px 11px;gap:9px}.pl span{font-size:18px}.pl small{font-size:12.5px}.pl u{width:34px;height:34px}.dock .tiles.opt3 .tile{font-size:12px}.dock .tiles.opt3 .tile>i{font-size:15px}.opt2,.play3{margin-bottom:8px}}
+@media (orientation:landscape) and (max-height:480px){.dock{padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.pl{min-height:48px;border-width:2px;border-radius:17px;box-shadow:0 3px 0 var(--d)}.pl i{font-size:25px}.pl span{font-size:17px}.pl small{font-size:12px;margin-top:0}.pl u{width:30px;height:30px;font-size:13px}.play3{gap:7px;margin-bottom:8px}.opt2{gap:6px;margin-bottom:6px}.opt2 .tile{min-height:44px;font-size:14px}.opt2 .tile>i{font-size:19px}.dock .tiles.opt3{grid-template-columns:repeat(3,minmax(0,1fr))}.dock .tiles.opt3 .tile{min-height:44px}}
+@media (min-width:700px) and (min-height:700px){.pl{min-height:84px}.pl i{font-size:42px;width:54px}.pl span{font-size:25px}.pl small{font-size:15px}.opt2 .tile{min-height:64px;font-size:19px}.dock .tiles.opt3 .tile{min-height:56px;font-size:15px}}
+.dock .opt3 .tile{padding-left:2px;padding-right:2px}.dock .opt3 .new{top:-11px;right:-3px;min-width:20px;height:20px;line-height:20px;padding:0 5px;font-size:12px;box-sizing:border-box;display:block;border-width:0}
 </style>
 </head>
 <body>
@@ -3110,9 +3123,11 @@ function menu(){
   <div class="stop"><span class="chip">🪙 ${purse()}</span><span class="chip">★ ${s?sumStars(s):0}</span><button class="rb" data-go="sound" aria-label="Sound on or off">${muted?"🔇":"🔊"}</button><button class="rb" data-go="settings" data-from="menu" aria-label="Settings">⚙️</button></div>
   <div class="logo"><h1>Craveblisss</h1><small>${WORLDS[worldOf(L)].n}</small></div>
   <div class="cast"><div class="side">${d("cinnamon",["vanilla"])}${d("cheese",["straw","cherry"])}</div>${animeBaker(chef)}<div class="side">${d("bomboloni",["straw"])}${d("truffle",["choco"])}</div></div>
-  <div class="dock">${s?`<button class="btn go" data-go="cont">${s.max>=DAYS&&!held?"▶ Play again<small>All levels done!</small>":`▶ Continue<small>Level ${held?held.G.L:L} · Day ${held?held.G.d:dyOf(s.max)}</small>`}</button>`:`<button class="btn go" data-go="new">▶ Open the bakery</button>`}
-  <button class="cafeb" data-go="cafe" data-from="menu"><i>🍰</i><span>Dessert Mukbang Café<small>Sit, order and eat 150+ desserts</small></span><em>NEW</em></button>
-  <div class="tiles">${tile("map","🗺️","Level map","menu")}${tile("book","📖","Recipe book","menu")}${tile("rewards","🎁","Rewards","menu",n?`<b class="new">${n}</b>`:"")}${tile("shop","🛍️","Boutique","menu")}${tile("tower","🍫","Play obby","menu")}${tile("who","🧑‍🍳","Baker","menu")}</div></div>`,{key:"start",cls:"start",raw:1,full:1});
+  <div class="dock"><div class="play3"><button class="pl p1" data-go="${s?"cont":"new"}"><i>🧁</i><span>Bakery<small>${!s?"Open your own bakery":s.max>=DAYS&&!held?"Play again":`Level ${held?held.G.L:L} · Day ${held?held.G.d:dyOf(s.max)}`}</small></span><u>▶</u></button>
+  <button class="pl p2" data-go="tower" data-from="menu"><i>🍫</i><span>Dessert Obby<small>Run, jump and climb</small></span><u>▶</u></button>
+  <button class="pl p3 cafeb3" data-go="cafe" data-from="menu"><i>🍰</i><span>Mukbang Café<small>Order and eat desserts</small></span><u>▶</u></button></div>
+  <div class="opt2">${tile("shop","👗","Dress Up","menu")}${tile("who","🧑‍🍳","Baker","menu")}</div>
+  <div class="tiles opt3">${tile("map","🗺️","Levels","menu")}${tile("book","📖","Recipes","menu")}${tile("rewards","🎁","Rewards","menu",n?`<b class="new">${n}</b>`:"")}</div></div>`,{key:"start",cls:"start",raw:1,full:1});
 }
 /* Bakery menu: opens in the middle of baking and brings you back to the same moment */
 function home(){
